@@ -4139,3 +4139,18 @@ const _q31st=selftest2;selftest2=function(o,T){_q31st(o,T);const r={},was=EN_FUL
  r.calc=(()=>{const h=enRes('<p class="lbres">المجموع: 100 ريال</p>','Total: 100 SAR');return h.includes('lbres-en')&&h.includes('data-en-skip')})();
  T('fl',()=>'تبديل اللغة: '+(EN_FULL?'en':'ar')+' · قواعد معكوسة '+LN_MIRN+' · '+lnSel('.trb',true));
 }catch(e){r.err=e.message}finally{EN_FULL=was;if(el)el.remove()}o.fl=r};
+
+// q32.js (2026-12-18): الطريقة الثانية في المساعد تختفي لما ما تشتغل (طلب نضال)
+// تشتغل داخل Claude بس (قدرة sample). برا Claude، مثل نسخة GitHub، أو إذا القدرة ما انسمحت، ما تطلع البطاقة أبداً.
+const ai2Can=()=>!!(window.claude&&typeof window.claude.use==='function')&&AI2.avail!=='no';
+const _q32C=ai2Card;ai2Card=function(){if(typeof ST!=='undefined'&&ST&&!window.__q32t)return _q32C();return ai2Can()?_q32C():'<div id="ai2" hidden></div>'};
+const _q32st=selftest2;selftest2=function(o,T){_q32st(o,T);const r={},had=Object.prototype.hasOwnProperty.call(window,'claude'),oc=window.claude,oa=AI2.avail;try{
+ window.__q32t=1;
+ if(had)delete window.claude;AI2.avail='?';
+ const h0=ai2Card();r.outHidden=h0.includes('id="ai2"')&&h0.includes('hidden')&&!h0.includes('الطريقة الثانية');
+ r.findClean=!aiFind().includes('الطريقة الثانية');
+ window.claude={use:()=>new Promise(()=>{})};AI2.avail='yes';
+ r.inShown=ai2Card().includes('الطريقة الثانية');
+ AI2.avail='no';r.noHidden=!ai2Card().includes('الطريقة الثانية');
+ T('a2h',()=>'المساعد: الطريقة الثانية برا Claude مخفية · '+ai2Card().length+' حرف');
+}catch(e){r.err=e.message}finally{delete window.__q32t;if(had)window.claude=oc;else delete window.claude;AI2.avail=oa}o.a2h=r};
