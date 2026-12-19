@@ -4433,3 +4433,23 @@ const _q36st=selftest2;selftest2=function(o,T){_q36st(o,T);const r={},hs=S.rvHis
  S.rvHist=[];const was=location.hash;r.rec=typeof rvRec==='function';
  T('rvy',()=>rvReport());
 }catch(e){r.err=e.message}finally{S.rvHist=hs;S.day=dy}o.rvy=r};
+
+// q37.js (2026-12-19): ألوان أرقام المنشأة في «مراجعة المنشأة» حسب حالتها (طلب نضال): النطاق بلونه، وحماية الأجور حسب النسبة، والتأمينات حسب المتأخر
+document.head.insertAdjacentHTML('beforeend',`<style id="q37css">
+.rvk>div.kt{border-inline-start:5px solid var(--kc);background:linear-gradient(90deg,color-mix(in srgb,var(--kc) 9%,#fff),#fff)}
+html[dir=rtl] .rvk>div.kt,html:not([dir]) .rvk>div.kt{background:linear-gradient(270deg,color-mix(in srgb,var(--kc) 9%,#fff),#fff)}
+.rvk>div.kt b{color:var(--kc)}.rvk>div.kt .kst{display:inline-block;margin-top:3px;margin-inline-start:6px;border-radius:9px;padding:0 8px;font-size:11px;color:#fff;background:var(--kc)}
+</style>`);
+function rvKTone(k){const[l,v]=k;
+ if(l==='النطاق'){const i=NIT.indexOf(v);return i<0?null:{c:NITC[i],s:i===0?'خطر: الخدمات موقوفة':i===1?'تحت المتوسط':i===4?'أعلى نطاق':'آمن'}}
+ if(l==='حماية الأجور'){if(v==='—')return {c:'#9a8fb0',s:'ما فيه ملفات'};const p=parseFloat(v);return p>=80?{c:'#2e9e5b',s:'ملتزم'}:p>=60?{c:'#e08a1e',s:'تحت المطلوب'}:{c:'#d64545',s:'غير ملتزم'}}
+ if(l==='التأمينات'){const u=((S.gs&&S.gs.bills)||[]).filter(b=>!b.paid);if(!u.length)return {c:'#2e9e5b',s:'ما عليك شي'};const late=u.some(b=>b.due!=null&&b.due<S.day);return late?{c:'#d64545',s:'متأخرة'}:{c:'#e08a1e',s:'مستحقة قريب'}}
+ if(l==='الموظفين')return {c:'#6b3fb6',s:''};return null}
+function rvKHtml(K){return `<div class="rvk">${K.map(k=>{const t=rvKTone(k);return `<div${t?` class="kt" style="--kc:${t.c}"`:''}><small>${k[0]}</small><b>${esc(k[1])}</b><small>${esc(k[2])}</small>${t&&t.s?`<span class="kst">${t.s}</span>`:''}</div>`}).join('')}</div>`}
+const _q37v=vRV;vRV=function(){const h=_q37v.apply(this,arguments);let K;try{K=rvKpi()}catch(e){return h}return h.replace(/<div class="rvk">(?:<div>[\s\S]*?<\/div>)*<\/div>/,rvKHtml(K))};
+const _q37st=selftest2;selftest2=function(o,T){_q37st(o,T);const r={};try{
+ r.band=rvKTone(['النطاق','أحمر'])?.c===NITC[0]&&rvKTone(['النطاق','أخضر مرتفع'])?.c===NITC[3];
+ r.wps=rvKTone(['حماية الأجور','100%']).c==='#2e9e5b'&&rvKTone(['حماية الأجور','65%']).c==='#e08a1e'&&rvKTone(['حماية الأجور','40%']).c==='#d64545';
+ const v=vRV();r.tiles=(v.match(/class="kt"/g)||[]).length>=3&&v.includes('class="kst"')&&(v.match(/<div class="rvk">/g)||[]).length===1;
+ T('kt',()=>rvKHtml(rvKpi()));
+}catch(e){r.err=e.message}o.kt=r};
