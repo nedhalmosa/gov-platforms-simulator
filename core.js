@@ -4322,7 +4322,7 @@ vRV=function(){let I=[];try{I=rvItems()}catch(e){}const K=rvKpi(),D=rvDash(I),ar
  <div class="dbr2">${D.bars?rvSec('pl','البنود حسب المنصة',D.bars):''}${rvSec('up','التواريخ الجاية',D.ups,`<span class="cnt">${D.soon}</span><small>خلال 30 يوم</small>`)}</div>
  ${rvSec('data','بيانات التدريب',rvData(),'<small>للنسخ في النماذج</small>')}${rvSec('bk','نسخة احتياطية لتقدمك',rvBackup(),'<small>كود التقدم</small>')}
  <p class="foot">محاكاة تعليمية ببيانات وهمية. البنود محسوبة من بيانات المحاكي، واللي مكتوب جنبه «في المحاكي» افتراض تدريبي.</p></main>`};
-const _q35st=selftest2;selftest2=function(o,T){_q35st(o,T);const r={},f0=RVF,o0=RV_OPEN;try{
+const _q35st=selftest2;selftest2=function(o,T){_q35st(o,T);const r={},f0={...RVF},o0={...RV_OPEN};try{
  const I=rvItems();RV_OPEN={};let h=vRV();
  r.secs=['items','up','data','bk'].every(k=>h.includes('data-rvs="'+k+'"'))&&/data-rvs="items" open/.test(h)&&!/data-rvs="data" open/.test(h);
  r.same=I.every(x=>h.includes(esc(x.t)))&&(h.match(/<li><span class="rvp">/g)||[]).length===I.length;
@@ -4332,3 +4332,104 @@ const _q35st=selftest2;selftest2=function(o,T){_q35st(o,T);const r={},f0=RVF,o0=
  A.rvF('clr:');A.rvAll('0');h=vRV();r.all=!/<details[^>]*open/.test(h);A.rvAll('1');h=vRV();r.allOpen=(h.match(/<details[^>]*open/g)||[]).length>=5;
  T('rvx',()=>vRV());
 }catch(e){r.err=e.message}finally{RVF=f0;RV_OPEN=o0}o.rvx=r};
+
+// q36.js (2026-12-19): مراجعة المنشأة (طلب نضال: 1 2 3 4): طباعة التقرير، وسجل التقدم، وترتيب البنود حسب الأولوية، و«وش أسوي الحين؟»
+document.head.insertAdjacentHTML('beforeend',`<style id="q36css">
+.rvnow{background:linear-gradient(135deg,#2c2045,#4a3478);color:#fff;border-radius:14px;padding:12px 14px;margin:10px 0}
+.rvnow h3{margin:0 0 8px;font-size:15px;color:#fff}.rvnow ol{margin:0;padding:0;list-style:none;display:grid;gap:8px;counter-reset:n}
+.rvnow li{display:grid;grid-template-columns:26px 1fr auto;gap:10px;align-items:center;background:rgba(255,255,255,.08);border-radius:10px;padding:8px 10px;counter-increment:n}
+.rvnow li::before{content:counter(n);width:26px;height:26px;border-radius:50%;background:#fff;color:#2c2045;display:grid;place-items:center;font-weight:700;font-size:13px}
+.rvnow li b{display:block;font-size:14px}.rvnow li small{opacity:.85;font-size:12px}.rvnow .b{background:#fff;color:#2c2045;border-color:#fff}
+.rvnow p{margin:0;opacity:.9}
+.rvbd{display:inline-block;border-radius:9px;padding:0 7px;font-size:11px;color:#fff;margin-inline-start:6px;vertical-align:middle;white-space:nowrap}
+.rvbd.od{background:#d64545}.rvbd.sn{background:#e8952a}.rvbd.ft{background:#9a8fb0}.rvbd.am{background:#5b6475}
+.rvhc{width:100%;height:auto;display:block}.rvhd{font-size:13px;margin:0 0 6px}
+.md.rvpm{max-width:860px}
+.rvr{font-size:12px;color:#222;line-height:1.5}.rvr h2{margin:0;font-size:18px}.rvr h3{font-size:14px;margin:14px 0 6px;border-bottom:2px solid #6b3fb6;padding-bottom:3px}
+.rvr-h{display:flex;justify-content:space-between;align-items:center;gap:12px}.rvr-h p{margin:2px 0 0;color:#555}
+.rvr-sc{border:4px solid;border-radius:50%;width:74px;height:74px;display:grid;place-items:center;text-align:center;flex:none}.rvr-sc b{font-size:22px;line-height:1}.rvr-sc small{font-size:10px}
+.rvr table{width:100%;border-collapse:collapse;margin:4px 0}.rvr th,.rvr td{border:1px solid #ddd;padding:4px 6px;text-align:start;vertical-align:top}.rvr th{background:#f3eefb}
+.rvr .lv{display:inline-block;width:8px;height:8px;border-radius:50%;margin-inline-end:4px}.rvr-note{color:#666;font-size:11px;margin:6px 0 0}
+.rvr .bar{display:inline-block;height:8px;border-radius:4px;vertical-align:middle}
+#rvpr{display:none}
+@media print{html.rvp body>*:not(#rvpr){display:none!important}html.rvp #rvpr{display:block!important}html.rvp body{background:#fff}.rvr h3{break-after:avoid}.rvr tr{break-inside:avoid}}
+</style>`);
+RV_DEF.hist=1;
+// ---- 3) الأولوية: الموعد أو المبلغ من نص البند ----
+function rvPri(x){const t=String(x.t||'');let due=null,amt=null,m;
+ if(m=t.match(/منتهي(?:ة)? منذ (\d+) يوم/))due=-(+m[1]);
+ else if(m=t.match(/(?:تنتهي|ينتهي|تستحق) بعد (\d+) يوم/))due=+m[1];
+ else if(m=t.match(/باقي (\d+) يوم على مهلة/))due=+m[1];
+ else if(m=t.match(/خلال (\d+) (?:أيام|يوم)/))due=+m[1];
+ else if(/منتهي(?:ة)?(?:$|[^\u0621-\u064a])/.test(t))due=-0.5;
+ if(m=t.match(/([\d][\d,]*(?:\.\d+)?) ريال/))amt=+m[1].replace(/,/g,'');
+ return {due,amt}}
+const rvKey=x=>{const p=rvPri(x);return p.due!=null&&p.due<=30?[0,p.due]:p.amt?[1,-p.amt]:p.due!=null?[2,p.due]:[3,0]};
+const rvLvN={a:0,b:1,c:2};
+function rvSort(I,byLv){return I.map((x,i)=>[x,i,rvKey(x)]).sort((p,q)=>(byLv?(rvLvN[p[0].lv]-rvLvN[q[0].lv]):0)||(p[2][0]-q[2][0])||(p[2][1]-q[2][1])||(p[1]-q[1])).map(p=>p[0])}
+function rvBadge(x){const p=rvPri(x);if(p.due!=null){if(p.due<0)return `<span class="rvbd od">${p.due===-0.5?'منتهي':'متأخر '+(-p.due)+' يوم'}</span>`;return `<span class="rvbd ${p.due<=30?'sn':'ft'}">باقي ${p.due} يوم</span>`}return p.amt?`<span class="rvbd am">${money(p.amt)} ريال</span>`:''}
+rvList=function(I){const L={a:['عاجل','rva'],b:['قريب','rvb'],c:['للمتابعة','rvc']},P={};I.forEach(x=>{const k=rvPl(x.r);P[k]=(P[k]||0)+1});
+ const n=l=>I.filter(x=>x.lv===l).length,ch=(t,v,lab,c)=>`<button data-a="rvF" data-x="${t}:${v}" aria-pressed="${RVF[t]===v}">${lab}<small>${c}</small></button>`;
+ const F=rvSort(I.filter(x=>(RVF.lv==='all'||x.lv===RVF.lv)&&(RVF.pl==='all'||rvPl(x.r)===RVF.pl)));
+ const li=x=>`<li><span class="rvp">${RV_PL[rvPl(x.r)]}</span><div><b>${esc(x.t)}</b>${rvBadge(x)}${x.who?`<small>${esc(x.who)}</small>`:''}</div><a class="b" href="${rvHref(x.r)}">افتح</a></li>`;
+ const grp=['a','b','c'].map(l=>{const g=F.filter(x=>x.lv===l);return g.length?`<h3 class="rvh ${L[l][1]} rvgh" id="rvg-${l}"><i></i>${L[l][0]} <small>(${g.length})</small></h3><ul class="rvl">${g.map(li).join('')}</ul>`:''}).join('');
+ return (I.length?`<div class="rvf" role="group" aria-label="المستوى">${ch('lv','all','الكل',I.length)}${['a','b','c'].map(l=>ch('lv',l,L[l][0],n(l))).join('')}</div><div class="rvf" role="group" aria-label="المنصة">${ch('pl','all','كل المنصات',I.length)}${Object.keys(P).map(k=>ch('pl',k,RV_PL[k]||k,P[k])).join('')}</div><p class="dbp">مرتبة حسب الأولوية: المتأخر أول، بعده الأقرب موعداً، بعده الأعلى مبلغاً.</p>`:'')+(grp||`<p class="okm">${I.length?'ما فيه بنود بهالفلتر.':'ما فيه شي ناقص في المنشأة الحين.'}</p>`)};
+// ---- 4) وش أسوي الحين؟ ----
+function rvNow(I){const T=rvSort(I,1).slice(0,3);if(!T.length)return `<div class="rvnow"><h3>وش أسوي الحين؟</h3><p>ما عندك شي ناقص الحين. المنشأة ممتازة.</p></div>`;
+ return `<div class="rvnow"><h3>وش أسوي الحين؟</h3><ol>${T.map(x=>`<li><div><b>${esc(x.t)}</b><small>${RV_PL[rvPl(x.r)]}${x.who?' · '+esc(x.who):''}</small>${rvBadge(x)}</div><a class="b" href="${rvHref(x.r)}">افتح</a></li>`).join('')}</ol></div>`}
+// ---- 2) سجل التقدم ----
+function rvMetrics(I){const n=l=>I.filter(x=>x.lv===l).length,a=n('a'),b=n('b'),c=n('c'),A_=active(),pct=(x,y)=>y?x*100/y:100,ns=A_.filter(e=>!e.saudi),R=[];
+ try{R.push([pct(A_.filter(e=>(e.c||{}).st==='موثق').length,A_.length),'العقود الموثقة'])}catch(e){}
+ try{if(ns.length)R.push([pct(ns.filter(e=>{const w=wpS(e);return w.k!=='exp'&&w.k!=='late'}).length,ns.length),'رخص العمل السارية'])}catch(e){}
+ try{R.push([pct(A_.filter(e=>e.gosi).length,A_.length),'المسجلين في التأمينات'])}catch(e){}
+ try{const w=typeof lnWps==='function'?lnWps(S):null;if(w!=null)R.push([w,'حماية الأجور'])}catch(e){}
+ const base=R.length?R.reduce((t,r)=>t+r[0],0)/R.length:100,score=Math.max(0,Math.min(100,Math.round(base-a*2-b)));
+ try{if(A_.length){const m=M();R.push([m.ratio,'التوطين'])}}catch(e){}
+ return {a,b,c,score,R,word:score>=85?'ممتاز':score>=70?'جيد':score>=50?'يحتاج متابعة':'حرج'}}
+function rvRec(){if(typeof BK_LOCK!=='undefined'&&BK_LOCK)return;if(!S||!Array.isArray(S.emps)||/^#selftest/.test(location.hash))return;const m=rvMetrics(rvItems());
+ if(!Array.isArray(S.rvHist))S.rvHist=[];const h=S.rvHist,e={d:S.day,s:m.score,a:m.a,b:m.b,c:m.c},l=h[h.length-1];
+ if(l&&l.d===e.d)Object.assign(l,e);else{h.push(e);h.sort((x,y)=>x.d-y.d)}if(h.length>120)h.splice(0,h.length-120)}
+const _q36s=save;save=function(){try{rvRec()}catch(e){}return _q36s.apply(this,arguments)};
+function rvChart(H){H=(H||[]).slice(-60);if(H.length<2)return `<p class="dbp">سجل التقدم يتسجل يوم بيوم. حل بنود أو قدّم الوقت في المحاكي من «تلميحات»، وارجع هنا تشوف الخط يتحرك.</p>${H.length?`<p class="rvhd">اليوم ${fmt(H[0].d)}: <b>${H[0].s}</b> من 100</p>`:''}`;
+ const W=600,Hh=180,px=34,py=14,d0=H[0].d,d1=H[H.length-1].d,sx=d=>px+(W-px-10)*((d-d0)/((d1-d0)||1)),sy=s=>py+(Hh-py-26)*(1-s/100);
+ const band=(y0,y1,c)=>`<rect x="${px}" y="${sy(y1)}" width="${W-px-10}" height="${sy(y0)-sy(y1)}" fill="${c}" opacity=".12"/>`;
+ const pts=H.map(h=>`${sx(h.d).toFixed(1)},${sy(h.s).toFixed(1)}`).join(' '),L=H[H.length-1],P=H[H.length-2],df=L.s-P.s;
+ return `<p class="rvhd">آخر تسجيل ${fmt(L.d)}: <b>${L.s}</b> من 100 <span class="rvbd ${df>0?'':'od'}" style="${df>0?'background:#2e9e5b':df===0?'background:#9a8fb0':''}">${df>0?'+':''}${df} من التسجيل اللي قبله</span></p>
+ <svg class="rvhc" viewBox="0 0 ${W} ${Hh}" direction="ltr" style="direction:ltr" role="img" aria-label="سجل صحة الامتثال">${band(0,50,'#d64545')}${band(50,70,'#e8952a')}${band(70,85,'#d9b21f')}${band(85,100,'#2e9e5b')}
+ ${[0,50,100].map(v=>`<text x="${px-6}" y="${sy(v)+4}" font-size="10" text-anchor="end" fill="#777">${v}</text>`).join('')}
+ <polyline points="${pts}" fill="none" stroke="#6b3fb6" stroke-width="2.5" stroke-linejoin="round"/>${H.map(h=>`<circle cx="${sx(h.d).toFixed(1)}" cy="${sy(h.s).toFixed(1)}" r="3.5" fill="${dbCol(h.s)}"><title>${fmt(h.d)}: ${h.s}</title></circle>`).join('')}
+ <text x="${px}" y="${Hh-6}" font-size="10" fill="#777">${fmt(d0)}</text><text x="${W-10}" y="${Hh-6}" font-size="10" fill="#777" text-anchor="end">${fmt(d1)}</text></svg>`}
+// ---- 1) طباعة التقرير ----
+function rvReport(){const I=rvItems(),m=rvMetrics(I),K=rvKpi(),T=rvSort(I,1),U=dbUpcoming().filter(u=>u.left<=90),LV={a:['عاجل','#d64545'],b:['قريب','#e8952a'],c:['للمتابعة','#3b7fd0']};
+ const due=x=>{const p=rvPri(x);return p.due!=null?(p.due<0?(p.due===-0.5?'منتهي':'متأخر '+(-p.due)+' يوم'):'باقي '+p.due+' يوم'):p.amt?money(p.amt)+' ريال':''};
+ return `<div class="rvr"><div class="rvr-h"><div><h2>تقرير مراجعة المنشأة</h2><p>${esc((S.est&&S.est.name)||'')} · اليوم في المحاكي ${fmt(S.day)}</p></div><div class="rvr-sc" style="border-color:${dbCol(m.score)}"><div><b>${m.score}</b><br><small>${m.word}</small></div></div></div>
+ <p class="rvr-note">بيئة تدريب ببيانات وهمية. التقرير محسوب من بيانات المحاكي، وغير تابع لأي جهة حكومية. مؤشر صحة الامتثال تدريبي (في المحاكي).</p>
+ <h3>الملخص</h3><table><tr>${K.map(k=>`<th>${k[0]}</th>`).join('')}<th>عاجل</th><th>قريب</th><th>للمتابعة</th></tr><tr>${K.map(k=>`<td><b>${esc(k[1])}</b><br><small>${esc(k[2])}</small></td>`).join('')}<td>${m.a}</td><td>${m.b}</td><td>${m.c}</td></tr></table>
+ <h3>المؤشرات الحيوية</h3><table>${m.R.map(([p,l])=>`<tr><td>${l}</td><td style="width:70px">${Math.round(p)}%</td><td><span class="bar" style="width:${Math.max(2,Math.round(p))}%;background:${l==='التوطين'?'#6b3fb6':dbCol(p)}"></span></td></tr>`).join('')}</table>
+ <h3>وش أسوي الحين؟</h3><ol>${T.slice(0,3).map(x=>`<li><b>${esc(x.t)}</b>${x.who?' · '+esc(x.who):''} (${RV_PL[rvPl(x.r)]})</li>`).join('')||'<li>ما فيه شي ناقص.</li>'}</ol>
+ <h3>البنود المفتوحة (${I.length})</h3><table><tr><th>#</th><th>المستوى</th><th>المنصة</th><th>البند</th><th>الموظف</th><th>الموعد أو المبلغ</th></tr>${T.map((x,i)=>`<tr><td>${i+1}</td><td><span class="lv" style="background:${LV[x.lv][1]}"></span>${LV[x.lv][0]}</td><td>${RV_PL[rvPl(x.r)]}</td><td>${esc(x.t)}</td><td>${esc(x.who||'')}</td><td>${due(x)}</td></tr>`).join('')}</table>
+ <h3>التواريخ الجاية (90 يوم)</h3>${U.length?`<table><tr><th>النوع</th><th>الاسم</th><th>الحالة</th></tr>${U.map(u=>`<tr><td>${esc(u.t)}</td><td>${esc(u.who||'')}</td><td>${u.left<0?'منتهي من '+(-u.left)+' يوم':'باقي '+u.left+' يوم'}</td></tr>`).join('')}</table>`:'<p>ما فيه شي ينتهي خلال 90 يوم.</p>'}
+ ${(S.rvHist||[]).length>1?`<h3>سجل التقدم</h3>${rvChart(S.rvHist)}`:''}
+ <p class="rvr-note">طُبع من محاكي المنصات الحكومية (بيئة تدريب).</p></div>`}
+function rvDoPrint(){let c=document.getElementById('rvpr');if(c)c.remove();document.body.insertAdjacentHTML('beforeend',`<div id="rvpr">${rvReport()}</div>`);
+ const h=document.documentElement,done=()=>{h.classList.remove('rvp');const x=document.getElementById('rvpr');if(x)x.remove();removeEventListener('afterprint',done)};
+ h.classList.add('rvp');addEventListener('afterprint',done);setTimeout(()=>{try{print()}catch(e){}setTimeout(()=>{if(!matchMedia('print').matches&&h.classList.contains('rvp'))done()},1500)},80)}
+A.rvPrint=()=>{modal(`<div class="rvr-prev">${rvReport()}</div>`,[['اطبع أو احفظه PDF',()=>{rvDoPrint();return false},'pri'],['إغلاق',X]]);setTimeout(()=>{const d=document.querySelector('#ov .md');if(d)d.classList.add('rvpm')},0)};
+// ---- تركيبها في الصفحة ----
+const _q36v=vRV;vRV=function(){let h=_q36v.apply(this,arguments);let I=[];try{I=rvItems()}catch(e){}
+ h=h.replace('<div class="rvbar">','<div class="rvbar"><button class="b pri" data-a="rvPrint">طباعة التقرير</button>');
+ h=h.replace('<section class="dbx"',rvNow(I)+'<section class="dbx"');
+ const H=S.rvHist||[],L=H[H.length-1],P=H[H.length-2];
+ h=h.replace('<details class="rvs" data-rvs="items"',rvSec('hist','سجل التقدم',rvChart(H),L&&P?`<span class="cnt">${L.s-P.s>0?'+':''}${L.s-P.s}</span>`:'')+'<details class="rvs" data-rvs="items"');
+ return h};
+const _q36st=selftest2;selftest2=function(o,T){_q36st(o,T);const r={},hs=S.rvHist,dy=S.day;try{
+ const P=t=>rvPri({t});r.pri=P('رخصة العمل منتهية منذ 5 يوم').due===-5&&P('رخصة العمل تنتهي بعد 10 يوم (2026/12/22)').due===10&&P('مخالفة قائمة: عدم وجود لائحة تنظيم عمل معتمدة (5,000 ريال)').amt===5000&&P('فاتورة نوفمبر 2026 تستحق بعد 3 يوم: 7,893 ريال').due===3&&P('الشهادة الصحية منتهية').due<0&&P('ما له موقع عمل في قوى').due===null;
+ const I=rvItems(),Sa=rvSort(I.filter(x=>x.lv==='a'));r.sort=Sa.length<2||rvKey(Sa[0])[0]===0;
+ const top=rvSort(I,1).slice(0,3);r.nowLv=top.every((x,i)=>i===0||rvLvN[x.lv]>=rvLvN[top[i-1].lv]);
+ const v=vRV();r.now=v.includes('وش أسوي الحين؟')&&(v.match(/class="rvnow"[\s\S]*?<\/ol>/)||[''])[0].split('<li>').length-1===Math.min(3,I.length);
+ r.btn=v.includes('data-a="rvPrint"')&&v.includes('data-rvs="hist"');r.keep=(v.match(/<li><span class="rvp">/g)||[]).length===I.length;
+ S.rvHist=[{d:0,s:50,a:1,b:1,c:1},{d:3,s:62,a:1,b:0,c:1}];const c=rvChart(S.rvHist);r.chart=c.includes('<polyline')&&c.includes('+12');
+ const rp=rvReport();r.report=rp.includes('تقرير مراجعة المنشأة')&&rp.includes('<table>')&&(rp.match(/<tr><td>\d+<\/td>/g)||[]).length===I.length;
+ S.rvHist=[];const was=location.hash;r.rec=typeof rvRec==='function';
+ T('rvy',()=>rvReport());
+}catch(e){r.err=e.message}finally{S.rvHist=hs;S.day=dy}o.rvy=r};
