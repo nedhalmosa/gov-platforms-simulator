@@ -4178,3 +4178,84 @@ const _q33st=selftest2;selftest2=function(o,T){_q33st(o,T);const r={};try{
  const sw=W;W={data:{}};A.hnCp(JSON.stringify(['iban','SA03']));r.fill=W.data.iban==='SA03';W=sw;
  T('hncp',()=>'زر نسخ البيانات المساعدة: '+h.length+' حرف في المثال');
 }catch(e){r.err=e.message}o.hncp=r};
+
+// q34.js (2026-12-19): لوحة مؤشرات تفاعلية أعلى «مراجعة المنشأة» (طلب نضال). تضيف فوق الموجود بدون ما تحذف أو تغيّر أي بند أو إجراء
+document.head.insertAdjacentHTML('beforeend',`<style id="q34css">
+.dbx{display:grid;gap:12px;margin:12px 0 16px}
+.dbx .dbr{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+.dbx .dbc{background:#fff;border:1px solid var(--line,#e6e1ee);border-radius:14px;padding:12px 14px;box-shadow:0 1px 2px rgba(44,32,69,.05)}
+.dbx h3{margin:0 0 8px;font-size:15px}
+.dbsc{display:flex;align-items:center;gap:14px}
+.dbring{position:relative;width:96px;height:96px;flex:none}.dbring svg{width:96px;height:96px;transform:rotate(-90deg)}
+.dbring circle{fill:none;stroke-width:10}.dbring .bg{stroke:#eee9f5}.dbring .fg{stroke-linecap:round;transition:stroke-dashoffset 1s ease}
+.dbring b{position:absolute;inset:0;display:grid;place-items:center;font-size:24px}.dbring b small{display:block;font-size:10px;color:#777;font-weight:400;margin-top:-26px}
+.dbsc .dbw{font-weight:700;font-size:16px}.dbsc p{margin:4px 0 0;font-size:12px;color:#666}
+.dbt{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px}
+.dbt button{border:0;border-radius:12px;padding:10px 12px;text-align:start;cursor:pointer;color:#fff;font:inherit;transition:transform .15s,box-shadow .15s}
+.dbt button:hover{transform:translateY(-2px);box-shadow:0 4px 12px rgba(0,0,0,.15)}
+.dbt button b{display:block;font-size:26px;line-height:1.1}.dbt button small{font-size:12px;opacity:.95}
+.dbt .dta{background:linear-gradient(135deg,#d64545,#b8323c)}.dbt .dtb{background:linear-gradient(135deg,#e8952a,#d0761b)}.dbt .dtc{background:linear-gradient(135deg,#3b7fd0,#2c62a8)}.dbt .dtd{background:linear-gradient(135deg,#6b3fb6,#53308f)}
+.dbm{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:10px}
+.dbm>div{text-align:center}.dbm .dbring{width:78px;height:78px;margin:0 auto}.dbm .dbring svg{width:78px;height:78px}.dbm .dbring b{font-size:17px}
+.dbm small{display:block;font-size:12px;color:#555;margin-top:4px}
+.dbbar{display:grid;gap:7px}.dbbar a{display:grid;grid-template-columns:90px 1fr 28px;align-items:center;gap:8px;text-decoration:none;color:inherit;font-size:13px}
+.dbbar i{display:block;height:10px;border-radius:6px;background:#eee9f5;overflow:hidden}.dbbar i u{display:block;height:100%;border-radius:6px;transition:width .9s ease}
+.dbchips{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px}.dbchips button{border:1px solid #d9cfea;background:#fff;border-radius:14px;padding:2px 10px;font:inherit;font-size:12px;cursor:pointer}.dbchips button[aria-pressed=true]{background:#6b3fb6;color:#fff;border-color:#6b3fb6}
+.dbup{list-style:none;margin:0;padding:0;display:grid;gap:6px;max-height:260px;overflow:auto}
+.dbup li{display:grid;grid-template-columns:auto 1fr auto;gap:8px;align-items:center;font-size:13px;border-bottom:1px dashed #eee;padding-bottom:5px}
+.dbup .dl{border-radius:10px;padding:1px 8px;font-size:12px;color:#fff;white-space:nowrap}
+.dbup a{font-size:12px}@media(max-width:520px){.dbup li{grid-template-columns:1fr auto}.dbup .dl{grid-column:1/-1;justify-self:start}}
+.dbp{font-size:11px;color:#777;margin:6px 0 0}
+</style>`);
+let DB_WIN=60,DB_ANIM='';
+const dbCol=p=>p>=80?'#2e9e5b':p>=60?'#e8952a':'#d64545';
+const dbRing=(p,lab,big,col)=>{const r=big?40:32,c=2*Math.PI*r,v=Math.max(0,Math.min(100,Math.round(p||0)));return `<div class="dbring"><svg viewBox="0 0 ${2*r+12} ${2*r+12}"><circle class="bg" cx="${r+6}" cy="${r+6}" r="${r}"/><circle class="fg" cx="${r+6}" cy="${r+6}" r="${r}" stroke="${col||dbCol(v)}" stroke-dasharray="${c.toFixed(1)}" stroke-dashoffset="${c.toFixed(1)}" data-off="${(c*(1-v/100)).toFixed(1)}"/></svg><b><span><span data-cnt="${v}">${v}</span>${lab||''}</span></b></div>`};
+function dbUpcoming(){const U=[],day=S.day,add=(t,who,d,r)=>{if(typeof d==='number')U.push({t,who,left:d-day,r})},go=f=>{try{f()}catch(e){}};
+ go(()=>active().forEach(e=>{if(!e.saudi){add('الإقامة',e.name,e.iq,'#m/home');add('رخصة العمل',e.name,e.wp,'#svc/permits');if(e.pp)add('الجواز',e.name,e.pp.exp,'#m/home')}}));
+ go(()=>{if(S.cc)add('اشتراك الغرفة','',S.cc.exp,'#c/home')});
+ go(()=>((S.bl&&S.bl.lic)||[]).forEach(l=>{if(l.st!=='ملغاة')add('رخصة بلدي',l.name,l.exp,'#b/home')}));
+ go(()=>((S.bl&&S.bl.hc)||[]).forEach(h=>add('الشهادة الصحية',(S.emps.find(e=>e.id===h.eid)||{}).name||'',h.exp,'#b/home')));
+ go(()=>(S.users||[]).forEach(u=>{if(u.st!=='موقوف')add('اشتراك قوى',u.name,u.exp,'#payusers')}));
+ go(()=>{if(typeof S.mqSub==='number')add('اشتراك مقيم','',S.mqSub,'#m/home')});
+ return U.sort((a,b)=>a.left-b.left)}
+function dbHtml(I){const n=l=>I.filter(x=>x.lv===l).length,a=n('a'),b=n('b'),c=n('c');
+ const U=dbUpcoming(),soon=U.filter(u=>u.left>=0&&u.left<=30).length;
+ const A=active(),pct=(x,y)=>y?x*100/y:100,ns=A.filter(e=>!e.saudi);let rings=[];
+ try{rings.push([pct(A.filter(e=>(e.c||{}).st==='موثق').length,A.length),'العقود الموثقة'])}catch(e){}
+ try{if(ns.length)rings.push([pct(ns.filter(e=>{const w=wpS(e);return w.k!=='exp'&&w.k!=='late'}).length,ns.length),'رخص العمل السارية'])}catch(e){}
+ try{rings.push([pct(A.filter(e=>e.gosi).length,A.length),'المسجلين في التأمينات'])}catch(e){}
+ try{const w=typeof lnWps==='function'?lnWps(S):null;if(w!=null)rings.push([w,'حماية الأجور'])}catch(e){}
+ const base=rings.length?rings.reduce((t,r)=>t+r[0],0)/rings.length:100,score=Math.max(0,Math.min(100,Math.round(base-a*2-b)));
+ try{if(A.length){const m=M();rings.push([m.ratio,'التوطين','#6b3fb6'])}}catch(e){}
+ const word=score>=85?'ممتاز':score>=70?'جيد':score>=50?'يحتاج متابعة':'حرج';
+ const P={};I.forEach(x=>{const k=rvPl(x.r);P[k]=(P[k]||0)+1});const PC={qiwa:'#6b3fb6',mq:'#c0392b',gs:'#2f5fb3',md:'#1f8f86',cc:'#7a6a1e',bl:'#8e2d3a',bz:'#a3366f',sn:'#4f7d2f'},mx=Math.max(1,...Object.values(P));
+ const bars=Object.keys(P).sort((x,y)=>P[y]-P[x]).map(k=>{const f=I.find(x=>rvPl(x.r)===k);return `<a href="${rvHref(f.r)}"><span>${RV_PL[k]||k}</span><i><u style="width:0" data-w="${Math.round(P[k]*100/mx)}%" data-c="${PC[k]||'#6b3fb6'}"></u></i><b data-cnt="${P[k]}">${P[k]}</b></a>`}).join('');
+ const W=U.filter(u=>u.left<=DB_WIN),lc=l=>l<0?'#d64545':l<=30?'#e8952a':l<=60?'#d9b21f':'#2e9e5b';
+ const ups=W.length?W.map(u=>`<li><span class="dl" style="background:${lc(u.left)}">${u.left<0?'منتهي من '+(-u.left)+' يوم':'باقي '+u.left+' يوم'}</span><span><b>${esc(u.t)}</b>${u.who?' · '+esc(u.who):''}</span><a href="${rvHref(u.r)}">افتح</a></li>`).join(''):'<li>ما فيه شي ينتهي خلال هالفترة.</li>';
+ return `<section class="dbx" aria-label="لوحة المؤشرات">
+ <div class="dbr"><div class="dbc"><h3>صحة الامتثال</h3><div class="dbsc">${dbRing(score,'',1)}<div><div class="dbw" style="color:${dbCol(score)}">${word}</div><p>${a+b+c} بند مفتوح</p><p class="dbp">المؤشر تدريبي: متوسط المؤشرات الحيوية، ناقص 2 لكل بند عاجل و1 لكل بند قريب (في المحاكي).</p></div></div></div>
+ <div class="dbc"><h3>البنود المفتوحة</h3><div class="dbt"><button class="dta" data-a="dbGo" data-x="a"><b data-cnt="${a}">${a}</b><small>عاجل</small></button><button class="dtb" data-a="dbGo" data-x="b"><b data-cnt="${b}">${b}</b><small>قريب</small></button><button class="dtc" data-a="dbGo" data-x="c"><b data-cnt="${c}">${c}</b><small>للمتابعة</small></button><button class="dtd" data-a="dbGo" data-x="up"><b data-cnt="${soon}">${soon}</b><small>ينتهي خلال 30 يوم</small></button></div></div></div>
+ ${rings.length?`<div class="dbc"><h3>المؤشرات الحيوية</h3><div class="dbm">${rings.map(([p,l,col])=>`<div>${dbRing(p,'%',0,col)}<small>${l}</small></div>`).join('')}</div></div>`:''}
+ <div class="dbr">${bars?`<div class="dbc"><h3>البنود حسب المنصة</h3><div class="dbbar">${bars}</div></div>`:''}
+ <div class="dbc" id="dbup"><h3>التواريخ الجاية</h3><div class="dbchips">${[30,60,90].map(w=>`<button data-a="dbWin" data-x="${w}" aria-pressed="${DB_WIN===w}">خلال ${w} يوم</button>`).join('')}</div><ul class="dbup">${ups}</ul></div></div>
+ </section>`}
+A.dbGo=x=>{setTimeout(()=>{const el=x==='up'?document.getElementById('dbup'):document.getElementById('rvg-'+x);if(el)el.scrollIntoView({behavior:'smooth',block:'start'})},60)};
+A.dbWin=x=>{DB_WIN=+x||60};
+const _q34v=vRV;vRV=function(){let h=_q34v.apply(this,arguments);let I=[];try{I=rvItems()}catch(e){}
+ ['a','b','c'].forEach(l=>{h=h.replace(`<div class="card"><h3 class="rvh rv${l}">`,`<div class="card" id="rvg-${l}"><h3 class="rvh rv${l}">`)});
+ let d='';try{d=dbHtml(I)}catch(e){d=''}
+ const i=h.indexOf('<div class="rvk">');return i<0?h:h.slice(0,i)+d+h.slice(i)};
+function dbAnim(){const fresh=DB_ANIM!==location.hash;DB_ANIM=location.hash;
+ requestAnimationFrame(()=>{document.querySelectorAll('.dbring .fg').forEach(c=>c.style.strokeDashoffset=c.dataset.off);
+  document.querySelectorAll('.dbbar u').forEach(u=>{u.style.background=u.dataset.c;u.style.width=u.dataset.w});
+  if(!fresh)return;document.querySelectorAll('.dbx [data-cnt]').forEach(el=>{const t=+el.dataset.cnt;if(!(t>0))return;const t0=performance.now();const st=n=>{const k=Math.min(1,(n-t0)/700);el.textContent=Math.round(t*k*(2-k));if(k<1)requestAnimationFrame(st)};requestAnimationFrame(st)})})}
+const _q34r=render;render=function(){const r=_q34r.apply(this,arguments);if(/^#rv(\/|$)/.test(location.hash))try{dbAnim()}catch(e){}else DB_ANIM='';return r};
+const _q34st=selftest2;selftest2=function(o,T){_q34st(o,T);const r={};try{
+ const h=vRV();r.dash=h.includes('class="dbx"')&&h.includes('صحة الامتثال');
+ r.keep=h.includes('class="rvk"')&&h.includes('مراجعة المنشأة')&&(h.match(/class="rvl"/g)||[]).length>=1;
+ r.ids=h.includes('id="rvg-a"')||!h.includes('class="rvh rva"');
+ r.up=Array.isArray(dbUpcoming())&&dbUpcoming().length>0;
+ const w=DB_WIN;A.dbWin('30');r.win=DB_WIN===30;DB_WIN=w;
+ r.ring=dbRing(75,'%').includes('data-off');
+ T('db',()=>vRV());
+}catch(e){r.err=e.message}o.db=r};
