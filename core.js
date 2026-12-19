@@ -4259,3 +4259,76 @@ const _q34st=selftest2;selftest2=function(o,T){_q34st(o,T);const r={};try{
  r.ring=dbRing(75,'%').includes('data-off');
  T('db',()=>vRV());
 }catch(e){r.err=e.message}o.db=r};
+
+// q35.js (2026-12-19): ترتيب «مراجعة المنشأة» بطريقة احترافية (طلب نضال): اللوحة فوق، وكل قسم ينطوي وينفتح ويتذكر حالته،
+// والبنود في قائمة وحدة بفلتر حسب المستوى والمنصة. ما انحذف ولا تغيّر أي بند أو إجراء: نفس البنود ونفس روابط «افتح» ونفس الأقسام.
+document.head.insertAdjacentHTML('beforeend',`<style id="q35css">
+.rvbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:2px 0 10px}.rvbar .b{font-size:13px}
+details.rvs{background:#fff;border:1px solid var(--line,#e6e1ee);border-radius:14px;margin:12px 0;box-shadow:0 1px 2px rgba(44,32,69,.05)}
+details.rvs>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:8px;padding:12px 14px;font-weight:700;font-size:15px;user-select:none;border-radius:14px}
+details.rvs>summary:hover{background:#faf8fd}details.rvs>summary::-webkit-details-marker{display:none}
+details.rvs>summary::after{content:"";margin-inline-start:auto;width:8px;height:8px;border-inline-end:2px solid #8a7fa0;border-bottom:2px solid #8a7fa0;transform:rotate(45deg);transition:transform .2s;flex:none}
+details.rvs[open]>summary::after{transform:rotate(-135deg)}
+html:not([dir=ltr]) details.rvs>summary::after{transform:rotate(-45deg)}html:not([dir=ltr]) details.rvs[open]>summary::after{transform:rotate(135deg)}
+details.rvs>summary .cnt{background:#f1ecf9;color:#6b3fb6;border-radius:10px;padding:0 8px;font-size:12px;font-weight:600}
+details.rvs>summary small{font-weight:400;color:#777;font-size:12px}
+.rvsb{padding:0 14px 14px}.rvsb>.card{border:0;box-shadow:none;margin:0;padding:0;background:none}.rvsb>.card>h3:first-child{display:none}
+.dbr2{display:grid;gap:0 12px;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));align-items:start}
+.rvf{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 8px}.rvf button{border:1px solid #d9cfea;background:#fff;border-radius:14px;padding:3px 10px;font:inherit;font-size:12px;cursor:pointer}
+.rvf button[aria-pressed=true]{background:#6b3fb6;color:#fff;border-color:#6b3fb6}.rvf button small{opacity:.8;margin-inline-start:5px}
+.rvgh{margin:12px 0 6px;font-size:14px}.dbx .rvk{margin:0}
+.dbbar button{display:grid;grid-template-columns:90px 1fr 28px;align-items:center;gap:8px;border:0;background:none;font:inherit;font-size:13px;cursor:pointer;padding:3px 4px;text-align:start;color:inherit;border-radius:8px;width:100%}
+.dbbar button:hover{background:#faf8fd}.dbbar button[aria-pressed=true]{background:#f1ecf9}.dbbar button[aria-pressed=true] span{font-weight:700;color:#6b3fb6}
+</style>`);
+const RV_DEF={ark:1,ind:1,items:1,pl:1,up:1,data:0,bk:0};let RV_OPEN={};try{RV_OPEN=JSON.parse(localStorage.getItem('ln-rv-open')||'{}')||{}}catch(e){}
+const rvIsOpen=k=>k in RV_OPEN?!!RV_OPEN[k]:!!RV_DEF[k],rvSave=()=>{try{localStorage.setItem('ln-rv-open',JSON.stringify(RV_OPEN))}catch(e){}};
+document.addEventListener('toggle',e=>{const d=e.target;if(d&&d.matches&&d.matches('details.rvs[data-rvs]')&&RV_OPEN[d.dataset.rvs]!==d.open&&(d.dataset.rvs in RV_OPEN||d.open!==!!RV_DEF[d.dataset.rvs])){RV_OPEN[d.dataset.rvs]=d.open;rvSave()}},true);
+const rvSec=(k,t,body,extra)=>`<details class="rvs" data-rvs="${k}"${rvIsOpen(k)?' open':''}><summary>${t}${extra||''}</summary><div class="rvsb">${body}</div></details>`;
+let RVF={lv:'all',pl:'all'};
+const rvTo=k=>setTimeout(()=>{const el=document.querySelector('details[data-rvs="'+k+'"]');if(el)el.scrollIntoView({behavior:'smooth',block:'start'})},60);
+A.rvAll=x=>{Object.keys(RV_DEF).forEach(k=>RV_OPEN[k]=x==='1');rvSave()};
+A.rvF=x=>{const [t,v]=String(x).split(':');if(t==='clr')RVF={lv:'all',pl:'all'};else if(t==='lv'||t==='pl')RVF[t]=RVF[t]===v&&v!=='all'?'all':v;RV_OPEN.items=true;rvSave();rvTo('items')};
+A.dbGo=x=>{if(x==='up'){RV_OPEN.up=true;rvSave();rvTo('up');return}A.rvF('lv:'+x)};
+function rvDash(I){const n=l=>I.filter(x=>x.lv===l).length,a=n('a'),b=n('b'),c=n('c'),A_=active(),pct=(x,y)=>y?x*100/y:100,ns=A_.filter(e=>!e.saudi),R=[];
+ try{R.push([pct(A_.filter(e=>(e.c||{}).st==='موثق').length,A_.length),'العقود الموثقة'])}catch(e){}
+ try{if(ns.length)R.push([pct(ns.filter(e=>{const w=wpS(e);return w.k!=='exp'&&w.k!=='late'}).length,ns.length),'رخص العمل السارية'])}catch(e){}
+ try{R.push([pct(A_.filter(e=>e.gosi).length,A_.length),'المسجلين في التأمينات'])}catch(e){}
+ try{const w=typeof lnWps==='function'?lnWps(S):null;if(w!=null)R.push([w,'حماية الأجور'])}catch(e){}
+ const base=R.length?R.reduce((t,r)=>t+r[0],0)/R.length:100,score=Math.max(0,Math.min(100,Math.round(base-a*2-b)));
+ try{if(A_.length){const m=M();R.push([m.ratio,'التوطين','#6b3fb6'])}}catch(e){}
+ const word=score>=85?'ممتاز':score>=70?'جيد':score>=50?'يحتاج متابعة':'حرج',U=dbUpcoming(),soon=U.filter(u=>u.left>=0&&u.left<=30).length;
+ const pr=(lv)=>RVF.lv===lv?' aria-pressed="true"':'';
+ const top=`<div class="dbr"><div class="dbc"><h3>صحة الامتثال</h3><div class="dbsc">${dbRing(score,'',1)}<div><div class="dbw" style="color:${dbCol(score)}">${word}</div><p>${a+b+c} بند مفتوح</p><p class="dbp">المؤشر تدريبي: متوسط المؤشرات الحيوية، ناقص 2 لكل بند عاجل و1 لكل بند قريب (في المحاكي).</p></div></div></div>
+ <div class="dbc"><h3>البنود المفتوحة</h3><div class="dbt"><button class="dta" data-a="dbGo" data-x="a"${pr('a')}><b data-cnt="${a}">${a}</b><small>عاجل</small></button><button class="dtb" data-a="dbGo" data-x="b"${pr('b')}><b data-cnt="${b}">${b}</b><small>قريب</small></button><button class="dtc" data-a="dbGo" data-x="c"${pr('c')}><b data-cnt="${c}">${c}</b><small>للمتابعة</small></button><button class="dtd" data-a="dbGo" data-x="up"><b data-cnt="${soon}">${soon}</b><small>ينتهي خلال 30 يوم</small></button></div></div></div>`;
+ const rings=R.length?`<div class="dbm">${R.map(([p,l,col])=>`<div>${dbRing(p,'%',0,col)}<small>${l}</small></div>`).join('')}</div>`:'';
+ const P={};I.forEach(x=>{const k=rvPl(x.r);P[k]=(P[k]||0)+1});const PC={qiwa:'#6b3fb6',mq:'#c0392b',gs:'#2f5fb3',md:'#1f8f86',cc:'#7a6a1e',bl:'#8e2d3a',bz:'#a3366f',sn:'#4f7d2f'},mx=Math.max(1,...Object.values(P));
+ const bars=Object.keys(P).length?`<div class="dbbar">${Object.keys(P).sort((x,y)=>P[y]-P[x]).map(k=>`<button data-a="rvF" data-x="pl:${k}" aria-pressed="${RVF.pl===k}"><span>${RV_PL[k]||k}</span><i><u style="width:0" data-w="${Math.round(P[k]*100/mx)}%" data-c="${PC[k]||'#6b3fb6'}"></u></i><b>${P[k]}</b></button>`).join('')}</div><p class="dbp">اضغط على منصة عشان تشوف بنودها بس.</p>`:'';
+ const W=U.filter(u=>u.left<=DB_WIN),lc=l=>l<0?'#d64545':l<=30?'#e8952a':l<=60?'#d9b21f':'#2e9e5b';
+ const ups=`<div class="dbchips">${[30,60,90].map(w=>`<button data-a="dbWin" data-x="${w}" aria-pressed="${DB_WIN===w}">خلال ${w} يوم</button>`).join('')}</div><ul class="dbup">${W.length?W.map(u=>`<li><span class="dl" style="background:${lc(u.left)}">${u.left<0?'منتهي من '+(-u.left)+' يوم':'باقي '+u.left+' يوم'}</span><span><b>${esc(u.t)}</b>${u.who?' · '+esc(u.who):''}</span><a href="${rvHref(u.r)}">افتح</a></li>`).join(''):'<li>ما فيه شي ينتهي خلال هالفترة.</li>'}</ul>`;
+ return {top,rings,bars,ups,soon}}
+function rvList(I){const L={a:['عاجل','rva'],b:['قريب','rvb'],c:['للمتابعة','rvc']},P={};I.forEach(x=>{const k=rvPl(x.r);P[k]=(P[k]||0)+1});
+ const n=l=>I.filter(x=>x.lv===l).length,ch=(t,v,lab,c)=>`<button data-a="rvF" data-x="${t}:${v}" aria-pressed="${RVF[t]===v}">${lab}<small>${c}</small></button>`;
+ const F=I.filter(x=>(RVF.lv==='all'||x.lv===RVF.lv)&&(RVF.pl==='all'||rvPl(x.r)===RVF.pl));
+ const li=x=>`<li><span class="rvp">${RV_PL[rvPl(x.r)]}</span><div><b>${esc(x.t)}</b>${x.who?`<small>${esc(x.who)}</small>`:''}</div><a class="b" href="${rvHref(x.r)}">افتح</a></li>`;
+ const grp=['a','b','c'].map(l=>{const g=F.filter(x=>x.lv===l);return g.length?`<h3 class="rvh ${L[l][1]} rvgh" id="rvg-${l}"><i></i>${L[l][0]} <small>(${g.length})</small></h3><ul class="rvl">${g.map(li).join('')}</ul>`:''}).join('');
+ return (I.length?`<div class="rvf" role="group" aria-label="المستوى">${ch('lv','all','الكل',I.length)}${['a','b','c'].map(l=>ch('lv',l,L[l][0],n(l))).join('')}</div><div class="rvf" role="group" aria-label="المنصة">${ch('pl','all','كل المنصات',I.length)}${Object.keys(P).map(k=>ch('pl',k,RV_PL[k]||k,P[k])).join('')}</div>`:'')+(grp||`<p class="okm">${I.length?'ما فيه بنود بهالفلتر.':'ما فيه شي ناقص في المنشأة الحين.'}</p>`)}
+vRV=function(){let I=[];try{I=rvItems()}catch(e){}const K=rvKpi(),D=rvDash(I),ark=rvArk(),flt=RVF.lv!=='all'||RVF.pl!=='all';
+ return `<header class="top"><a class="brand" href="#rv"><span class="logo">م</span><span><b>مراجعة المنشأة</b><small>محاكاة، بيئة تدريب</small></span></a><div class="tr"><button data-a="libBack">رجوع</button></div></header>${TAPE}
+ <main id="mn" class="libm rvm"><div class="ph"><div><h1>مراجعة المنشأة</h1><p class="sub">${esc((S.est&&S.est.name)||'')} · اليوم في المحاكي ${fmt(S.day)}. كل بند معه زر يوديك للمنصة اللي تحله فيها.</p></div></div>
+ <div class="rvbar"><button class="b" data-a="rvAll" data-x="1">فتح الكل</button><button class="b" data-a="rvAll" data-x="0">طي الكل</button>${flt?'<button class="b" data-a="rvF" data-x="clr:">مسح الفلتر</button>':''}</div>
+ <section class="dbx" aria-label="لوحة المؤشرات">${D.top}<div class="rvk">${K.map(k=>`<div><small>${k[0]}</small><b>${esc(k[1])}</b><small>${esc(k[2])}</small></div>`).join('')}</div></section>
+ ${ark?rvSec('ark','التأسيس',ark):''}${D.rings?rvSec('ind','المؤشرات الحيوية',D.rings):''}
+ ${rvSec('items','البنود المفتوحة',rvList(I),`<span class="cnt">${I.length}</span>${flt?'<small>مفلترة</small>':''}`)}
+ <div class="dbr2">${D.bars?rvSec('pl','البنود حسب المنصة',D.bars):''}${rvSec('up','التواريخ الجاية',D.ups,`<span class="cnt">${D.soon}</span><small>خلال 30 يوم</small>`)}</div>
+ ${rvSec('data','بيانات التدريب',rvData(),'<small>للنسخ في النماذج</small>')}${rvSec('bk','نسخة احتياطية لتقدمك',rvBackup(),'<small>كود التقدم</small>')}
+ <p class="foot">محاكاة تعليمية ببيانات وهمية. البنود محسوبة من بيانات المحاكي، واللي مكتوب جنبه «في المحاكي» افتراض تدريبي.</p></main>`};
+const _q35st=selftest2;selftest2=function(o,T){_q35st(o,T);const r={},f0=RVF,o0=RV_OPEN;try{
+ const I=rvItems();RV_OPEN={};let h=vRV();
+ r.secs=['items','up','data','bk'].every(k=>h.includes('data-rvs="'+k+'"'))&&/data-rvs="items" open/.test(h)&&!/data-rvs="data" open/.test(h);
+ r.same=I.every(x=>h.includes(esc(x.t)))&&(h.match(/<li><span class="rvp">/g)||[]).length===I.length;
+ A.rvF('lv:a');h=vRV();r.fltLv=(h.match(/<li><span class="rvp">/g)||[]).length===I.filter(x=>x.lv==='a').length&&h.includes('مسح الفلتر');
+ A.rvF('lv:a');r.toggle=RVF.lv==='all';
+ const pl=rvPl(I[0].r);A.rvF('pl:'+pl);h=vRV();r.fltPl=(h.match(/<li><span class="rvp">/g)||[]).length===I.filter(x=>rvPl(x.r)===pl).length;
+ A.rvF('clr:');A.rvAll('0');h=vRV();r.all=!/<details[^>]*open/.test(h);A.rvAll('1');h=vRV();r.allOpen=(h.match(/<details[^>]*open/g)||[]).length>=5;
+ T('rvx',()=>vRV());
+}catch(e){r.err=e.message}finally{RVF=f0;RV_OPEN=o0}o.rvx=r};
