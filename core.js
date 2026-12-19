@@ -4154,3 +4154,21 @@ const _q32st=selftest2;selftest2=function(o,T){_q32st(o,T);const r={},had=Object
  AI2.avail='no';r.noHidden=!ai2Card().includes('الطريقة الثانية');
  T('a2h',()=>'المساعد: الطريقة الثانية برا Claude مخفية · '+ai2Card().length+' حرف');
 }catch(e){r.err=e.message}finally{delete window.__q32t;if(had)window.claude=oc;else delete window.claude;AI2.avail=oa}o.a2h=r};
+
+// q33.js (2026-12-19): زر «نسخ» جنب البيانات الباهتة تحت الخانات (طلب نضال): يحط القيمة في الخانة بدل ما تكتبها، وينسخها للحافظة إذا أمكن
+document.head.insertAdjacentHTML('beforeend','<style id="q33css">.fh .hncp{font:inherit;font-size:11px;padding:0 7px;margin-inline-start:6px;border:1px solid #c9bde0;border-radius:10px;background:#fff;color:#6b3fb6;cursor:pointer;line-height:17px;vertical-align:baseline}.fh .hncp:hover{background:#f3eefb}.fh.ok .hncp{display:none}</style>');
+const hnCpB=(k,v)=>`<button type="button" class="hncp" data-a="hnCp" data-x="${esc(JSON.stringify([k,String(v)]))}" title="${EN_FULL?'Put it in the field':'حطها في الخانة'}">${EN_FULL?'Copy':'نسخ'}</button>`;
+const _q33h=hnHtml;hnHtml=function(f,d,h){let r=_q33h.apply(this,arguments);if(!f||!h)return r;
+ if(h.l){h.l.forEach(([v])=>{const sv=f.t==='date'?hnDT(v):v,tag=esc(sv)+'</bdi>';const i=r.indexOf(tag);if(i>=0)r=r.slice(0,i+tag.length)+hnCpB(f.k,v)+r.slice(i+tag.length)});return r}
+ if(h.v==null||h.v===''||r.includes('class="fh ok'))return r;return r.replace(/<\/small>$/,hnCpB(f.k,h.v)+'</small>')};
+A.hnCp=x=>{let k,v;try{[k,v]=JSON.parse(x)}catch(e){return}if(!W||!W.data||!k)return;W.data[k]=v;
+ try{navigator.clipboard&&navigator.clipboard.writeText(v).catch(()=>{})}catch(e){}
+ setTimeout(()=>{const el=document.querySelector('[data-k="'+k+'"]');if(el&&el.focus&&el.tagName!=='SELECT')try{el.focus()}catch(e){}},0)};
+const _q33st=selftest2;selftest2=function(o,T){_q33st(o,T);const r={};try{
+ const f={k:'iban',t:'text',l:'الآيبان'},d={};const h=hnHtml(f,d,{v:'SA0380000000608010167519'});
+ r.btn=h.includes('data-a="hnCp"')&&h.includes('SA0380000000608010167519');
+ const l=hnHtml({k:'idn',t:'text'},{},{l:[['1000000205','فهد'],['1000000206','لمى']]});r.list=(l.match(/data-a="hnCp"/g)||[]).length===2;
+ const dt=hnHtml({k:'dob',t:'date'},{},{v:'1990-04-18'});r.date=dt.includes('[&quot;dob&quot;,&quot;1990-04-18&quot;]');
+ const sw=W;W={data:{}};A.hnCp(JSON.stringify(['iban','SA03']));r.fill=W.data.iban==='SA03';W=sw;
+ T('hncp',()=>'زر نسخ البيانات المساعدة: '+h.length+' حرف في المثال');
+}catch(e){r.err=e.message}o.hncp=r};
