@@ -4164,11 +4164,17 @@ const _q33h=hnHtml;hnHtml=function(f,d,h){let r=_q33h.apply(this,arguments);if(!
 A.hnCp=x=>{let k,v;try{[k,v]=JSON.parse(x)}catch(e){return}if(!W||!W.data||!k)return;W.data[k]=v;
  try{navigator.clipboard&&navigator.clipboard.writeText(v).catch(()=>{})}catch(e){}
  setTimeout(()=>{const el=document.querySelector('[data-k="'+k+'"]');if(el&&el.focus&&el.tagName!=='SELECT')try{el.focus()}catch(e){}},0)};
+// قبل «ابحث عن موظف»: إذا رقم الهوية مكتوب، تطلع بيانات العنوان والجوال والبريد والتخصص على طول (2026-12-19)
+const _q33r=hnRaw;hnRaw=function(f,d,lab){const r=_q33r.apply(this,arguments);if((r!=null&&r!=='')||!d||!f||hnCur(d))return r;
+ if(!['addr','mob','memail','major'].includes(f.k))return r;const id=String(d.idn||d.iq||'').trim();if(!/^\d{10}$/.test(id))return r;
+ const ex=S.emps.find(x=>x.id===id),p=ex||hnPerson(id);if(!p)return r;const x=hnE(ex||{id,name:p.name,prof:''});if(!x)return r;
+ if(f.k==='addr')return /للموظف/.test(lab)?x.addr:r;if(f.k==='mob')return x.mob;if(f.k==='memail')return x.mail;return x.major||r};
 const _q33st=selftest2;selftest2=function(o,T){_q33st(o,T);const r={};try{
  const f={k:'iban',t:'text',l:'الآيبان'},d={};const h=hnHtml(f,d,{v:'SA0380000000608010167519'});
  r.btn=h.includes('data-a="hnCp"')&&h.includes('SA0380000000608010167519');
  const l=hnHtml({k:'idn',t:'text'},{},{l:[['1000000205','فهد'],['1000000206','لمى']]});r.list=(l.match(/data-a="hnCp"/g)||[]).length===2;
  const dt=hnHtml({k:'dob',t:'date'},{},{v:'1990-04-18'});r.date=dt.includes('[&quot;dob&quot;,&quot;1990-04-18&quot;]');
+ const pre=hnRaw({k:'mob',t:'text'},{idn:'1000000205'},'رقم الجوال');r.pre=/^05\d{8}$/.test(String(pre||''))&&hnRaw({k:'major',t:'text'},{idn:'1000000205'},'التخصص')!=null&&hnRaw({k:'mob',t:'text'},{idn:'12'},'الجوال')==null;
  const sw=W;W={data:{}};A.hnCp(JSON.stringify(['iban','SA03']));r.fill=W.data.iban==='SA03';W=sw;
  T('hncp',()=>'زر نسخ البيانات المساعدة: '+h.length+' حرف في المثال');
 }catch(e){r.err=e.message}o.hncp=r};
