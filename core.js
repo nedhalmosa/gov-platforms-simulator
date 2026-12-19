@@ -4453,3 +4453,106 @@ const _q37st=selftest2;selftest2=function(o,T){_q37st(o,T);const r={};try{
  const v=vRV();r.tiles=(v.match(/class="kt"/g)||[]).length>=3&&v.includes('class="kst"')&&(v.match(/<div class="rvk">/g)||[]).length===1;
  T('kt',()=>rvKHtml(rvKpi()));
 }catch(e){r.err=e.message}o.kt=r};
+
+// q38.js (2026-12-19): مراجعة المنشأة، 7 تحسينات (طلب نضال: «كلهم»):
+// 1 كم سعودي ناقص للنطاق اللي فوق · 2 أسهم التغير عن آخر تسجيل · 3 شرح كل مؤشر بضغطة · 4 المبالغ المفتوحة
+// 5 بنود الموظف بضغطة على اسمه · 6 نسخ البنود للإكسل · 7 عدد العاجل جنب «مراجعة المنشأة» في قائمة المنصات
+document.head.insertAdjacentHTML('beforeend',`<style id="q38css">
+.rvk>div[data-a],.dbm>div[data-a],.dbsc .dbring[data-a]{cursor:pointer;transition:transform .15s,box-shadow .15s}
+.rvk>div[data-a]:hover,.dbm>div[data-a]:hover{transform:translateY(-2px);box-shadow:0 4px 12px rgba(44,32,69,.12)}.dbsc .dbring[data-a]:hover{transform:scale(1.04)}
+.rvk>div[data-a]:focus-visible,.dbm>div[data-a]:focus-visible,.dbring[data-a]:focus-visible{outline:2px solid #6b3fb6;outline-offset:2px}
+.kar{font-size:13px;font-weight:700;margin-inline-start:6px}.kar.up{color:#2e9e5b}.kar.dn{color:#d64545}.kar.eq,.kar.nt{color:#9a8fb0}
+.knext{display:block;font-size:11.5px;color:#3d3550;margin-top:5px;line-height:1.4}.kdl{margin:2px 0 0;font-size:12px}.kdl.up{color:#2e9e5b}.kdl.dn{color:#d64545}.kdl.eq{color:#888}
+.dbmoney .tot{font-size:26px;font-weight:800}.dbmoney ul{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:5px}
+.dbmoney li{display:grid;grid-template-columns:auto 1fr auto;gap:8px;align-items:center;font-size:13px}.dbmoney li .rvp{font-size:11px}
+.dbmoney li button{border:0;background:none;padding:0;font:inherit;text-align:start;cursor:pointer;color:inherit}.dbmoney li button:hover{color:#6b3fb6;text-decoration:underline}
+.rvwho{border:0;background:none;padding:0;font:inherit;font-size:inherit;color:#6b3fb6;text-decoration:underline dotted;cursor:pointer}
+.rvbg{display:inline-block;min-width:18px;text-align:center;background:#d64545;color:#fff;border-radius:9px;padding:0 5px;font-size:11px;line-height:17px;margin-inline-start:6px;font-weight:700}
+.rvwhy h3{margin:0 0 4px}.rvwhy h4{margin:12px 0 2px;font-size:14px;color:#6b3fb6}.rvwhy p{margin:0}.rvwv{font-size:20px;font-weight:800;margin:4px 0 0!important}
+.rvtsv{width:100%;height:220px;font:12px/1.5 ui-monospace,Consolas,monospace;direction:ltr;margin-top:8px}
+</style>`);
+// ---- 1) كم سعودي ناقص ----
+function rvNitNeed(){const a=active();if(!a.length)return null;const sa=a.filter(e=>e.saudi),ex=a.filter(e=>!e.saudi).length,sd=sa.filter(e=>(e.c||{}).st==='موثق').length,t=(S.est&&S.est.thr)||[10,20,30,40],m=M();
+ if(m.ci>=4)return {top:1};const T=t[m.ci];let k=Math.max(1,Math.ceil(((T/100)*(sd+ex)-sd)/(1-T/100)-1e-9));while(k<500&&(sd+k)/(sd+k+ex)*100<T)k++;return {k,next:NIT[m.ci+1],undoc:sa.length-sd,t}}
+function rvNitLine(){const n=rvNitNeed();if(!n)return '';if(n.top)return '<span class="knext">أنت في أعلى نطاق</span>';
+ return `<span class="knext">ناقصك ${n.k} سعودي بعقد موثق عشان توصل ${n.next}${n.undoc>0?`<br>عندك ${n.undoc} سعودي عقده مو موثق`:''}</span>`}
+// ---- 2) أسهم التغير ----
+function rvKNow(){const o={e:active().length};try{const m=M();o.ci=m.ci;o.r=Math.round(m.ratio*10)/10}catch(e){}try{const w=typeof lnWps==='function'?lnWps(S):null;if(w!=null)o.w=w}catch(e){}
+ o.g=Math.round(((S.gs&&S.gs.bills)||[]).filter(b=>!b.paid).reduce((t,b)=>t+(+b.amt||0)+(+b.fee||0),0));return o}
+const _q38rec=rvRec;rvRec=function(){_q38rec.apply(this,arguments);try{const h=S.rvHist,l=h&&h[h.length-1];if(l&&l.d===S.day)l.k=rvKNow()}catch(e){}};
+function rvPrev(){const H=S.rvHist||[];for(let i=H.length-1;i>=0;i--)if(H[i].d<S.day)return H[i];return null}
+function rvArrow(key,cur,P){if(!P||!P.k||!key)return '';const m={emps:['e',0],nit:['r',1],wps:['w',1],gosiDue:['g',-1]}[key];if(!m)return '';const [f,dir]=m,a=cur[f],b=P.k[f];if(a==null||b==null)return '';
+ const d=a-b,tt=`مقارنة بتسجيل ${fmt(P.d)}`;if(Math.abs(d)<1e-9)return `<span class="kar eq" title="${tt}">=</span>`;const good=dir===0?null:d*dir>0;return `<span class="kar ${good===null?'nt':good?'up':'dn'}" title="${tt}">${d>0?'↑':'↓'}</span>`}
+// ---- 3) شرح المؤشر ----
+const RVK_KEY={'الموظفين':'emps','النطاق':'nit','حماية الأجور':'wps','التأمينات':'gosiDue'};
+const RVR_KEY={'العقود الموثقة':'docs','رخص العمل السارية':'wp','المسجلين في التأمينات':'gosi','حماية الأجور':'wps','التوطين':'sa'};
+rvKHtml=function(K){const P=rvPrev(),cur=rvKNow();return `<div class="rvk">${K.map(k=>{const t=rvKTone(k),key=RVK_KEY[k[0]];return `<div${t?` class="kt" style="--kc:${t.c}"`:''}${key?` data-a="rvWhy" data-x="${key}" role="button" tabindex="0" title="اضغط لشرح المؤشر"`:''}><small>${k[0]}</small><b>${esc(k[1])}${rvArrow(key,cur,P)}</b><small>${esc(k[2])}</small>${t&&t.s?`<span class="kst">${t.s}</span>`:''}${key==='nit'?rvNitLine():''}</div>`}).join('')}</div>`};
+function rvWhyData(k){const I=rvItems(),m=rvMetrics(I),rv=l=>{const r=m.R.find(x=>x[1]===l);return r?Math.round(r[0])+'%':'—'},t=(S.est&&S.est.thr)||[10,20,30,40],n=rvNitNeed();
+ const sa=n?(n.top?'أنت في أعلى نطاق.':`ناقصك ${n.k} سعودي بعقد موثق عشان توصل ${n.next}.${n.undoc>0?` عندك ${n.undoc} سعودي عقده مو موثق، وتوثيقه يرفع النسبة على طول.`:''}`):'';
+ const nitHow=`السعوديين بعقود موثقة، مقسوم على (هم + غير السعوديين). حدود النطاقات في المحاكي ${t.join(' و')}% (قيم تدريبية)، والنسبة الرسمية تحسبها قوى.`;
+ const D={score:{t:'صحة الامتثال',v:`${m.score} من 100 · ${m.word}`,how:'متوسط أربع نسب: العقود الموثقة، ورخص العمل السارية، والمسجلين في التأمينات، وحماية الأجور. بعدها ينقص 2 عن كل بند عاجل و1 عن كل بند قريب. مؤشر تدريبي في المحاكي، مو رقم رسمي.',up:'ابدأ بالبنود اللي في «وش أسوي الحين؟»، بعدها العاجل ثم القريب.'},
+  docs:{t:'العقود الموثقة',v:rv('العقود الموثقة'),how:'عدد الموظفين اللي عقودهم موثقة في قوى، مقسوم على كل الموظفين.',up:'وثّق العقود الناقصة من قوى ← إدارة عقود العمل، والموظف يوافق من قوى أفراد.',pl:'qiwa'},
+  wp:{t:'رخص العمل السارية',v:rv('رخص العمل السارية'),how:'غير السعوديين اللي رخص عملهم سارية، مقسوم على كل غير السعوديين.',up:'جدّد الرخص المنتهية من قوى ← رخص العمل، وبعدها جدّد الإقامة من مقيم.',pl:'qiwa'},
+  gosi:{t:'المسجلين في التأمينات',v:rv('المسجلين في التأمينات'),how:'الموظفين المسجلين في التأمينات، مقسوم على كل الموظفين. التسجيل يصير آلياً بعد توثيق العقد في قوى.',up:'وثّق العقد في قوى، وإذا ما انعكس، سجّله يدوي من التأمينات ← تسجيل مشترك.',pl:'gs'},
+  wps:{t:'حماية الأجور',v:rv('حماية الأجور'),how:'آخر نسبة التزام في مُدد: كم من الأجور في ملف حماية الأجور يطابق المسجل في التأمينات. المطلوب 80% (قيمة تدريبية).',up:'ارفع ملف الشهر من مُدد ← رفع الملفات، وبرّر المخالفات من «المخالفات».',pl:'md'},
+  sa:{t:'التوطين',v:rv('التوطين'),how:nitHow,up:sa,pl:'qiwa'},
+  nit:{t:'النطاق',v:(()=>{try{const x=M();return NIT[x.ci]+' · '+Math.round(x.ratio)+'%'}catch(e){return '—'}})(),how:nitHow,up:sa,pl:'qiwa'},
+  emps:{t:'الموظفين',v:String(active().length),how:'الموظفين النشطين في المنشأة، سعوديين وغير سعوديين.',up:''},
+  gosiDue:{t:'التأمينات',v:money(rvKNow().g)+' ريال',how:'مجموع فواتير التأمينات اللي ما انسددت مع غرامة التأخير. الاشتراكات تستحق قبل يوم 15 من الشهر اللي بعده، وغرامة التأخير 2% عن كل شهر.',ul:'كيف تقلله',up:'سدد من التأمينات ← لوحة الفاتورة والسداد، أو اطلب تقسيط إذا المديونية 6,000 ريال أو أكثر.',pl:'gs'}};
+ return D[k]||null}
+A.rvWhy=k=>{const W=rvWhyData(k);if(!W)return;modal(`<div class="rvwhy"><h3>${W.t}</h3><p class="rvwv">${esc(W.v)}</p><h4>كيف ينحسب</h4><p>${W.how}</p>${W.up?`<h4>${W.ul||'كيف ترفعه'}</h4><p>${W.up}</p>`:''}</div>`,[...(W.pl?[['اعرض بنودها',()=>{RVF.pl='all';A.rvF('pl:'+W.pl);render()},'pri']]:[]),['إغلاق',X]])};
+document.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target&&e.target.matches&&e.target.matches('[role="button"][data-a="rvWhy"]')){e.preventDefault();e.target.click()}});
+// ---- 4) المبالغ المفتوحة ----
+function rvMoney(){const L=[],go=f=>{try{f()}catch(e){}};
+ go(()=>(S.viols||[]).filter(v=>v.st==='قائمة'&&+v.amt).forEach(v=>L.push({t:'مخالفة قوى: '+v.t,amt:+v.amt,pl:'qiwa'})));
+ go(()=>((S.gs&&S.gs.bills)||[]).filter(b=>!b.paid).forEach(b=>L.push({t:'فاتورة التأمينات '+b.lbl,amt:Math.round(((+b.amt||0)+(+b.fee||0))*100)/100,pl:'gs'})));
+ go(()=>((S.bl&&S.bl.viol)||[]).filter(v=>v.st!=='مسددة'&&+v.amt).forEach(v=>L.push({t:'مخالفة بلدي: '+v.t,amt:+v.amt,pl:'bl'})));
+ go(()=>active().filter(e=>+e.tfine).forEach(e=>L.push({t:'مخالفة مرورية على '+e.name,amt:+e.tfine,pl:'mq'})));
+ go(()=>(S.pays||[]).filter(p=>p.st==='قيد السداد'&&+p.amt).forEach(p=>L.push({t:'فاتورة بانتظار السداد: '+p.svc,amt:+p.amt,pl:'qiwa'})));
+ L.sort((a,b)=>b.amt-a.amt);return {L,tot:Math.round(L.reduce((t,x)=>t+x.amt,0)*100)/100}}
+function rvMoneyHtml(){const M_=rvMoney();return `<div class="dbc dbmoney"><h3>المبالغ المفتوحة</h3>${M_.L.length?`<div class="tot" style="color:#d64545">${money(M_.tot)} ريال</div><ul>${M_.L.slice(0,6).map(x=>`<li class="mn"><span class="rvp">${RV_PL[x.pl]||''}</span><button data-a="rvF" data-x="pl:${x.pl}">${esc(x.t)}</button><b>${money(x.amt)}</b></li>`).join('')}</ul>`:'<div class="tot" style="color:#2e9e5b">0</div><p>ما فيه مبالغ مفتوحة.</p>'}<p class="dbp">المبالغ من بيانات المحاكي، وكلها وهمية.</p></div>`}
+// ---- 5) بنود الموظف ----
+const rvMatch=x=>(RVF.lv==='all'||x.lv===RVF.lv)&&(RVF.pl==='all'||rvPl(x.r)===RVF.pl)&&(!RVF.who||x.who===RVF.who);
+rvList=function(I){const L={a:['عاجل','rva'],b:['قريب','rvb'],c:['للمتابعة','rvc']},P={};I.forEach(x=>{const k=rvPl(x.r);P[k]=(P[k]||0)+1});
+ const n=l=>I.filter(x=>x.lv===l).length,ch=(t,v,lab,c)=>`<button data-a="rvF" data-x="${t}:${v}" aria-pressed="${RVF[t]===v}">${lab}<small>${c}</small></button>`;
+ const F=rvSort(I.filter(rvMatch));
+ const li=x=>`<li><span class="rvp">${RV_PL[rvPl(x.r)]}</span><div><b>${esc(x.t)}</b>${rvBadge(x)}${x.who?`<small><button class="rvwho" data-a="rvF" data-x="who:${esc(x.who)}" title="كل بنود هذا الموظف">${esc(x.who)}</button></small>`:''}</div><a class="b" href="${rvHref(x.r)}">افتح</a></li>`;
+ const grp=['a','b','c'].map(l=>{const g=F.filter(x=>x.lv===l);return g.length?`<h3 class="rvh ${L[l][1]} rvgh" id="rvg-${l}"><i></i>${L[l][0]} <small>(${g.length})</small></h3><ul class="rvl">${g.map(li).join('')}</ul>`:''}).join('');
+ return (I.length?`<div class="rvf" role="group" aria-label="المستوى">${ch('lv','all','الكل',I.length)}${['a','b','c'].map(l=>ch('lv',l,L[l][0],n(l))).join('')}</div><div class="rvf" role="group" aria-label="المنصة">${ch('pl','all','كل المنصات',I.length)}${Object.keys(P).map(k=>ch('pl',k,RV_PL[k]||k,P[k])).join('')}</div>${RVF.who?`<div class="rvf"><button data-a="rvF" data-x="who:" aria-pressed="true">الموظف: ${esc(RVF.who)} ✕</button></div>`:''}<p class="dbp">مرتبة حسب الأولوية: المتأخر أول، بعده الأقرب موعداً، بعده الأعلى مبلغاً. اضغط على اسم الموظف عشان تشوف كل بنوده.</p>`:'')+(grp||`<p class="okm">${I.length?'ما فيه بنود بهالفلتر.':'ما فيه شي ناقص في المنشأة الحين.'}</p>`)};
+const _q38f=A.rvF;A.rvF=x=>{const s=String(x),i=s.indexOf(':'),t=i<0?s:s.slice(0,i),v=i<0?'':s.slice(i+1);
+ if(t==='who'){RVF.who=v&&RVF.who!==v?v:'';RV_OPEN.items=true;rvSave();rvTo('items');return}_q38f(x);if(t==='clr')RVF.who=''};
+// ---- 6) نسخ البنود للإكسل ----
+const rvDueTxt=x=>{const p=rvPri(x);return p.due!=null?(p.due<0?(p.due===-0.5?'منتهي':'متأخر '+(-p.due)+' يوم'):'باقي '+p.due+' يوم'):p.amt?money(p.amt)+' ريال':''};
+function rvTsv(){const F=rvSort(rvItems().filter(rvMatch),1),L={a:'عاجل',b:'قريب',c:'للمتابعة'},tr=v=>{v=String(v||'');return EN_FULL&&/[\u0621-\u064a]/.test(v)?(enT(v)||v):v};
+ const rows=[['المستوى','المنصة','البند','الموظف','الموعد أو المبلغ'].map(tr)].concat(F.map(x=>[tr(L[x.lv]),tr(RV_PL[rvPl(x.r)]),tr(x.t),tr(x.who||''),tr(rvDueTxt(x))]));
+ return rows.map(r=>r.map(c=>String(c).replace(/[\t\r\n]+/g,' ')).join('\t')).join('\n')}
+A.rvXls=()=>{const tsv=rvTsv(),fb=()=>{modal(`<h3>جدول البنود</h3><p>المتصفح منع النسخ التلقائي. حدد النص وانسخه بـ Ctrl+C، وبعدها الصقه في Excel.</p><textarea class="rvtsv" readonly>${esc(tsv)}</textarea>`,[['إغلاق',X]]);setTimeout(()=>{const t=document.querySelector('.rvtsv');if(t){t.focus();t.select()}},60)};
+ try{if(!navigator.clipboard||!navigator.clipboard.writeText)return fb();navigator.clipboard.writeText(tsv).then(()=>toast('انسخت البنود. الصقها في Excel')).catch(fb)}catch(e){fb()}};
+// ---- تركيبها في الصفحة ----
+const _q38v=vRV;vRV=function(){let h=_q38v.apply(this,arguments);
+ h=h.replace(/<div><div class="dbring">([\s\S]*?)<\/div><small>([^<]*)<\/small><\/div>/g,(m,inner,lab)=>{const k=RVR_KEY[lab];return k?`<div data-a="rvWhy" data-x="${k}" role="button" tabindex="0" title="اضغط لشرح المؤشر"><div class="dbring">${inner}</div><small>${lab}</small></div>`:m});
+ h=h.replace('<div class="dbsc"><div class="dbring">','<div class="dbsc"><div class="dbring" data-a="rvWhy" data-x="score" role="button" tabindex="0" title="اضغط لشرح المؤشر">');
+ try{const P=rvPrev();if(P){const cur=rvMetrics(rvItems()).score,d=cur-P.s;h=h.replace(/(<div class="dbw"[^>]*>[^<]*<\/div>)/,`$1<p class="kdl ${d>0?'up':d<0?'dn':'eq'}">${d>0?'↑ +'+d:d<0?'↓ '+d:'= 0'} عن تسجيل ${fmt(P.d)}</p>`)}}catch(e){}
+ h=h.replace('</section>',rvMoneyHtml()+'</section>');
+ h=h.replace('<div class="rvbar">','<div class="rvbar"><button class="b" data-a="rvXls">نسخ البنود للإكسل</button>');
+ if(RVF.who&&!h.includes('data-x="clr:"'))h=h.replace('<div class="rvbar">','<div class="rvbar"><button class="b" data-a="rvF" data-x="clr:">مسح الفلتر</button>');
+ return h};
+// ---- 7) عدد العاجل في قائمة المنصات ----
+function rvMenuBadge(){let n=0;try{n=S.rvSum&&typeof S.rvSum.a==='number'?S.rvSum.a:rvItems().filter(x=>x.lv==='a').length}catch(e){}
+ const put=(el,txt)=>{if(!el)return;let b=el.querySelector(':scope>.rvbg');if(!n){if(b)b.remove();return}if(!b){el.insertAdjacentHTML('beforeend','<span class="rvbg" data-ln-keep="1"></span>');b=el.querySelector(':scope>.rvbg')}if(b.textContent!==String(n))b.textContent=n;b.title=txt};
+ document.querySelectorAll('#lnk nav a[href$="#rv"]').forEach(a=>put(a,n+' بند عاجل'));put(document.querySelector('#lnk summary'),n+' بند عاجل في مراجعة المنشأة');return n}
+const _q38r=render;render=function(){const r=_q38r.apply(this,arguments);try{rvMenuBadge()}catch(e){}return r};
+// ---- الاختبار الذاتي: مجموعة rvz ----
+const _q38st=selftest2;selftest2=function(o,T){_q38st(o,T);const r={},f0={...RVF},hs=S.rvHist;try{
+ const nn=rvNitNeed(),a=active(),sa=a.filter(e=>e.saudi),ex=a.filter(e=>!e.saudi).length,sd=sa.filter(e=>(e.c||{}).st==='موثق').length,m=M();
+ r.nit=!!nn&&(nn.top?m.ci>=4:((sd+nn.k)/(sd+nn.k+ex)*100>=nn.t[m.ci]&&(nn.k===1||(sd+nn.k-1)/(sd+nn.k-1+ex)*100<nn.t[m.ci])));
+ const cur=rvKNow();S.rvHist=[{d:S.day-2,s:40,a:9,b:20,c:5,k:{e:cur.e,r:cur.r-5,w:(cur.w||0)-10,g:cur.g+500}}];
+ const kh=rvKHtml(rvKpi());r.arrows=kh.includes('kar up')&&!kh.includes('kar dn')&&kh.includes('data-a="rvWhy"')&&kh.includes('class="knext"');
+ const v=vRV();r.rings=(v.match(/data-a="rvWhy"/g)||[]).length>=8&&v.includes('class="kdl up"')&&v.includes('class="dbc dbmoney"')&&v.includes('data-a="rvXls"');
+ A.rvWhy('docs');const ov=document.getElementById('ov');r.why=!!ov&&!ov.hidden&&ov.innerHTML.includes('كيف ينحسب');closeModal();
+ const M_=rvMoney();r.money=M_.L.length>=1&&Math.abs(M_.tot-M_.L.reduce((t,x)=>t+x.amt,0))<0.01;
+ const I=rvItems(),w=(I.find(x=>x.who)||{}).who;if(w){A.rvF('who:'+w);const v2=vRV();r.who=(v2.match(/<li><span class="rvp">/g)||[]).length===I.filter(x=>x.who===w).length&&v2.includes('الموظف: ');A.rvF('who:'+w);r.whoOff=!RVF.who}else r.who=r.whoOff=true;
+ const ts=rvTsv().split('\n');r.tsv=ts.length===I.length+1&&ts[0].split('\t').length===5;
+ r.badge=typeof rvMenuBadge()==='number';
+ T('rvz',()=>vRV());
+}catch(e){r.err=e.message}finally{RVF=f0;S.rvHist=hs}o.rvz=r};
