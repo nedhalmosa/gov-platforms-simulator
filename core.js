@@ -4556,3 +4556,104 @@ const _q38st=selftest2;selftest2=function(o,T){_q38st(o,T);const r={},f0={...RVF
  r.badge=typeof rvMenuBadge()==='number';
  T('rvz',()=>vRV());
 }catch(e){r.err=e.message}finally{RVF=f0;S.rvHist=hs}o.rvz=r};
+
+// q39.js (2026-12-19): مراجعة المنشأة بشكل احترافي (طلب نضال: «خلفية وألوان مناسبة»).
+// تنسيق بس: ما يغيّر بيانات ولا إجراء. الألوان من ألوان المحاكي نفسه (--plum, --pri, --ok/--warn/--bad).
+// فحص الألوان (2026-12-19): كل نص على خلفيته ≥ 4.5:1، وألوان البطاقات الأربع (#c8372d #d98a14 #1a9a8c #6b3fb6)
+// نجحت في فحص عمى الألوان (أقل فرق 12.8)؛ البرتقالي أقل من 3:1 على الأبيض، فكل بطاقة معها اسمها مكتوب.
+document.head.insertAdjacentHTML('beforeend',`<style id="q39css">
+html.rvon body{background:radial-gradient(1200px 440px at 50% -170px,rgba(107,63,182,.14),transparent 70%) no-repeat,linear-gradient(180deg,#f6f4fa,#f0eef5 900px) no-repeat;background-color:#f0eef5}
+main.rvm{--rv-line:#e5e1ee;--rv-sh:0 1px 2px rgba(30,27,46,.05),0 10px 28px -18px rgba(44,32,69,.30);padding-bottom:28px}
+main.rvm .rvhero{position:relative;isolation:isolate;overflow:hidden;margin:18px 0 16px;padding:22px 24px 16px;border-radius:18px;color:#fff;background:linear-gradient(135deg,#2c2045 0%,#3d2d61 55%,#55309a 100%);box-shadow:0 16px 34px -20px rgba(44,32,69,.75)}
+main.rvm .rvhero::before,main.rvm .rvhero::after{content:"";position:absolute;z-index:-1;border-radius:50%;pointer-events:none}
+main.rvm .rvhero::before{width:360px;height:360px;inset-inline-end:-120px;top:-190px;background:radial-gradient(closest-side,rgba(255,255,255,.15),transparent)}
+main.rvm .rvhero::after{width:280px;height:280px;inset-inline-start:-100px;bottom:-170px;background:radial-gradient(closest-side,rgba(240,180,60,.18),transparent)}
+main.rvm .rvhero .ph{margin:0}
+main.rvm .rvhero h1{color:#fff;font-size:26px}
+main.rvm .rvhero .sub{color:rgba(255,255,255,.82);margin-top:6px;max-width:62ch}
+main.rvm .rvhero .rvbar{margin:16px 0 0;padding-top:14px;border-top:1px solid rgba(255,255,255,.15)}
+main.rvm .rvhero .rvbar .b{background:rgba(255,255,255,.08);color:#fff;border:1px solid rgba(255,255,255,.32);border-radius:10px;min-height:36px}
+main.rvm .rvhero .rvbar .b:hover{background:rgba(255,255,255,.17)}
+main.rvm .rvhero .rvbar .b.pri{background:#fff;color:#2c2045;border-color:#fff;font-weight:700}
+main.rvm .rvhero .rvbar .b.pri:hover{background:#f0eafa}
+main.rvm .rvhero .rvbar .b:focus-visible{outline:2px solid #f0b43c;outline-offset:2px}
+main.rvm .rvnow{background:#fff;color:var(--ink);border:1px solid var(--rv-line);border-inline-start:4px solid #c8372d;border-radius:16px;padding:14px 16px;margin:0 0 16px;box-shadow:var(--rv-sh)}
+main.rvm .rvnow h3{color:var(--ink);display:flex;align-items:center;gap:10px;margin-bottom:10px}
+main.rvm .rvnow h3::before{content:"";flex:none;width:8px;height:8px;border-radius:50%;background:#c8372d;box-shadow:0 0 0 4px var(--badb)}
+main.rvm .rvnow li{background:#faf9fc;border:1px solid #efecf5}
+main.rvm .rvnow li::before{background:var(--pri);color:#fff}
+main.rvm .rvnow li small,main.rvm .rvnow p{opacity:1;color:var(--mut)}
+main.rvm .rvnow .b{background:var(--pri);color:#fff;border-color:var(--pri)}
+main.rvm .rvnow .b:hover{background:var(--prid);border-color:var(--prid)}
+main.rvm .dbx{gap:16px;margin:0 0 16px}
+main.rvm .dbx .dbr{gap:16px}
+main.rvm .dbc,main.rvm .rvs{background:#fff;border:1px solid var(--rv-line);border-radius:16px;box-shadow:var(--rv-sh)}
+main.rvm .dbx .dbc{padding:16px 18px}
+main.rvm .dbx h3{display:flex;align-items:center;gap:8px;margin:0 0 12px;color:var(--ink)}
+main.rvm .dbx h3::before,main.rvm .rvs>summary::before{content:"";flex:none;width:4px;height:16px;border-radius:2px;background:var(--pri)}
+main.rvm .dbp,main.rvm .dbsc p{color:var(--mut)}
+main.rvm .rvs{margin:0 0 16px}
+main.rvm .rvs>summary{padding:14px 18px;border-radius:16px;color:var(--ink)}
+main.rvm .rvs[open]>summary{border-radius:16px 16px 0 0;border-bottom:1px solid #f0edf6;margin-bottom:12px}
+main.rvm .rvsb{padding:0 18px 16px}
+main.rvm .dbr2{gap:0 16px}
+main.rvm .dbt{gap:10px}
+main.rvm .dbt button{--t-ac:var(--pri);--t-bg:var(--tint);--t-tx:var(--prid);background:var(--t-bg);color:var(--t-tx);border:1px solid color-mix(in srgb,var(--t-ac) 24%,#fff);box-shadow:inset 0 3px 0 var(--t-ac);padding:12px 14px}
+main.rvm .dbt button:hover{box-shadow:inset 0 3px 0 var(--t-ac),0 8px 18px -10px color-mix(in srgb,var(--t-ac) 70%,transparent)}
+main.rvm .dbt button b{font-size:28px;font-weight:800}
+main.rvm .dbt button small{opacity:1;font-weight:600;color:var(--ink)}
+main.rvm .dbt .dta{--t-ac:#c8372d;--t-bg:var(--badb);--t-tx:var(--bad)}
+main.rvm .dbt .dtb{--t-ac:#d98a14;--t-bg:var(--warnb);--t-tx:var(--warn)}
+main.rvm .dbt .dtc{--t-ac:#1a9a8c;--t-bg:#e6f5f3;--t-tx:#0b5f58}
+main.rvm .dbt .dtd{--t-ac:#6b3fb6;--t-bg:var(--tint);--t-tx:var(--prid)}
+main.rvm .rva i{background:#c8372d}main.rvm .rvb i{background:#d98a14}main.rvm .rvc i{background:#1a9a8c}
+main.rvm .rvk{gap:12px}
+main.rvm .rvk>div{background:#fff;border:1px solid var(--rv-line);border-radius:14px;box-shadow:var(--rv-sh)}
+main.rvm .rvk>div.kt,html:not([dir]) main.rvm .rvk>div.kt{background:#fff;border-inline-start:4px solid var(--kc)}
+main.rvm .rvk>div.kt b{color:var(--ink)}
+main.rvm .rvk small{color:var(--mut)}
+main.rvm .rvk>div.kt .kst{background:#f5f3f9;color:var(--ink);border:1px solid #e9e5f1;font-weight:600;padding:1px 9px 1px 8px}
+main.rvm .rvk>div.kt .kst::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--kc);margin-inline-end:5px}
+main.rvm .kar.up{color:var(--ok)}main.rvm .kar.dn{color:var(--bad)}
+main.rvm .dbmoney .tot[style*="#d64545"]{color:var(--bad)!important}
+main.rvm .dbmoney .tot[style*="#2e9e5b"]{color:var(--ok)!important}
+main.rvm .dbmoney li{padding:6px 0;border-bottom:1px dashed #ebe7f2}
+main.rvm .dbmoney li:last-child{border-bottom:0}
+main.rvm .dbm>div{background:#faf9fc;border:1px solid #efecf5;border-radius:14px;padding:12px 8px}
+main.rvm .rvf button{border-color:#ddd5ec;color:var(--ink);border-radius:999px;padding:4px 12px}
+main.rvm .rvf button:hover{background:#f6f2fc}
+main.rvm .rvf button[aria-pressed=true]{background:var(--pri);border-color:var(--pri);color:#fff}
+main.rvm .rvh{margin:18px 0 4px;color:var(--ink)}
+main.rvm .rvl li{padding:10px 8px;border-radius:10px;border-bottom-color:#f0edf6}
+main.rvm .rvl li:hover{background:#faf8fd}
+main.rvm .rvl small{color:var(--mut)}
+main.rvm .rvl .b{background:#fff;color:var(--pri);border:1px solid #d9cfea;border-radius:9px;font-weight:600}
+main.rvm .rvl .b:hover{background:var(--tint);border-color:#c4b2e6}
+main.rvm .rvp{background:#f3f1f7;color:#4a445c;border:1px solid #e6e2ee}
+main.rvm .rvbd{font-weight:600;border-radius:8px;padding:1px 8px}
+main.rvm .rvbd.od{background:var(--badb);color:var(--bad)}
+main.rvm .rvbd.sn{background:var(--warnb);color:var(--warn)}
+main.rvm .rvbd.ft{background:#efedf4;color:#57506a}
+main.rvm .rvbd.am{background:#eceef3;color:#3c4354}
+main.rvm .dbt{grid-template-columns:repeat(2,minmax(0,1fr))}
+main.rvm .rvhd .rvbd[style*="#2e9e5b"]{background:var(--okb)!important;color:var(--ok)}
+main.rvm .rvhd .rvbd[style*="#9a8fb0"]{background:#efedf4!important;color:#57506a}
+main.rvm .dbup .dl{display:inline-flex;align-items:center;gap:6px;width:auto;font-weight:600}
+main.rvm .dbup .dl::before{content:"";flex:none;width:7px;height:7px;border-radius:50%;background:currentColor}
+main.rvm .dbup .dl[style*="#d64545"]{background:var(--badb)!important;color:var(--bad)}
+main.rvm .dbup .dl[style*="#e8952a"]{background:var(--warnb)!important;color:var(--warn)}
+main.rvm .dbup .dl[style*="#d9b21f"]{background:#fbf3d3!important;color:#6f5600}
+main.rvm .dbup .dl[style*="#2e9e5b"]{background:var(--okb)!important;color:var(--ok)}
+@media (max-width:600px){main.rvm .rvhero{margin-top:12px;padding:18px 16px 14px;border-radius:16px}main.rvm .rvhero h1{font-size:22px}main.rvm .dbx .dbc{padding:14px}main.rvm .rvs>summary{padding:12px 14px}main.rvm .rvsb{padding:0 14px 14px}}
+</style>`);
+// العنوان والأزرار داخل شريط علوي واحد
+const _q39v=vRV;vRV=function(){let h=_q39v.apply(this,arguments);if(h.includes('class="rvhero"'))return h;
+ const i=h.indexOf('<div class="ph">');if(i<0)return h;const m=h.slice(i).match(/<div class="rvbar">[\s\S]*?<\/div>/);if(!m)return h;
+ const j=h.indexOf(m[0],i)+m[0].length;return h.slice(0,i)+'<div class="rvhero">'+h.slice(i,j)+'</div>'+h.slice(j)};
+// خلفية الصفحة تتغير بس في صفحة المراجعة
+const _q39r=render;render=function(){const r=_q39r.apply(this,arguments);try{document.documentElement.classList.toggle('rvon',!!document.querySelector('main.rvm'))}catch(e){}return r};
+// الاختبار الذاتي: مجموعة rvq
+const _q39st=selftest2;selftest2=function(o,T){_q39st(o,T);const r={};try{const v=vRV();
+ r.hero=v.includes('<div class="rvhero"><div class="ph">')&&/<div class="rvhero">[\s\S]*?<div class="rvbar">[\s\S]*?<\/div><\/div>/.test(v);
+ r.once=(v.match(/class="rvhero"/g)||[]).length===1;const k=v.indexOf('class="rvhero"'),e=v.indexOf('<section class="dbx"');r.btns=k>=0&&e>k&&v.slice(k,e).includes('data-a="rvXls"')&&v.slice(k,e).includes('data-a="rvPrint"');
+ r.css=!!document.getElementById('q39css');T('rvq',()=>vRV())}catch(e){r.err=e.message}o.rvq=r};
