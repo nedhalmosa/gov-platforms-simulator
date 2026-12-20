@@ -4657,3 +4657,86 @@ const _q39st=selftest2;selftest2=function(o,T){_q39st(o,T);const r={};try{const 
  r.hero=v.includes('<div class="rvhero"><div class="ph">')&&/<div class="rvhero">[\s\S]*?<div class="rvbar">[\s\S]*?<\/div><\/div>/.test(v);
  r.once=(v.match(/class="rvhero"/g)||[]).length===1;const k=v.indexOf('class="rvhero"'),e=v.indexOf('<section class="dbx"');r.btns=k>=0&&e>k&&v.slice(k,e).includes('data-a="rvXls"')&&v.slice(k,e).includes('data-a="rvPrint"');
  r.css=!!document.getElementById('q39css');T('rvq',()=>vRV())}catch(e){r.err=e.message}o.rvq=r};
+
+// q40.js (2026-12-20): المساعد بشكل احترافي (طلب نضال بعد ما عجبه تنسيق المراجعة في q39).
+// تنسيق بس، بنفس لغة صفحة المراجعة: خلفية ناعمة، شريط علوي بنفسجي فيه العنوان والأقسام، بطاقات بيضاء.
+// ما يغيّر أي بيانات ولا خطوات. الألوان من ألوان المحاكي (--plum, --pri, --tint)، وكل نص على خلفيته ≥ 4.5:1.
+document.head.insertAdjacentHTML('beforeend',`<style id="q40css">
+html.aion body{background:radial-gradient(1200px 440px at 50% -170px,rgba(107,63,182,.14),transparent 70%) no-repeat,linear-gradient(180deg,#f6f4fa,#f0eef5 900px) no-repeat;background-color:#f0eef5}
+main.aim{--ai-line:#e5e1ee;--ai-sh:0 1px 2px rgba(30,27,46,.05),0 10px 28px -18px rgba(44,32,69,.30)}
+main.aim .aihero{position:relative;isolation:isolate;overflow:hidden;margin:18px 0 16px;padding:22px 24px 18px;border-radius:18px;color:#fff;background:linear-gradient(135deg,#2c2045 0%,#3d2d61 55%,#55309a 100%);box-shadow:0 16px 34px -20px rgba(44,32,69,.75)}
+main.aim .aihero::before,main.aim .aihero::after{content:"";position:absolute;z-index:-1;border-radius:50%;pointer-events:none}
+main.aim .aihero::before{width:360px;height:360px;inset-inline-end:-120px;top:-190px;background:radial-gradient(closest-side,rgba(255,255,255,.15),transparent)}
+main.aim .aihero::after{width:280px;height:280px;inset-inline-start:-100px;bottom:-170px;background:radial-gradient(closest-side,rgba(240,180,60,.18),transparent)}
+main.aim .aihero .ph{margin:0}
+main.aim .aihero h1{color:#fff;font-size:26px}
+main.aim .aihero .sub{color:rgba(255,255,255,.82);margin-top:6px;max-width:66ch}
+main.aim .aihero .seg.lbt{display:inline-flex;flex-wrap:wrap;gap:4px;margin:16px 0 0;padding:4px;background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.18);border-radius:12px}
+main.aim .aihero .seg.lbt button{background:transparent;color:#fff;border:0;border-radius:9px;padding:7px 16px;min-height:36px;font-weight:600;text-align:center;justify-content:center}
+main.aim .aihero .seg.lbt button:hover{background:rgba(255,255,255,.14)}
+main.aim .aihero .seg.lbt button.on{background:#fff;color:#2c2045}
+main.aim .aihero .seg.lbt button:focus-visible{outline:2px solid #f0b43c;outline-offset:2px}
+main.aim .lbq,main.aim>.card,main.aim #aires>.card,main.aim .lbg,main.aim #ai2{background:#fff;border:1px solid var(--ai-line);border-radius:16px;box-shadow:var(--ai-sh)}
+main.aim .lbq{padding:16px 18px;margin:0 0 16px}
+main.aim>.card,main.aim #aires>.card,main.aim #ai2{padding:16px 18px;margin:0 0 14px}
+main.aim .lbg{padding:14px 18px;margin:0 0 14px}
+main.aim .lbq .lbl,main.aim .lbg>h3,main.aim>.card>h3,main.aim #aires>.card>h3,main.aim #ai2>h3,main.aim .lbh{display:flex;align-items:center;gap:8px;color:var(--ink)}
+main.aim .lbq .lbl,main.aim .lbg>h3,main.aim>.card>h3,main.aim #aires>.card>h3,main.aim #ai2>h3{font-size:15px;margin:0 0 10px}
+main.aim .lbq .lbl::before,main.aim .lbg>h3::before,main.aim>.card>h3::before,main.aim #aires>.card>h3::before,main.aim #ai2>h3::before,main.aim .lbh::before{content:"";flex:none;width:4px;height:16px;border-radius:2px;background:var(--pri)}
+main.aim .lbg>h3 small{color:var(--mut);font-weight:600}
+main.aim .srch{max-width:none;min-height:50px;border:1.5px solid #d9d1e8;border-radius:12px;padding:0 14px;background:#fff}
+main.aim .srch:focus-within{outline:0;border-color:var(--pri);box-shadow:0 0 0 4px rgba(107,63,182,.14)}
+main.aim .srch svg{color:var(--pri)}
+main.aim .srch input{padding:12px 0}
+main.aim .lbs{gap:8px}
+main.aim .lbs .chip.n{background:#f5f2fb;color:#4f2c8f;border:1px solid #e6dff3;padding:4px 12px}
+main.aim .lbs .chip.n:hover{background:#ece4f8;border-color:#d6c8ee}
+main.aim .card.lbhit{border-inline-start:4px solid var(--pri)}
+main.aim details{background:#faf9fc;border-color:#ebe7f2;border-radius:10px}
+main.aim details[open]{background:#fff}
+main.aim .lr .b:not(.pri){background:#fff;color:var(--pri);border:1px solid #d9cfea;border-radius:9px;font-weight:600}
+main.aim .lr .b:not(.pri):hover{background:var(--tint);border-color:#c4b2e6}
+main.aim .lr .b.pri{border-radius:9px}
+main.aim .lbhit .lr .lnk{display:inline-block;background:#f5f2fb;border:1px solid #e6dff3;border-radius:999px;padding:3px 12px;color:#4f2c8f;text-decoration:none;font-weight:600}
+main.aim .lbhit .lr .lnk:hover{background:#ece4f8}
+main.aim .aist{list-style:none;counter-reset:aist;padding:0;margin:14px 0}
+main.aim .aist>li{counter-increment:aist;position:relative;padding-inline-start:44px;margin:0 0 16px}
+main.aim .aist>li::before{content:counter(aist);position:absolute;inset-inline-start:0;top:2px;width:30px;height:30px;border-radius:50%;background:var(--pri);color:#fff;display:grid;place-items:center;font-weight:700;font-size:14px;line-height:1}
+main.aim .aist>li:not(:last-child)::after{content:"";position:absolute;inset-inline-start:14px;top:38px;bottom:-14px;width:2px;border-radius:1px;background:#e6dff3}
+main.aim>p>.lnk{display:inline-flex;align-items:center;gap:6px;background:#fff;border:1px solid var(--ai-line);border-radius:999px;padding:5px 14px;color:var(--pri);text-decoration:none;font-weight:600;box-shadow:var(--ai-sh)}
+main.aim>p>.lnk:hover{background:var(--tint)}
+main.aim>.seg{gap:6px;margin:0 0 14px}
+main.aim>.seg button{border-radius:999px;border:1px solid #ddd5ec;background:#fff;color:var(--ink);padding:5px 14px;min-height:34px}
+main.aim>.seg button:hover{background:#f6f2fc}
+main.aim>.seg button.on{background:var(--pri);border-color:var(--pri);color:#fff}
+main.aim>p.sub{color:var(--mut)}
+main.aim .tpg{gap:12px}
+main.aim .tpg button{position:relative;overflow:hidden;border:1px solid var(--ai-line);border-radius:14px;box-shadow:var(--ai-sh);padding:14px 16px;transition:transform .15s,box-shadow .15s,border-color .15s}
+main.aim .tpg button::before{content:"";position:absolute;inset-block:0;inset-inline-start:0;width:4px;background:var(--pri);opacity:0;transition:opacity .15s}
+main.aim .tpg button:hover{transform:translateY(-2px);border-color:#cdbfe6;box-shadow:0 14px 28px -18px rgba(44,32,69,.5)}
+main.aim .tpg button:hover::before,main.aim .tpg button:focus-visible::before{opacity:1}
+main.aim .tpg button b{color:var(--ink)}
+main.aim .tpg small{color:var(--mut)}
+main.aim>.card>.libm{padding:0;margin:0;max-width:none}
+main.aim>.card>.libm>.card{border:0;box-shadow:none;background:none;padding:0;margin:0}
+main.aim .card input:not([type=checkbox]):not([type=radio]),main.aim .card select,main.aim #ai2 textarea{border:1.5px solid #d9d1e8;border-radius:10px;background:#fff}
+main.aim .card input:not([type=checkbox]):not([type=radio]):focus,main.aim .card select:focus,main.aim #ai2 textarea:focus{outline:0;border-color:var(--pri);box-shadow:0 0 0 4px rgba(107,63,182,.14)}
+main.aim #ai2{background:linear-gradient(180deg,#f8f5fe,#fff 140px);border-inline-start:4px solid var(--pri)}
+main.aim #ai2 textarea{padding:10px 12px;min-height:90px}
+main.aim .ai2a:not(:empty){background:#faf9fc;border:1px solid #efecf5;border-radius:12px;padding:12px 14px}
+main.aim #aiprev{background:#ece9f3;border-radius:16px;padding:18px;margin:0 0 14px}
+main.aim #aiprev .ltr{box-shadow:0 12px 28px -16px rgba(30,27,46,.45)}
+@media (max-width:600px){main.aim .aihero{margin-top:12px;padding:18px 16px 14px;border-radius:16px}main.aim .aihero h1{font-size:22px}main.aim .aihero .seg.lbt{display:grid;grid-template-columns:repeat(auto-fit,minmax(92px,1fr))}main.aim .aihero .seg.lbt button{padding:6px 8px}main.aim .lbq,main.aim>.card,main.aim #aires>.card,main.aim .lbg,main.aim #ai2{padding:14px}main.aim #aiprev{padding:10px}}
+</style>`);
+// العنوان والأقسام داخل شريط علوي واحد، وكلاس للصفحة
+const _q40v=vAI;vAI=function(){let h=_q40v.apply(this,arguments);if(h.includes('class="aihero"'))return h;
+ h=h.replace('<main id="mn" class="libm">','<main id="mn" class="libm aim">');
+ const i=h.indexOf('<div class="ph">'),k=h.indexOf('<div class="seg lbt"',i);if(i<0||k<0)return h;const e=h.indexOf('</div>',k)+6;
+ return h.slice(0,i)+'<div class="aihero">'+h.slice(i,e)+'</div>'+h.slice(e)};
+// خلفية الصفحة تتغير بس في صفحة المساعد
+const _q40r=render;render=function(){const r=_q40r.apply(this,arguments);try{document.documentElement.classList.toggle('aion',!!document.querySelector('main.aim'))}catch(e){}return r};
+// الاختبار الذاتي: مجموعة aih
+const _q40st=selftest2;selftest2=function(o,T){_q40st(o,T);const r={},sv=[AIV,AIQ,AIJ,AIDOC];try{
+ r.views=['find','paths','docs','calc'].every(v=>{AIV=v;AIJ=null;AIDOC=null;const h=vAI();return h.includes('<main id="mn" class="libm aim">')&&/<div class="aihero"><div class="ph">[\s\S]*?<div class="seg lbt"[\s\S]*?<\/div><\/div>/.test(h)&&(h.match(/class="aihero"/g)||[]).length===1});
+ AIV='paths';AIJ='hire_saudi';r.path=vAI().includes('class="aist"');r.css=!!document.getElementById('q40css');T('aih',()=>{AIV='find';return vAI()})
+}catch(e){r.err=e.message}finally{[AIV,AIQ,AIJ,AIDOC]=sv}o.aih=r};
