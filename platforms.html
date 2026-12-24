@@ -19,7 +19,7 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<script>window.LN_EN0=(function(){var en=false;try{var l=localStorage.getItem('ln-lang'),o=['qiwa-portal-v1','qiwa-portal-arkavi-v1','ln-tour','ln-account'].some(function(k){return localStorage.getItem(k)!=null});en=l==='en'||(l!=='ar'&&!o)}catch(e){}if(en&&location.hash!=='#selftest'){var k=document.createElement('link');k.rel='preload';k.as='script';k.href='endata.js';document.head.appendChild(k)}return en})()</script>
+<script>window.LN_EN0=(function(){var en=false;try{var l=localStorage.getItem('ln-lang'),o=['qiwa-portal-v1','qiwa-portal-arkavi-v1','ln-tour','ln-account'].some(function(k){return localStorage.getItem(k)!=null});q=/^#add=.*&l=(ar|en)$/.exec(location.hash);en=l==='en'||(l!=='ar'&&!o&&!(q&&q[1]==='ar'))}catch(e){}if(en&&location.hash!=='#selftest'){var k=document.createElement('link');k.rel='preload';k.as='script';k.href='endata.js';document.head.appendChild(k)}return en})()</script>
 <meta name="claude:search" content="صفحة البداية لمحاكي تدريبي للمنصات الحكومية السعودية ببيانات وهمية. يختار المتدرب حساب المنشأة ويفتح منها منصات مثل قوى ومقيم والتأمينات الاجتماعية ومُدد والغرفة التجارية وبلدي، ويتابع خطوات تأسيس مصنع جديد. فيها بطاقات لكل منصة بحالتها، ومساعد للأنظمة واللوائح. تشبه بوابة خدمات إلكترونية للتدريب.">
 <style>
 :root{--ink:#1e1b2e;--mut:#5f5b70;--line:#e3e5f0;--bg:#f3f4fb;--plum:#2c2045;--pri:#4338ca;--prid:#3730a3;--tape:#f0b43c}
@@ -84,6 +84,10 @@ h2::before{content:"";flex:none;width:6px;height:18px;border-radius:3px;backgrou
 footer{color:var(--mut);font-size:12px;text-align:center;padding:0 16px 24px}
 .ai-fab{position:fixed;bottom:14px;inset-inline-end:14px;z-index:60;display:inline-flex;align-items:center;gap:6px;border-radius:999px;padding:9px 15px;font-weight:700;line-height:1.2;text-decoration:none;background:var(--pri);color:#fff;border:1px solid rgba(0,0,0,.08);box-shadow:0 2px 8px rgba(0,0,0,.18)}
 .ai-fab:hover{background:var(--prid)}.ai-fab:focus-visible{outline:3px solid #ffbf47;outline-offset:2px}
+.accm{max-height:min(420px,70vh);overflow:auto}.accm a.nw{display:flex;align-items:center;gap:8px;padding:10px;border-top:1px solid var(--line);margin-top:4px;color:var(--pri);font-weight:700;text-decoration:none}.accm a.nw:hover{background:#f1f2fb}.accm a.nw:focus-visible{outline:2px solid var(--pri)}.accm a.nw svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round}
+.accb>span{max-width:min(60vw,420px);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.xbar{position:fixed;inset-inline:0;bottom:0;z-index:62;display:flex;align-items:center;gap:10px;padding:10px max(16px,calc((100vw - 1008px)/2));background:#1b2456;color:#fff;box-shadow:0 -8px 24px rgba(15,23,42,.28)}.xbar b{flex:1;min-width:0}.xbar .t{font-size:20px;font-weight:700;font-variant-numeric:tabular-nums;direction:ltr;padding:4px 14px;border-radius:999px;background:rgba(255,255,255,.12)}.xbar.low .t{background:#c8372d}.xbar a{display:inline-flex;align-items:center;min-height:42px;padding:6px 18px;border-radius:10px;background:#f0b43c;color:#2b2005;font-weight:700;text-decoration:none}.xbar a:focus-visible{outline:3px solid #fff;outline-offset:2px}
+body.x .ai-fab,body.x .accb svg:last-child{display:none}body.x .accb{pointer-events:none}body.x main{padding-bottom:120px}
 @media(max-width:620px){.hero{padding:16px}.hero h1{font-size:22px}.hk{width:100%}.hk a{min-width:0;flex:1}}
 @media print{.ai-fab,.ln-top{display:none}body{background-image:none}}
 </style>
@@ -111,14 +115,25 @@ footer{color:var(--mut);font-size:12px;text-align:center;padding:0 16px 24px}
 <footer>محاكاة تعليمية ببيانات وهمية. غير تابعة لأي جهة حكومية.</footer>
 <script>
 try{var _ls=localStorage,_l=_ls.getItem('ln-lang');if(_l!=='en'&&_l!=='ar'){var _o=['qiwa-portal-v1','qiwa-portal-arkavi-v1','ln-tour','ln-account'].some(function(k){return _ls.getItem(k)!=null});_ls.setItem('ln-lang',_o?'ar':'en')}}catch(e){}
-(function(){var acc='a';try{acc=localStorage.getItem('ln-account')==='b'?'b':'a'}catch(e){}
+(function(){var acc='a',EN=false,ES=[],CE=null;try{acc=localStorage.getItem('ln-account')||'a';EN=localStorage.getItem('ln-lang')==='en';ES=JSON.parse(localStorage.getItem('ln-ests')||'[]').filter(function(x){return x&&/^c\d{1,3}$/.test(x.id)&&typeof x.n==='string'})}catch(e){}
+ var tx=function(a,e){return EN?e:a},nm=function(x){return EN&&x.en?x.en:x.n},cn=function(n){return EN?n+' employees':n===1?'موظف واحد':n===2?'موظفين':n<=10?n+' موظفين':n+' موظف'};
+ ES.forEach(function(x){if(x.id===acc)CE=x});if(acc!=='b'&&acc!=='x'&&!CE)acc='a';
+ var S=null;try{S=JSON.parse(localStorage.getItem(acc==='b'?'qiwa-portal-arkavi-v1':acc==='x'?'qiwa-portal-exam-v1':CE?'qiwa-portal-est-'+acc:'qiwa-portal-v1')||'null')}catch(e){}
+ if(acc==='x'&&!(S&&S.ex)){location.replace('index.html');return}
  if(acc==='b')document.body.classList.add('b');
- var W=document.getElementById('accw'),AB=document.getElementById('accb');document.getElementById('accn').textContent=acc==='b'?'المنشأة (ب)':'المنشأة (أ)';
+ var W=document.getElementById('accw'),AB=document.getElementById('accb');AN=document.getElementById('accn');AN.textContent=acc==='b'?'المنشأة (ب)':'المنشأة (أ)';
+ // منشآت المتدرب («منشأة جديدة»، q55.js) والاختبار (q56.js)
+ var MN=document.getElementById('accm'),FA=document.querySelector('.hs.fa');ES.forEach(function(x){var b=document.createElement('button'),t=document.createElement('b'),s=document.createElement('small');b.type='button';b.dataset.acc=x.id;b.setAttribute('data-ln-keep','');t.textContent=nm(x);s.textContent=cn(x.rows?x.rows.length:x.cnt);b.appendChild(t);b.appendChild(s);MN.appendChild(b)});
+ var NW=document.createElement('a');NW.className='nw';NW.href='index.html#h/new';NW.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span></span>';NW.setAttribute('data-ln-keep','');NW.lastChild.textContent=tx('منشأة جديدة','New establishment');MN.appendChild(NW);
+ var who=CE?nm(CE):acc==='x'&&S.ex.src!=='a'?(EN&&S.spec&&S.spec.en)||S.est.name:'';
+ if(CE||acc==='x'){AN.setAttribute('data-ln-keep','');FA.setAttribute('data-ln-keep','');AN.textContent=who||tx('المنشأة (أ)','Establishment A');
+  FA.textContent=acc==='x'?tx('أنت في اختبار: ادخل المنصات وخلّص المطلوب قبل ما ينتهي الوقت. المطلوب ينفتح من الشريط اللي تحت.','You are in an exam: open the platforms and finish the tasks before the time runs out. The tasks open from the bar below.'):tx('منشأتك اللي أنشأتها. كل منصة صفحة مستقلة بدخولها وشكلها، والبيانات بينها مشتركة مثل الربط الحكومي، ومنفصلة عن باقي المنشآت.','The establishment you created. Each platform is its own page with its own sign-in and look. Data is shared between them like the government integration, and kept apart from your other establishments.')}
+ if(acc==='x'){document.body.classList.add('x');var XB=document.createElement('div'),XT;XB.className='xbar';XB.setAttribute('data-ln-keep','');XB.innerHTML='<b></b><span class="t" role="timer"></span><a href="index.html#h/home"></a>';XB.querySelector('b').textContent=tx('اختبار: ','Exam: ')+((S.ex.tt||[])[EN?1:0]||'');XT=XB.querySelector('.t');XT.setAttribute('aria-label',tx('الوقت الباقي','Time left'));XB.querySelector('a').textContent=tx('المطلوب','Tasks')+' ('+S.ex.st.length+')';XB.querySelector('a').addEventListener('click',function(){try{sessionStorage.setItem('ln-xl','1')}catch(e){}});document.body.appendChild(XB);
+  var tk=function(){var l=Math.max(0,Math.round(S.ex.lim*60-(Date.now()-S.ex.t0)/1000));XT.textContent=Math.floor(l/60)+':'+('0'+l%60).slice(-2);XB.classList.toggle('low',l<=60);if(l<=0)location.replace('index.html#h/home')};tk();setInterval(tk,1000)}
  function shut(){W.classList.remove('open');AB.setAttribute('aria-expanded','false')}
  AB.addEventListener('click',function(e){e.stopPropagation();var o=W.classList.toggle('open');AB.setAttribute('aria-expanded',String(o));if(o){var c=W.querySelector('[aria-current=true]');if(c)c.focus()}});
  document.addEventListener('click',function(e){if(!W.contains(e.target))shut()});document.addEventListener('keydown',function(e){if(e.key==='Escape'&&W.classList.contains('open')){shut();AB.focus()}});
  document.querySelectorAll('[data-acc]').forEach(function(b){b.setAttribute('aria-current',String(b.dataset.acc===acc));b.addEventListener('click',function(){if(b.dataset.acc===acc){shut();return}try{localStorage.setItem('ln-account',b.dataset.acc)}catch(e){}location.reload()})});
- var S=null;try{S=JSON.parse(localStorage.getItem(acc==='b'?'qiwa-portal-arkavi-v1':'qiwa-portal-v1')||'null')}catch(e){}
  var DEF=/*DEF*/{a:7,b:19,c:4,pl:{qiwa:{a:4,b:6,c:3},mq:{a:1,b:4,c:0},gs:{a:1,b:2,c:0},bl:{a:1,b:3,c:1},md:{a:0,b:3,c:0},cc:{a:0,b:1,c:0}}}/*END*/; /* أرقام البداية للمنشأة (أ) للي يدخل هذي الصفحة قبل «المنشأة». يتأكد منها st.py */
  var R=S&&S.rvSum||(!S&&acc==='a'?DEF:null),PL=R&&R.pl,LV=[['a','عاجل'],['b','قريب'],['c','للمتابعة']];
  var hm=document.querySelector('.bk .hm'),hb=hm&&hm.querySelector('.hmb');if(hb&&R&&R.a>0){hb.textContent=R.a>99?'99+':R.a;hb.hidden=false;var e0=0;try{e0=localStorage.getItem('ln-lang')==='en'}catch(e){}hm.title=e0?'Home: '+R.a+' urgent items':'الرئيسية: '+R.a+' بند عاجل';hm.setAttribute('aria-label',hm.title)}
@@ -160,7 +175,7 @@ try{var _ls=localStorage,_l=_ls.getItem('ln-lang');if(_l!=='en'&&_l!=='ar'){var 
   if(!TP)tpls();for(var i=0;i<TP.length;i++){var p=TP[i];if(t.indexOf(p.a)<0)continue;var x=t.match(p.re);if(!x)continue;var ok=true,g={};p.o.forEach(function(n,k){var v=x[k+1].trim();if(!AR.test(v)){g[n]=v;return}var y=tr(v);if(y&&!AR.test(y))g[n]=y;else ok=false});if(ok)return p.e.replace(/\{(\d+)\}/g,function(_,n){return g[n]||''})}return ''}
  function fix(e){return e.replace(/←/g,'→')}
  function apply(){var tw=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT),L=[],n;while(n=tw.nextNode())L.push(n);
-  L.forEach(function(n){var p=n.parentElement;if(!p||p.closest('script,style,#enFab'))return;var raw=n.data,t=raw.replace(/\s+/g,' ').trim();if(!t)return;var e;
+  L.forEach(function(n){var p=n.parentElement;if(!p||p.closest('script,style,#enFab,[data-ln-keep]'))return;var raw=n.data,t=raw.replace(/\s+/g,' ').trim();if(!t)return;var e;
    if(AR.test(t)){if(t.length<2)return;e=tr(t);if(!e)return}else e=t.replace(/،/g,',').replace(/؟/g,'?');e=fix(e);if(e===t)return;n.data=raw.match(/^\s*/)[0]+e+raw.match(/\s*$/)[0]});
   [].slice.call(document.querySelectorAll('[aria-label],[title]')).forEach(function(el){['aria-label','title'].forEach(function(a){var v=el.getAttribute(a);if(v&&AR.test(v)){var e=tr(v.replace(/\s+/g,' ').trim());if(e)el.setAttribute(a,fix(e))}})});
   var tt=tr(document.title);if(tt)document.title=tt;h.classList.remove('ln-wait')}
