@@ -5316,13 +5316,13 @@ const _stQ43=selftest2;selftest2=function(o,T){_stQ43(o,T);const r={};try{r.to=h
 // q45.js (2026-12-24): زر «المساعد» العائم جنب «تلميحات» تحت، في كل الصفحات (طلب نضال: «حط المساعد كزر عائم جمب التلميحات في الاسفل»).
 // انشال «المساعد» من القائمة الجانبية في المنشأة (q42)، ومن قائمة «المنصات» العائمة، ومن قائمة قوى الجانبية (BNAV).
 // LN_MENU يبقى فيه #ai لأن اختبارات q23 وq27 تعتمد عليه، بس ما ينعرض في أي قائمة.
-// lnFab() بعد كل render وكل ما تغيّر مقاس زر (ResizeObserver، مثلاً بعد الترجمة): يرص الأزرار العائمة ورا «تلميحات» (المساعد، ثم «المنصات»، ثم English)، وإذا ما كفّت الشاشة يصير المساعد أيقونة بس.
+// lnFab() بعد كل render وكل ما تغيّر مقاس زر (ResizeObserver، مثلاً بعد الترجمة): يرص الأزرار العائمة ورا «تلميحات» (المساعد، ثم «المنصات»؛ زر اللغة صار فوق من q46)، وإذا ما كفّت الشاشة يصير المساعد أيقونة بس.
 // المسافة في متغير --fx مو left/right مباشرة: q31 يقلب left/right في الستايل المكتوب على العنصر وفي ملفات CSS، فالقاعدة left:var(--fx) تنقلب لحالها right:var(--fx) في الإنجليزي.
 (()=>{const i=BNAV.findIndex(n=>n[0]==='ai');if(i>=0)BNAV.splice(i,1);const a=document.querySelector('#lnk nav a[href="#ai"]');if(a)a.remove()})();
 document.head.insertAdjacentHTML('beforeend',`<style id="q45css">.ai-fab{position:fixed;bottom:14px;z-index:60;display:inline-flex;align-items:center;gap:6px;border-radius:999px;padding:9px 15px;font-weight:700;line-height:1.2;text-decoration:none;background:var(--pri,#6b3fb6);color:#fff;border:1px solid rgba(0,0,0,.08);box-shadow:0 2px 8px rgba(0,0,0,.18)}
 .ai-fab:hover{filter:brightness(.9)}.ai-fab:focus-visible{outline:3px solid #ffbf47;outline-offset:2px}.ai-fab svg.i{width:18px;height:18px;flex:none}
 .ai-fab.cmp{padding:9px 10px}.ai-fab.cmp span{display:none}.ai-fab[aria-current=page]{box-shadow:0 0 0 2px #fff,0 0 0 4px var(--pri,#6b3fb6)}
-#lnAi{left:var(--fx,110px)!important;right:auto!important}#lnk{left:var(--fx,128px)!important;right:auto!important}#lnLang{left:var(--fx,244px)!important;right:auto!important}
+#lnAi{left:var(--fx,110px)!important;right:auto!important}#lnk{left:var(--fx,128px)!important;right:auto!important}
 #lnk nav a[href="#ai"]{display:none!important}
 @media print{.ai-fab{display:none!important}}</style>`);
 const LN_FRO=typeof ResizeObserver==='function'?new ResizeObserver(()=>{try{lnFab()}catch(e){}}):null;let LN_FT=null;
@@ -5331,7 +5331,7 @@ function lnFab(){const f=LN_AIF,en=document.documentElement.dir==='ltr',l=en?'As
  const sp=f.querySelector('span');if(sp.textContent!==l){sp.textContent=l;f.setAttribute('aria-label',l);f.title=l;f.lang=en?'en':'ar'}
  if(/^#ai(\/|$)/.test(location.hash))f.setAttribute('aria-current','page');else f.removeAttribute('aria-current');
  const vis=el=>!!el&&getComputedStyle(el).display!=='none'&&el.getClientRects().length>0,t=document.querySelector('#app .trb');
- const K=[f,document.getElementById('lnk'),document.getElementById('lnLang')],L=K.filter(vis);
+ const K=[f,document.getElementById('lnk')],L=K.filter(vis); // زر اللغة صار فوق (q46)
  if(LN_FRO){K.forEach(e=>e&&LN_FRO.observe(e));if(t!==LN_FT){if(LN_FT)LN_FRO.unobserve(LN_FT);if(t)LN_FRO.observe(t);LN_FT=t}}
  const place=cmp=>{f.classList.toggle('cmp',cmp);let x=vis(t)?(en?innerWidth-t.getBoundingClientRect().left:t.getBoundingClientRect().right)+8:14;
   L.forEach(el=>{el.style.removeProperty('left');el.style.removeProperty('right');el.style.setProperty('--fx',Math.round(x)+'px');x+=el.getBoundingClientRect().width+8});return x};
@@ -5341,6 +5341,35 @@ addEventListener('resize',()=>{try{lnFab()}catch(e){}});
 const _st45=selftest2;selftest2=function(o,T){_st45(o,T);const r={};try{lnFab();const f=document.getElementById('lnAi');
  r.btn=!!f&&f.getAttribute('href')==='#ai'&&!!f.getAttribute('aria-label')&&f.parentElement===document.body;
  r.menus=!document.querySelector('#lnk nav a[href="#ai"]')&&!BNAV.some(n=>n[0]==='ai')&&LN_MENU.some(m=>m[0]==='#ai');
- const R=[document.querySelector('#app .trb'),f,document.getElementById('lnk'),document.getElementById('lnLang')].filter(e=>e&&getComputedStyle(e).display!=='none'&&e.getClientRects().length).map(e=>e.getBoundingClientRect());
+ const R=[document.querySelector('#app .trb'),f,document.getElementById('lnk')].filter(e=>e&&getComputedStyle(e).display!=='none'&&e.getClientRects().length).map(e=>e.getBoundingClientRect());
  r.gap=R.every((a,i)=>R.every((b,j)=>j<=i||a.right<=b.left+.5||b.right<=a.left+.5||a.bottom<=b.top||b.bottom<=a.top));
  r.fit=R.every(a=>a.left>=0&&a.right<=innerWidth+.5)}catch(e){r.err=e.message}o.fab=r};
+
+// q46.js (2026-12-24): زر اللغة صار فوق في شريط الصفحة (طلب نضال: «ابغي تحويل اللغه يصير فوق في الصفحة وخليه على شكل او رمز مناسب»، واختار «كرة أرضية + EN»).
+// الشكل: كرة أرضية + «EN» وأنت بالعربي، و«عربي» وأنت بالإنجليزي. مكانه أول عنصر في `.tr` برأس الصفحة (جنب اسم المستخدم)،
+// وفي شاشات الدخول (ما فيها رأس) ينحط فوق في زاوية `.gate` تحت الشريط (`.ln-gate`)، وإذا ما فيه لا رأس ولا بوابة يطلع ثابت فوق (`.ln-fx`). lnBtn حق q31 انعادت كتابتها هنا،
+// والزر محفوظ في LN_LB لأن render يمسح محتوى #app والزر داخله، فيرجع ينحط في الرأس الجديد بعد كل عرض.
+Object.assign(IP,{hGlobe:'M12 3a9 9 0 1 0 0 18a9 9 0 1 0 0-18zM3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9M12 3c-2.5 2.6-3.8 5.6-3.8 9s1.3 6.4 3.8 9'});
+document.head.insertAdjacentHTML('beforeend',`<style id="q46css">.ln-top{display:inline-flex;align-items:center;gap:6px;height:34px;padding:0 12px;border:1px solid var(--line,#e3e0ea);border-radius:999px;background:#fff;color:#222;font-weight:700;font-size:13.5px;line-height:1;cursor:pointer;flex:none;white-space:nowrap}
+.ln-top:hover{background:var(--tint,#f3eefb)}.ln-top:focus-visible{outline:3px solid #ffbf47;outline-offset:2px}.ln-top svg.i{width:18px;height:18px;color:var(--pri,#6b3fb6)}
+.ln-top.ln-fx{position:fixed;top:10px;left:12px;z-index:70;box-shadow:0 2px 8px rgba(0,0,0,.14)}
+.gate{position:relative}.gate>.ln-top.ln-gate{position:absolute;top:12px;left:14px;z-index:5;box-shadow:0 2px 8px rgba(0,0,0,.1)}
+@media print{.ln-top{display:none!important}}</style>`);
+let LN_LB=null;
+function lnTopMake(b){if(!b){b=document.createElement('button');b.type='button';b.id='lnLang';b.setAttribute('data-a','lnLang');b.setAttribute('data-ln-keep','1')}
+ b.classList.remove('en-fab');b.classList.add('ln-top');const l=EN_FULL?'عربي':'EN';
+ if(b.dataset.l!==l){b.dataset.l=l;b.innerHTML=ic('hGlobe')+'<span>'+l+'</span>';b.lang=EN_FULL?'ar':'en';b.title=EN_FULL?'Switch to Arabic':'التبديل للإنجليزي';b.setAttribute('aria-label',EN_FULL?'العربية':'English')}
+ return b}
+function lnTopPlace(b,root){const R=root||document,h=R.querySelector(root?'header.top':'#app header.top'),slot=h&&(h.querySelector('.tr')||h),g=!slot&&R.querySelector(root?'.gate':'#app .gate');
+ b.classList.toggle('ln-fx',!slot&&!g);b.classList.toggle('ln-gate',!slot&&!!g);
+ if(slot){if(slot.firstElementChild!==b)slot.insertBefore(b,slot.firstElementChild)}
+ else if(g){if(g.firstElementChild!==b)g.insertBefore(b,g.firstElementChild)}
+ else if(b.parentElement!==document.body)document.body.appendChild(b)}
+lnBtn=function(){if(location.hash==='#selftest')return;LN_LB=lnTopMake(document.getElementById('lnLang')||LN_LB);lnTopPlace(LN_LB)};
+const _st46=selftest2;selftest2=function(o,T){_st46(o,T);const r={};try{
+ const d=document.createElement('div');d.innerHTML='<header class="top"><a class="brand">x</a><div class="tr"><span class="who">u</span></div></header>';
+ const b=lnTopMake(null);r.look=!!b.querySelector('svg.i')&&b.textContent===(EN_FULL?'عربي':'EN')&&b.getAttribute('aria-label')===(EN_FULL?'العربية':'English')&&b.getAttribute('data-a')==='lnLang'&&b.hasAttribute('data-ln-keep')&&!b.classList.contains('en-fab');
+ lnTopPlace(b,d);const tr=d.querySelector('.tr');r.top=b.parentElement===tr&&tr.firstElementChild===b&&tr.children.length===2&&!b.classList.contains('ln-fx');
+ const b3=lnTopMake(null),d3=document.createElement('div');d3.innerHTML='<div class="gate"><div class="gc">x</div></div>';lnTopPlace(b3,d3);r.gate=b3.parentElement===d3.querySelector('.gate')&&b3.classList.contains('ln-gate')&&!b3.classList.contains('ln-fx');
+ const b2=lnTopMake(null);b2.id='lnLangT';lnTopPlace(b2,document.createElement('div'));r.fixed=b2.parentElement===document.body&&b2.classList.contains('ln-fx');b2.remove();
+ r.fab=!document.querySelector('#lnLang.en-fab')}catch(e){r.err=e.message}o.lang=r};
