@@ -2376,7 +2376,7 @@ HV.home=()=>{let I=[],k={},mt=null,MO={L:[],tot:0},h='';try{I=rvItems()}catch(e)
  let tools='';if(h){const d=document.createElement('div');d.innerHTML=h;d.querySelectorAll('details.rvs').forEach(x=>{const s=(x.querySelector('summary')||{}).textContent||'';if(/سجل التقدم|بيانات التدريب|نسخة احتياطية/.test(s)){x.open=true;tools+=x.outerHTML}})}
  const accB=(x,l,s)=>`<button data-a="hrAcc" data-x="${x}"${acc===x?' aria-current="true"':''}><b>${l}</b><small>${s}</small></button>`;
  const top=`<section class="hxtop"><div class="hxtt"><h1>المنشأة</h1><div class="mw hxaccw"><button class="hxacc" data-menu="hacc" aria-haspopup="true" title="اختيار المنشأة">${ic('building')}<span>${esc(est.name||'')}</span>${ic('hCaret')}</button><div class="menu hxaccm" id="m-hacc">${accB('a','المنشأة (أ)','منشأة قائمة، 16 موظف')}${accB('b','المنشأة (ب)','تأسيس مصنع من الصفر')}</div></div>
- <p class="hxsub"><span>${est.cr?'السجل التجاري '+est.cr:'ما صدر سجل للحين'}</span><span> · </span><span>${'اليوم في المحاكي '+fmt(S.day)}</span></p></div>
+ <p class="hxsub"><span>${est.cr?'السجل التجاري '+est.cr:'ما صدر سجل للحين'}</span><span> · </span><span>${'اليوم في المحاكي '+fmt(S.day)}</span>${typeof lnCChip==='function'?lnCChip():''}</p></div>
  <div class="hxtb2"><button class="b" data-a="rvXls">نسخ البنود للإكسل</button><button class="b" data-a="rvPrint">طباعة التقرير</button></div></section>`;
  const sc=mt?mt.score:0,ci=k.ci,w=k.w,g=+k.g||0;let nl='';try{nl=typeof rvNitLine==='function'?rvNitLine():''}catch(e){}
  const K=[['score','صحة الامتثال',String(sc),mt?mt.word:'',sc>=80?'#2e7d32':sc>=60?'#b26a00':'#c8372d'],['nit','النطاق',ci!=null?NIT[ci]:'—',k.r!=null?'التوطين '+k.r+'%':'',ci!=null?NITC[ci]:'#5c6b7a'],
@@ -2394,7 +2394,7 @@ HV.home=()=>{let I=[],k={},mt=null,MO={L:[],tot:0},h='';try{I=rvItems()}catch(e)
  ${HRV.m?(MO.L.length?`<ul class="hxal">${MO.L.map(mli).join('')}</ul>`:'<p class="empty">ما فيه مبالغ مفتوحة.</p>'):(L.length?`<ul class="hxal">${LV.map(li).join('')}</ul>${cut?`<button class="b hxmore" data-a="hrAll">${HRV.all?'عرض أقل':'عرض الكل ('+L.length+')'}</button>`:''}`:`<p class="empty">${I.length?'ما فيه بنود بهالتصفية.':'ما فيه شي يحتاج إجراء. كل شي تمام.'}</p>`)}</section>`;
  const LG=(S.log||[]).slice(0,8);
  const rec=`<section class="hxc hxrec"><h2>${ic('doc')}<span>آخر ما تم</span></h2>${LG.length?`<ul class="hxlog">${LG.map(l=>`<li><bdi class="hxd">${fmt(l.d||0)}</bdi><span>${esc(String(l.t||''))}</span></li>`).join('')}</ul>`:'<p class="empty">ما فيه شي للحين. أي إجراء تسويه في المنصات يطلع هنا.</p>'}</section>`;
- const tl=tools?`<details class="hxc hxtools" data-hd="tools"${HR_OPEN.has('tools')?' open':''}><summary>${ic('hCaret')}<span>سجل التقدم، وبيانات التدريب، والنسخة الاحتياطية</span></summary><div class="hxtin">${tools}</div></details>`:'';
+ const tl=tools?`<details class="hxc hxtools" data-hd="tools"${HR_OPEN.has('tools')?' open':''}><summary>${ic('hCaret')}<span>سجل التقدم، وبيانات التدريب، والنسخة الاحتياطية</span></summary><div class="hxtin"><p class="hxcln">تقدمك ينحفظ تلقائياً في حسابك على Claude لما تفتح الرابط من Claude وأنت مسجل دخول، فيتبعك على أي جهاز. وفي النسخة اللي على GitHub ينحفظ في المتصفح بس، فخذ نسخة احتياطية.</p>${tools}</div></details>`:'';
  return top+kpi+list+rec+tl};
 HV.emps=y=>{const d=y&&hrD(y)?y:'',AL=hrAlerts(),L=S.emps.filter(e=>{const p=hrP(e.id)||{},st=hrSt(e)[0];
   if(HRF.s==='left'){if(!(e.left||(e.c&&e.c.st==='منتهي')))return false}else if(e.left)return false;
@@ -2685,7 +2685,7 @@ html[dir=ltr] .hxav.dual .har,html[dir=ltr] .pi .har{display:none}html[dir=ltr] 
 #app.hrx .hxtools summary{display:flex;align-items:center;gap:8px;font-weight:600;cursor:pointer;list-style:none}
 #app.hrx .hxtools summary::-webkit-details-marker{display:none}
 #app.hrx .hxtools summary svg.i{transition:transform .15s;color:var(--pri)}#app.hrx .hxtools[open] summary svg.i{transform:rotate(180deg)}
-#app.hrx .hxtin{margin-top:12px}
+#app.hrx .hxtin{margin-top:12px}#app.hrx .hxcln{margin:0 0 12px;padding:10px 12px;border-radius:12px;background:#f3f4fb;color:#3f4659;font-size:13.5px}
 body:has(#app.hrx) #lnk{display:none!important}
 #app.hrx .hxlog{list-style:none;margin:0;padding:0}#app.hrx .hxlog li{display:flex;gap:14px;align-items:baseline;padding:9px 0;border-bottom:1px solid #eef0f6}#app.hrx .hxlog li:last-child{border-bottom:0}
 #app.hrx .hxd{flex:none;min-width:86px;color:var(--mut);font-size:12.5px;font-variant-numeric:tabular-nums}
@@ -5373,3 +5373,73 @@ const _st46=selftest2;selftest2=function(o,T){_st46(o,T);const r={};try{
  const b3=lnTopMake(null),d3=document.createElement('div');d3.innerHTML='<div class="gate"><div class="gc">x</div></div>';lnTopPlace(b3,d3);r.gate=b3.parentElement===d3.querySelector('.gate')&&b3.classList.contains('ln-gate')&&!b3.classList.contains('ln-fx');
  const b2=lnTopMake(null);b2.id='lnLangT';lnTopPlace(b2,document.createElement('div'));r.fixed=b2.parentElement===document.body&&b2.classList.contains('ln-fx');b2.remove();
  r.fab=!document.querySelector('#lnLang.en-fab')}catch(e){r.err=e.message}o.lang=r};
+
+// q47.js (2026-12-24): حفظ التقدم في حساب Claude (طلب نضال: «حفظ التقدم … مالقيت استراتيجية لحلها»، ووافق على الحل).
+// لما تنفتح الصفحة من Claude والمستخدم مسجل دخول، يتوفر db (تخزين خاص لكل شخص تحت data/users/<id>/، ما يشوفه غيره حتى المالك).
+// المتصفح (localStorage) يبقى نسخة الشغل السريعة، والحساب نسخة ثانية: وثيقة لكل منشأة data/users/<id>/sim-a وsim-b
+// فيها {v:1, at, dev, s} (s = حالة S كنص JSON بدون auth؛ الحجم اليوم 17 إلى 20 ألف حرف، والحد 256 كيلوبايت).
+// بيانات المزامنة في المتصفح: <LN_KEY>-cloud = {syncedAt (رقم at لآخر نسخة حساب تطابقنا معها، يُقارن بالمساواة عشان فرق ساعات الأجهزة ما يأثر), dirty (فيه تغيير هنا ما انرفع), localAt (وقت آخر تغيير هنا), sig (بصمة الحالة بدون rvSum وauth)}.
+// القرار (lnCDecide): الحساب تغيّر وهنا ما تغيّر ← نحمّل من الحساب؛ هنا تغيّر والحساب لا ← نرفع؛ تغيّر الاثنين ← الأحدث بالوقت يفوز.
+// أول مزامنة في جهاز (syncedAt=0) وفيه تقدم هنا وتقدم مختلف في الحساب ← نسأل المستخدم أيهم يكمل عليه.
+// أي حالة تنستبدل تنحفظ في <LN_KEY>-before-cloud. نسخة GitHub أو بدون تسجيل دخول: يبقى الحفظ في المتصفح مثل قبل.
+Object.assign(IP,{hCloud:'M7 18h10a4 4 0 0 0 .6-7.96A6 6 0 0 0 6.3 8.6 4.7 4.7 0 0 0 7 18z'});
+const LNC={st:'local',ref:null,dev:'',ready:false,mute:false,busy:false,again:false,timer:0,to:0,retry:0};
+const LNC_MK=LN_KEY+'-cloud';
+const LNC_T={local:'محفوظ في هالجهاز بس',wait:'جاري ربط الحفظ بحسابك',ok:'محفوظ في حسابك',saving:'جاري الحفظ في حسابك',slow:'الحفظ في حسابك ما رد للحين',err:'تعذّر الحفظ في حسابك، وتقدمك محفوظ في هالجهاز',ro:'ما عندك صلاحية الحفظ في الحساب، وتقدمك محفوظ في هالجهاز',big:'تقدمك أكبر من حد الحفظ في الحساب',full:'مساحة الحفظ في الحساب ممتلية'};
+function lnCMeta(){try{const m=JSON.parse(localStorage.getItem(LNC_MK)||'null');if(m&&typeof m==='object')return m}catch(e){}return {syncedAt:0,dirty:false,localAt:0,sig:''}}
+function lnCSetMeta(m){try{localStorage.setItem(LNC_MK,JSON.stringify(m))}catch(e){}}
+function lnCSig(s){if(!s||typeof s!=='object')return '';const c=Object.assign({},s);delete c.auth;delete c.rvSum;const t=JSON.stringify(c);let h=0x811c9dc5;for(let i=0;i<t.length;i++){h^=t.charCodeAt(i);h=Math.imul(h,0x01000193)}return (h>>>0).toString(36)+':'+t.length}
+function lnCDecide(at,m){const ch=at!==(+m.syncedAt||0),dirty=!!m.dirty;if(ch&&!dirty)return 'adopt';if(!ch&&dirty)return 'push';if(ch&&dirty)return (+m.localAt||0)>at?'push':'adopt';return 'none'}
+// «فيه تقدم»: البداية في المنشأتين فيها سطر سجل واحد واليوم 0، فأي إجراء يزيد السجل أو يقدّم اليوم.
+function lnCHas(s){return !!s&&((Array.isArray(s.log)&&s.log.length>1)||(+s.day||0)>0)}
+function lnCRead(d){return d&&typeof d.s==='string'?d.s:''}
+function lnCStr(){const a=S.auth;S.auth=null;try{return JSON.stringify(S)}finally{S.auth=a}}
+function lnCChip(){return `<span class="lncl" data-st="${LNC.st}">${ic('hCloud')}<span>${LNC_T[LNC.st]||''}</span></span>`}
+function lnCSt(st){LNC.st=st;document.querySelectorAll('.lncl').forEach(el=>{el.dataset.st=st;const t=el.lastElementChild;if(t&&t.textContent!==LNC_T[st])t.textContent=LNC_T[st]||''})}
+function lnCAdopt(json,at){let t;try{t=JSON.parse(json)}catch(e){return false}
+ if(!t||t.v!==1||(LN_ACC==='b')!==(t.acc==='b'))return false;
+ try{const cur=localStorage.getItem(LN_KEY);if(cur&&cur!==json)localStorage.setItem(LN_KEY+'-before-cloud',cur)}catch(e){}
+ const a=S.auth;S=mig(t);S.auth=a;LNC.mute=true;try{save()}finally{LNC.mute=false}
+ const m=lnCMeta();m.syncedAt=at;m.dirty=false;m.sig=lnCSig(S);lnCSetMeta(m);if(!W)render();return true}
+function lnCQueue(){clearTimeout(LNC.timer);LNC.timer=setTimeout(lnCPush,2500)}
+async function lnCPush(){if(!LNC.ref)return;if(LNC.busy){LNC.again=true;return}LNC.busy=true;let done=false;
+ try{const s=lnCStr();if(s.length>240000){lnCSt('big');return}lnCSt('saving');const sg=lnCSig(S),at=Date.now();await LNC.ref.set({v:1,at,dev:LNC.dev,s});
+  const m=lnCMeta();m.syncedAt=at;if(m.sig===sg||!m.sig)m.dirty=false;lnCSetMeta(m);done=true;lnCSt('ok')}
+ catch(e){const c=e&&e.code;if(c==='unavailable'&&!LNC.retry){LNC.retry=1;setTimeout(()=>{LNC.retry=0;lnCPush()},1200+Math.random()*1500)}
+  else if(c==='invalid_argument'){LNC.ref=null;lnCSt('ro')}else lnCSt(c==='quota_exceeded'?'full':c==='revoked'?'local':'err')}
+ finally{LNC.busy=false;if(LNC.again){LNC.again=false;if(done)lnCQueue()}}}
+function lnCAsk(json,at){let c=null;try{c=JSON.parse(json)}catch(e){}const n=s=>(s&&Array.isArray(s.log)?s.log.length:0),dy=s=>fmt(+(s&&s.day)||0);
+ modal(`<h2>وين تكمل؟</h2><p>عندك تقدم محفوظ في حسابك على Claude، وتقدم ثاني في هالجهاز. اختر اللي تكمل عليه، والثاني ينحفظ كنسخة في هالجهاز.</p>
+ <ul class="lncq"><li><b>المحفوظ في حسابك</b><span>${n(c)} إجراء</span><span>${'اليوم في المحاكي '+dy(c)}</span></li><li><b>اللي في هالجهاز</b><span>${n(S)} إجراء</span><span>${'اليوم في المحاكي '+dy(S)}</span></li></ul>`,
+  [['المحفوظ في حسابك',()=>{if(lnCAdopt(json,at))toast('حمّلت تقدمك المحفوظ في حسابك');lnCSt('ok')},'pri'],['اللي في هالجهاز',()=>{const m=lnCMeta();m.dirty=true;m.localAt=Date.now();m.sig=lnCSig(S);lnCSetMeta(m);lnCPush()}]])}
+function lnCSnap(snap){const m=lnCMeta();
+ if(!snap.exists){if(!LNC.ready){LNC.ready=true;m.sig=lnCSig(S);lnCSetMeta(m);if(lnCHas(S))lnCPush();else lnCSt('ok')}return}
+ const d=snap.data()||{},at=+d.at||0,json=lnCRead(d);
+ if(!LNC.ready){LNC.ready=true;m.sig=lnCSig(S);lnCSetMeta(m);
+  if(!(+m.syncedAt)){let c=null;try{c=JSON.parse(json)}catch(e){}
+   if(!lnCHas(S)){if(lnCAdopt(json,at))toast('حمّلت تقدمك المحفوظ في حسابك');lnCSt('ok');return}
+   if(lnCSig(c)===m.sig){m.syncedAt=at;m.dirty=false;lnCSetMeta(m);lnCSt('ok');return}
+   if(!lnCHas(c)){m.dirty=true;m.localAt=Date.now();lnCSetMeta(m);lnCPush();return}
+   lnCSt('ok');lnCAsk(json,at);return}
+  const k=lnCDecide(at,m);
+  if(k==='adopt'){if(lnCAdopt(json,at))toast('حمّلت تقدمك المحفوظ في حسابك');lnCSt('ok')}else if(k==='push')lnCPush();else lnCSt('ok');return}
+ if(d.dev===LNC.dev||at===(+m.syncedAt||0))return;
+ const k=lnCDecide(at,m);if(k==='adopt'){lnCAdopt(json,at);lnCSt('ok')}else if(k==='push')lnCQueue()}
+// تغيّر الحالة المحفوظة من برا متابعتنا (مثل استرجاع نسخة احتياطية): نعتبره تغيير جديد هنا، عشان ما يضيع إذا كان في الحساب نسخة أقدم أو ثانية.
+(()=>{if(location.hash==='#selftest')return;try{const m=lnCMeta(),raw=localStorage.getItem(LN_KEY);if(!m.sig||!raw)return;const s=lnCSig(JSON.parse(raw));if(s&&s!==m.sig){m.sig=s;m.dirty=true;m.localAt=Date.now();lnCSetMeta(m)}}catch(e){}})();
+const _q47sv=save;save=function(){const r=_q47sv.apply(this,arguments);try{if(!ST&&!LNC.mute&&!NOSAVE&&!BK_LOCK){const sig=lnCSig(S),m=lnCMeta();if(sig!==m.sig){const real=LNC.ready&&!!m.sig&&lnCHas(S);m.sig=sig;if(real){m.dirty=true;m.localAt=Date.now()}lnCSetMeta(m);if(real&&LNC.ref)lnCQueue()}}}catch(e){}return r};
+(async()=>{try{if(location.hash==='#selftest'||typeof claude==='undefined'||!claude||typeof claude.use!=='function')return;lnCSt('wait');
+ const [db,user]=await Promise.all([claude.use('db'),claude.use('user')]);const uid=db&&user?await user.id():null;if(!uid){lnCSt('local');return}
+ LNC.dev=(()=>{try{let d=localStorage.getItem('ln-dev');if(!d){d=Math.random().toString(36).slice(2,10);localStorage.setItem('ln-dev',d)}return d}catch(e){return 'x'}})();
+ LNC.ref=db.doc('data/users/'+uid+'/sim-'+LN_ACC);LNC.to=setTimeout(()=>{if(!LNC.ready)lnCSt('slow')},10000);
+ LNC.ref.onSnapshot(snap=>{if(snap.metadata&&(snap.metadata.fromCache||snap.metadata.hasPendingWrites))return;clearTimeout(LNC.to);try{lnCSnap(snap)}catch(e){}},
+  e=>{clearTimeout(LNC.to);LNC.ref=null;lnCSt(e&&e.code==='revoked'?'local':'err')})}catch(e){lnCSt('local')}})();
+document.head.insertAdjacentHTML('beforeend',`<style id="q47css">.lncl{display:inline-flex;align-items:center;gap:5px;margin-inline-start:10px;padding:1px 9px;border-radius:999px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.22);color:#fff;font-size:12.5px;vertical-align:middle}
+.lncl svg.i{width:15px;height:15px;color:#ffd58a}.lncl[data-st=ok] svg.i{color:#a7f3c4}.lncl[data-st=local] svg.i{color:#d6dcff}
+.lncq{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:8px}.lncq li{display:grid;gap:2px;border:1px solid #e3e5f0;border-radius:12px;padding:10px 12px}.lncq span{color:#5f5b70;font-size:13px}</style>`);
+const _st47=selftest2;selftest2=function(o,T){_st47(o,T);const r={};try{
+ r.sig=lnCSig({v:1,a:[1,2],rvSum:{a:3},auth:{u:1}})===lnCSig({v:1,a:[1,2]})&&lnCSig({v:1,a:[1,2]})!==lnCSig({v:1,a:[1,3]});
+ r.decide=lnCDecide(100,{syncedAt:100})==='none'&&lnCDecide(100,{syncedAt:100,dirty:true})==='push'&&lnCDecide(200,{syncedAt:100})==='adopt'&&lnCDecide(200,{syncedAt:100,dirty:true,localAt:150})==='adopt'&&lnCDecide(200,{syncedAt:100,dirty:true,localAt:250})==='push'&&lnCDecide(50,{syncedAt:100})==='adopt'&&lnCDecide(5,{})==='adopt';
+ r.has=!lnCHas({v:1,log:[{d:0,t:'x'}],day:0})&&lnCHas({log:[{d:0,t:'x'},{d:1,t:'y'}]})&&lnCHas({log:[],day:3})&&lnCRead({s:'{"v":1}'})==='{"v":1}'&&lnCRead({})==='';
+ r.off=LNC.ref===null&&!!LNC_T[LNC.st];r.chip=/class="lncl"/.test(lnCChip())&&lnCChip().includes(LNC_T[LNC.st]);
+ r.home=typeof HV==='undefined'||!HV.home||!HR_PG||HV.home().includes('class="lncl"')}catch(e){r.err=e.message}o.cloud=r};
