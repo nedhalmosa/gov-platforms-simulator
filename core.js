@@ -4266,7 +4266,9 @@ const bkB64=u8=>{let s='';for(let i=0;i<u8.length;i+=32768)s+=String.fromCharCod
 function bkCollect(){const k={};BK_KEYS.forEach(x=>{try{const v=localStorage.getItem(x);if(v!=null)k[x]=v}catch(e){}});return {v:1,t:Date.now(),k}}
 const bkPlain=o=>'LN1.'+bkB64(new TextEncoder().encode(JSON.stringify(o)));
 async function bkPack(o){try{if(typeof CompressionStream==='undefined')throw 0;const u8=new Uint8Array(await new Response(new Blob([JSON.stringify(o)]).stream().pipeThrough(new CompressionStream('gzip'))).arrayBuffer());return 'LNZ1.'+bkB64(u8)}catch(e){return bkPlain(o)}}
-function bkCheck(o){if(!o||o.v!==1||!o.k||typeof o.k!=='object')throw new Error('bad');const ks=['qiwa-portal-v1','qiwa-portal-arkavi-v1'].filter(x=>o.k[x]);if(!ks.length)throw new Error('bad');
+// قائمة منشآت المتدرب (q55): الاسترجاع يضيف اللي في الكود، وما يمسح المنشآت الموجودة في الجهاز
+const bkVal=(x,v)=>{if(x!=='ln-ests')return v;try{const a=JSON.parse(v),b=JSON.parse(localStorage.getItem(x)||'[]');return JSON.stringify(a.concat(b.filter(y=>y&&!a.some(z=>z&&z.id===y.id))))}catch(e){return v}};
+function bkCheck(o){if(!o||o.v!==1||!o.k||typeof o.k!=='object')throw new Error('bad');const ks=Object.keys(o.k).filter(x=>x==='qiwa-portal-v1'||x==='qiwa-portal-arkavi-v1'||/^qiwa-portal-est-c\d{1,3}$/.test(x));if(!ks.length)throw new Error('bad');
  ks.forEach(x=>{const s=JSON.parse(o.k[x]);if(!s||!Array.isArray(s.emps))throw new Error('bad')});Object.keys(o.k).forEach(x=>{if((!BK_KEYS.includes(x)&&!/^qiwa-portal-est-c\d{1,3}$/.test(x))||typeof o.k[x]!=='string')delete o.k[x];else if(/<\s*\/?\s*(script|img|iframe|svg|object|embed|link|meta|style|form|input|button|video|audio|math|base|a|body|html)\b/i.test(o.k[x]))throw new Error('bad')});return o}
 async function bkUnpack(s){s=String(s||'').replace(/\s+/g,'');let j;
  if(s.startsWith('LN1.'))j=new TextDecoder().decode(bkU8(s.slice(4)));
@@ -4275,7 +4277,7 @@ async function bkUnpack(s){s=String(s||'').replace(/\s+/g,'');let j;
 function bkCopy(t){const ok=()=>toast('انسخ الكود'),old=()=>{try{const ta=$('#bkT');ta.removeAttribute('readonly');ta.select();const r=document.execCommand('copy');ta.setAttribute('readonly','');r?ok():toast('حدد الكود وانسخه بنفسك',1)}catch(e){toast('حدد الكود وانسخه بنفسك',1)}};try{navigator.clipboard.writeText(t).then(ok,old)}catch(e){old()}}
 A.bkOut=()=>{try{save()}catch(e){}bkPack(bkCollect()).then(code=>{modal(`<h3>كود تقدمك</h3><p>انسخه واحفظه عندك. طوله ${money(code.length)} حرف.</p><textarea id="bkT" readonly dir="ltr" style="width:100%;min-height:150px;font-size:12px">${esc(code)}</textarea>`,[['انسخ الكود',()=>{bkCopy(code);return false},'pri'],['إغلاق',X]])})};
 A.bkIn=()=>modal(`<h3>استرجع تقدمك</h3><p>الصق كود التقدم اللي أخذته من قبل. المحاكي يرجع مثل ما كان وقت أخذت الكود، واللي سويته بعده يروح.</p><textarea id="bkI" dir="ltr" style="width:100%;min-height:150px;font-size:12px" placeholder="LNZ1..."></textarea>`,[['استرجع',()=>{const v=($('#bkI')||{}).value;
- bkUnpack(v).then(o=>{BK_LOCK=true;try{Object.keys(o.k).forEach(x=>localStorage.setItem(x,o.k[x]))}catch(e){BK_LOCK=false;toast('ما قدرت أحفظ في المتصفح',1);return}toast('رجع تقدمك، والمحاكي يتحدث الحين');setTimeout(()=>location.reload(),700)})
+ bkUnpack(v).then(o=>{BK_LOCK=true;try{Object.keys(o.k).forEach(x=>localStorage.setItem(x,bkVal(x,o.k[x])))}catch(e){BK_LOCK=false;toast('ما قدرت أحفظ في المتصفح',1);return}toast('رجع تقدمك، والمحاكي يتحدث الحين');setTimeout(()=>location.reload(),700)})
  .catch(e=>toast(e&&e.message==='nz'?'متصفحك ما يقدر يفك هالكود، جرّب متصفح أحدث':'الكود ناقص أو مو من المحاكي',1));return false},'pri'],['إلغاء',X]]);
 
 // ---- ملخص للشاشة الرئيسية، وتصحيح بريد بقى فيه الاسم القديم ----
