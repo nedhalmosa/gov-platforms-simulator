@@ -4271,8 +4271,8 @@ A.bkIn=()=>modal(`<h3>استرجع تقدمك</h3><p>الصق كود التقد�
 // ---- ملخص للشاشة الرئيسية، وتصحيح بريد بقى فيه الاسم القديم ----
 function q28Fix(s){if(s)[s.gs&&s.gs.contact,s.cc&&s.cc.contact].forEach(c=>{if(c&&typeof c.mail==='string'&&/sawahil/i.test(c.mail))c.mail=c.mail.replace(/sawahil-training/ig,'est-a-training')});return s}
 const _q28mig=mig;mig=function(s){s=_q28mig(s);q28Fix(s);return s};
-const _q28sv=save;save=function(){if(BK_LOCK)return;try{if(S&&!ST){if(typeof lnSync==='function')lnSync(S);const I=rvItems();S.rvSum={a:I.filter(x=>x.lv==='a').length,b:I.filter(x=>x.lv==='b').length,c:I.filter(x=>x.lv==='c').length,top:I.slice(0,3).map(x=>(x.who?x.who+': ':'')+x.t)}}}catch(e){}return _q28sv.apply(this,arguments)};
-setTimeout(()=>{try{if(!ST&&S&&!S.rvSum)save()}catch(e){}},1500);
+const _q28sv=save;save=function(){if(BK_LOCK)return;try{if(S&&!ST){if(typeof lnSync==='function')lnSync(S);const I=rvItems();S.rvSum={a:I.filter(x=>x.lv==='a').length,b:I.filter(x=>x.lv==='b').length,c:I.filter(x=>x.lv==='c').length,top:I.slice(0,3).map(x=>(x.who?x.who+': ':'')+x.t),pl:I.reduce((o,x)=>{const p=rvPl(x.r),c=o[p]||(o[p]={a:0,b:0,c:0});c[x.lv]=(c[x.lv]||0)+1;return o},{})}}}catch(e){}return _q28sv.apply(this,arguments)}; // pl من 2026-12-24: عدد البنود لكل منصة لبطاقات صفحة المنصات
+setTimeout(()=>{try{if(!ST&&S&&(!S.rvSum||!S.rvSum.pl))save()}catch(e){}},1500);
 
 // ---- الحاسبات ----
 AI_CALC.push(['gosi','اشتراكات التأمينات','تامينات اشتراك اشتراكات استقطاع خصم نسبه حصه'],['leave','الإجازة السنوية وبدلها','اجازه سنويه رصيد بدل اجازات']);

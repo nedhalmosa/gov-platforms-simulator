@@ -4,95 +4,125 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>المنصات الحكومية محاكاة (بيئة تدريب)</title>
-<meta name="claude:search" content="صفحة البداية لمحاكي تدريبي للمنصات الحكومية السعودية ببيانات وهمية. يختار المتدرب حساب المنشأة ويفتح منها منصات مثل قوى ومقيم والتأمينات الاجتماعية ومُدد والغرفة التجارية وبلدي، ويتابع خطوات تأسيس مصنع جديد وآخر المعاملات. فيها بطاقات ملونة لكل منصة ومكتبة للأنظمة واللوائح. تشبه بوابة خدمات إلكترونية للتدريب.">
+<meta name="claude:search" content="صفحة البداية لمحاكي تدريبي للمنصات الحكومية السعودية ببيانات وهمية. يختار المتدرب حساب المنشأة ويفتح منها منصات مثل قوى ومقيم والتأمينات الاجتماعية ومُدد والغرفة التجارية وبلدي، ويتابع خطوات تأسيس مصنع جديد. فيها بطاقات لكل منصة بحالتها، ومساعد للأنظمة واللوائح. تشبه بوابة خدمات إلكترونية للتدريب.">
 <style>
-:root{--ink:#1e1b2e;--mut:#676379;--line:#e3e0ec;--bg:#f3f2f7;--plum:#2c2045;--tape:#f0b43c}
+:root{--ink:#1e1b2e;--mut:#5f5b70;--line:#e3e5f0;--bg:#f3f4fb;--plum:#2c2045;--pri:#4338ca;--prid:#3730a3;--tape:#f0b43c}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.65 system-ui,"Segoe UI",Tahoma,sans-serif}
+html.ln-wait body{visibility:hidden}
+body{margin:0;background-color:var(--bg);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='60' viewBox='0 0 120 60'%3E%3Cg fill='none' stroke='%232c2045' stroke-opacity='.055' stroke-width='1.2'%3E%3Cpath d='M0 30L15 18L30 30L15 42ZM30 30L45 18L60 30L45 42ZM60 30L75 18L90 30L75 42ZM90 30L105 18L120 30L105 42Z'/%3E%3Cpath d='M9 30L15 25L21 30L15 35ZM39 30L45 25L51 30L45 35ZM69 30L75 25L81 30L75 35ZM99 30L105 25L111 30L105 35Z'/%3E%3Cpath d='M0 6L7.5 0L15 6L22.5 0L30 6L37.5 0L45 6L52.5 0L60 6L67.5 0L75 6L82.5 0L90 6L97.5 0L105 6L112.5 0L120 6M0 54L7.5 60L15 54L22.5 60L30 54L37.5 60L45 54L52.5 60L60 54L67.5 60L75 54L82.5 60L90 54L97.5 60L105 54L112.5 60L120 54'/%3E%3C/g%3E%3C/svg%3E");background-attachment:fixed;color:var(--ink);font:15px/1.65 system-ui,"Segoe UI",Tahoma,sans-serif}
 .tape{background:repeating-linear-gradient(-45deg,var(--tape) 0 14px,#f6c862 14px 28px);color:#3b2a06;font-size:13px;font-weight:600;text-align:center;padding:6px 12px}
-main{max-width:860px;margin:0 auto;padding:22px 16px 40px}
-h1{font-size:26px;line-height:1.3;margin:4px 0 6px;color:var(--plum)}
-.lead{margin:0 0 20px;color:var(--mut);max-width:62ch}
-h2{font-size:18px;margin:28px 0 10px;color:var(--plum)}
-.pls{display:grid;grid-template-columns:1fr;gap:10px;margin:0;padding:0;list-style:none}
-@media(min-width:620px){.pls{grid-template-columns:1fr 1fr}}
-.pl{display:flex;gap:12px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 14px;color:inherit;text-decoration:none}
-.pl:hover{border-color:var(--c)}
-.pl:focus-visible{outline:3px solid var(--c);outline-offset:2px}
-.pl i{flex:none;width:42px;height:42px;border-radius:10px;background:var(--c);color:#fff;font-style:normal;font-weight:800;font-size:19px;display:grid;place-items:center}
-.pl b{display:block;font-size:16px}
-.pl span{display:block;color:var(--mut);font-size:13px;line-height:1.5}
-.flow{list-style:none;margin:0;padding:0;background:#fff;border:1px solid var(--line);border-radius:12px}
-.flow li{padding:11px 14px;border-top:1px solid var(--line)}
-.flow li:first-child{border-top:0}
-.flow b{display:block;color:var(--plum);font-size:14px}
-.note{color:var(--mut);font-size:13px}
-#log{list-style:none;margin:0;padding:0;background:#fff;border:1px solid var(--line);border-radius:12px}
-#log li{padding:9px 14px;border-top:1px solid var(--line);font-size:14px}
-#log li:first-child{border-top:0}
-#log small{color:var(--mut);margin-inline-end:8px}
-.acc{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0 0 18px}
-.acc button{font:inherit;text-align:start;background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 14px;cursor:pointer;color:var(--ink)}
-.acc button[aria-pressed="true"]{border-color:var(--plum);box-shadow:inset 0 0 0 1px var(--plum);font-weight:700}
-.acc button:focus-visible{outline:3px solid var(--plum);outline-offset:2px}
-.acc small{display:block;font-weight:400;color:var(--mut);font-size:12px}
-#steps{list-style:none;margin:0;padding:0;background:#fff;border:1px solid var(--line);border-radius:12px;counter-reset:s}
-#steps li{padding:9px 14px;border-top:1px solid var(--line);font-size:14px;display:flex;gap:10px;align-items:baseline}
-#steps li:first-child{border-top:0}
-#steps li::before{counter-increment:s;content:counter(s);flex:none;width:24px;height:24px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;font-size:12px;color:var(--mut)}
-#steps li.ok::before{content:"✓";background:#2e7d4f;border-color:#2e7d4f;color:#fff}
+main{max-width:1040px;margin:0 auto;padding:18px 16px 90px}
+.bk{margin:0 0 12px;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.bk a{display:inline-flex;align-items:center;gap:6px;font-weight:600;text-decoration:none;color:var(--prid);border:1px solid #d9dcf2;border-radius:999px;padding:5px 14px;background:#fff}.bk a:hover{background:#eef0ff}
+.ln-top{display:inline-flex;align-items:center;gap:6px;height:34px;padding:0 12px;border:1px solid #d9dcf2;border-radius:999px;background:#fff;color:#222;font:inherit;font-weight:700;font-size:13.5px;line-height:1;cursor:pointer}.ln-top:hover{background:#eef0ff}.ln-top:focus-visible{outline:3px solid #ffbf47;outline-offset:2px}
+.ln-top svg{width:18px;height:18px;fill:none;stroke:var(--prid);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.hero{position:relative;display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap;background:linear-gradient(135deg,#1b2456 0%,#3730a3 58%,#4338ca 100%);color:#fff;border-radius:20px;padding:22px 24px;margin:0 0 6px;box-shadow:0 16px 32px -20px rgba(55,48,163,.75)}
+.hero::before{content:"";position:absolute;inset:0;border-radius:inherit;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='60' viewBox='0 0 120 60'%3E%3Cg fill='none' stroke='%23ffffff' stroke-opacity='.11' stroke-width='1.2'%3E%3Cpath d='M0 30L15 18L30 30L15 42ZM30 30L45 18L60 30L45 42ZM60 30L75 18L90 30L75 42ZM90 30L105 18L120 30L105 42Z'/%3E%3Cpath d='M9 30L15 25L21 30L15 35ZM39 30L45 25L51 30L45 35ZM69 30L75 25L81 30L75 35ZM99 30L105 25L111 30L105 35Z'/%3E%3Cpath d='M0 6L7.5 0L15 6L22.5 0L30 6L37.5 0L45 6L52.5 0L60 6L67.5 0L75 6L82.5 0L90 6L97.5 0L105 6L112.5 0L120 6M0 54L7.5 60L15 54L22.5 60L30 54L37.5 60L45 54L52.5 60L60 54L67.5 60L75 54L82.5 60L90 54L97.5 60L105 54L112.5 60L120 54'/%3E%3C/g%3E%3C/svg%3E");pointer-events:none}
+.hero>*{position:relative}
+.hero h1{font-size:26px;line-height:1.3;margin:0 0 10px;color:#fff}
+.accw{position:relative;display:inline-block;z-index:5}
+.accb{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.3);color:#fff;border-radius:12px;padding:6px 12px;font:inherit;font-weight:600;cursor:pointer}
+.accb:hover{background:rgba(255,255,255,.22)}.accb:focus-visible{outline:3px solid #ffbf47;outline-offset:2px}
+.accb svg,.ai-fab svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.accm{position:absolute;top:calc(100% + 6px);inset-inline-start:0;min-width:250px;background:#fff;color:var(--ink);border:1px solid var(--line);border-radius:12px;box-shadow:0 18px 36px -18px rgba(16,24,40,.45);padding:6px;display:none}
+.accw.open .accm{display:block}
+.accm button{display:grid;gap:1px;width:100%;text-align:start;background:none;border:0;border-radius:8px;padding:8px 10px;font:inherit;color:inherit;cursor:pointer}
+.accm button:hover{background:#f1f2fb}.accm button[aria-current=true]{background:#eef0ff}.accm button:focus-visible{outline:2px solid var(--pri)}
+.accm small{color:var(--mut);font-size:12px}
+.hs{margin:12px 0 0;color:#e2e5ff;font-size:13.5px;max-width:64ch}
+.hk{display:flex;gap:8px;flex-wrap:wrap}
+.hk a{display:grid;min-width:96px;text-align:center;text-decoration:none;color:#fff;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.28);border-radius:14px;padding:8px 12px}
+.hk a:hover{background:rgba(255,255,255,.2)}.hk a:focus-visible{outline:3px solid #ffbf47;outline-offset:2px}
+.hk b{font-size:22px;line-height:1.25;font-variant-numeric:tabular-nums}.hk span{font-size:12.5px;color:#e2e5ff}
+h2{display:flex;align-items:center;gap:8px;font-size:17px;margin:26px 0 12px;color:var(--plum)}
+h2::before{content:"";flex:none;width:6px;height:18px;border-radius:3px;background:var(--pri)}
+.pls{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px;margin:0;padding:0;list-style:none}
+.pls li{display:flex}
+.pl{flex:1;display:flex;flex-direction:column;gap:10px;background:#fff;border:1px solid var(--line);border-inline-start:4px solid var(--c);border-radius:14px;padding:14px 16px;color:inherit;text-decoration:none;transition:box-shadow .15s,transform .15s}
+.pl:hover{box-shadow:0 14px 28px -18px rgba(16,24,40,.45);transform:translateY(-1px)}.pl:focus-visible{outline:3px solid var(--c);outline-offset:2px}
+.pl .hd{display:flex;align-items:center;gap:12px}
+.pl i{flex:none;width:42px;height:42px;border-radius:11px;background:var(--c);color:#fff;font-style:normal;font-weight:800;font-size:19px;display:grid;place-items:center}
+.pl b{display:block;font-size:16.5px;line-height:1.35}
+.pl .ds{display:block;color:var(--mut);font-size:13px;line-height:1.55}
+.pl .st{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;padding-top:10px;border-top:1px dashed var(--line)}
+.ch{display:inline-flex;align-items:center;gap:5px;border-radius:999px;padding:2px 10px;font-size:12.5px;font-weight:600}
+.ch.a{background:#fdecec;color:#a61b1b}.ch.b{background:#fff4e0;color:#8a4b00}.ch.c{background:#e6f4f1;color:#0f5f54}.ch.ok{background:#e7f5ec;color:#1e6b3a}
+.ch .n{font-variant-numeric:tabular-nums}.ch.nx{background:var(--pri);color:#fff}.pl.nxc{box-shadow:0 0 0 3px #e0e3ff}
+.stp{background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px 16px}
+.prog{display:flex;align-items:center;gap:12px;margin:0 0 12px;font-size:13.5px;color:#3f4659;font-weight:600}
+.bar{flex:1;height:10px;border-radius:999px;background:#eceef7;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#2e7d4f,#43a36b);border-radius:999px}
+#steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:0 18px;counter-reset:s}
+#steps li{display:flex;gap:10px;align-items:baseline;padding:7px 0;font-size:14px;border-bottom:1px solid #f0f1f6}
+#steps li::before{counter-increment:s;content:counter(s);flex:none;width:24px;height:24px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;font-size:12px;color:var(--mut);background:#fff}
+#steps li.ok{color:#1e6b3a}#steps li.ok::before{content:"✓";background:#2e7d4f;border-color:#2e7d4f;color:#fff}
+.flow{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px;margin:0;padding:0;list-style:none}
+.flow li{background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+.fh{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:6px}
+.pc{display:inline-flex;align-items:center;border-radius:999px;padding:2px 10px;font-size:12.5px;font-weight:700;color:#fff;background:var(--c)}
+.arr{color:var(--mut);font-weight:700}
+.flow p{margin:0;font-size:13.5px;color:#3f4659}
+.note{color:var(--mut);font-size:13px;margin:12px 0 0}
 .fb{display:none}body.b .fb{display:block}body.b .fa{display:none}
 footer{color:var(--mut);font-size:12px;text-align:center;padding:0 16px 24px}
-.rvc{display:block;background:#fff;border:1px solid var(--line);border-inline-start:4px solid #e0a100;border-radius:12px;padding:12px 14px;margin:14px 0;color:inherit;text-decoration:none}.rvc b{display:block;font-size:16px;color:var(--plum)}.rvc span{display:block;color:#5f5872;font-size:14px;margin-top:2px}.rvc ul{margin:8px 0 0;padding-inline-start:18px;font-size:13px;color:#3c3550}.rvc ul:empty{display:none}
-.en{display:block;direction:ltr;text-align:right;unicode-bidi:isolate;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;font-size:.8em;line-height:1.45;font-weight:400;color:#5d6876;margin-top:2px}h1>.en{font-size:.5em}button>.en{text-align:center;font-size:.72em;opacity:.85}.pl .en{font-size:.74em}.rvc .en{font-size:12px;color:#6d6683}html.ln-wait body{visibility:hidden}.en-fab{position:fixed;bottom:14px;left:14px;z-index:60;border-radius:999px;padding:9px 14px;font-weight:700;background:#fff;color:#222;border:1px solid #d6d0e2;box-shadow:0 2px 8px rgba(0,0,0,.14)}.en-fab[aria-pressed="true"]{background:#efeaf7;color:#4b3a78}
-.bk{margin:0 0 8px;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}.ln-top{display:inline-flex;align-items:center;gap:6px;height:34px;padding:0 12px;border:1px solid #d9dcf2;border-radius:999px;background:#fff;color:#222;font:inherit;font-weight:700;font-size:13.5px;line-height:1;cursor:pointer}.ln-top:hover{background:#eef0ff}.ln-top:focus-visible{outline:3px solid #ffbf47;outline-offset:2px}.ln-top svg{width:18px;height:18px;fill:none;stroke:#3730a3;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}@media print{.ln-top{display:none}}.bk a{display:inline-flex;align-items:center;gap:6px;font-weight:600;text-decoration:none;color:#3730a3;border:1px solid #d9dcf2;border-radius:999px;padding:5px 14px;background:#fff}.bk a:hover{background:#eef0ff}
+.ai-fab{position:fixed;bottom:14px;inset-inline-end:14px;z-index:60;display:inline-flex;align-items:center;gap:6px;border-radius:999px;padding:9px 15px;font-weight:700;line-height:1.2;text-decoration:none;background:var(--pri);color:#fff;border:1px solid rgba(0,0,0,.08);box-shadow:0 2px 8px rgba(0,0,0,.18)}
+.ai-fab:hover{background:var(--prid)}.ai-fab:focus-visible{outline:3px solid #ffbf47;outline-offset:2px}
+@media(max-width:620px){.hero{padding:16px}.hero h1{font-size:22px}.hk{width:100%}.hk a{min-width:0;flex:1}}
+@media print{.ai-fab,.ln-top{display:none}body{background-image:none}}
 </style>
 </head>
 <body>
 <div class="tape">بيئة تدريب ببيانات وهمية. غير تابعة لأي جهة حكومية، ولا تدخل فيها أي بيانات حقيقية.</div>
 <main>
 <p class="bk"><a href="index.html">الرجوع إلى المنشأة</a></p>
-<h1>المنصات الحكومية (محاكاة)</h1>
-<div class="acc" role="group" aria-label="الحساب"><button type="button" data-acc="a">المنشأة (أ)<small>منشأة قائمة، 16 موظف</small></button><button type="button" data-acc="b">المنشأة (ب)<small>تأسيس مصنع من الصفر</small></button></div>
-<p class="lead fa">المنشأة (أ): نشاطها مقاولات صناعية. كل منصة صفحة مستقلة بدخولها وشكلها، والبيانات بينها مشتركة مثل الربط الحكومي: اللي تسويه في منصة يطلع في الثانية على طول.</p>
-<p class="lead fb">المنشأة (ب): مصنع صغير بملكية أجنبية، تأسسه من الصفر. بياناتها في الإكسل، وكل منصة تفتح لك لما تخلص اللي قبلها. بياناتها منفصلة عن المنشأة (أ).</p>
-<ul class="pls" id="pls"></ul>
-<h2 class="fb">خطوات التأسيس</h2>
-<ol id="steps" class="fb"></ol>
-
+<section class="hero">
+<div class="ht"><h1>المنصات الحكومية (محاكاة)</h1>
+<div class="accw" id="accw"><button type="button" class="accb" id="accb" aria-haspopup="true" aria-expanded="false" title="اختيار المنشأة"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 21V5a1 1 0 0 1 1-1h9a1 1 0 0 1 1 1v16M15 9h4a1 1 0 0 1 1 1v11M3 21h18M8 8h3M8 12h3M8 16h3"/></svg><span id="accn">المنشأة (أ)</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+<div class="accm" id="accm"><button type="button" data-acc="a"><b>المنشأة (أ)</b><small>منشأة قائمة، 16 موظف</small></button><button type="button" data-acc="b"><b>المنشأة (ب)</b><small>تأسيس مصنع من الصفر</small></button></div></div>
+<p class="hs fa">المنشأة (أ): نشاطها مقاولات صناعية. كل منصة صفحة مستقلة بدخولها وشكلها، والبيانات بينها مشتركة مثل الربط الحكومي: اللي تسويه في منصة يطلع في الثانية على طول.</p>
+<p class="hs fb">المنشأة (ب): مصنع صغير بملكية أجنبية، تأسسه من الصفر. بياناتها في الإكسل، وكل منصة تفتح لك لما تخلص اللي قبلها. بياناتها منفصلة عن المنشأة (أ).</p></div>
+<div class="hk" id="hk"></div>
+</section>
+<section id="g1"><h2>الموظفين والعمل</h2><ul class="pls" id="pg1"></ul></section>
+<section id="g2"><h2>المنشأة والرخص</h2><ul class="pls" id="pg2"></ul></section>
+<section class="fb" id="g3"><h2>خطوات التأسيس</h2><div class="stp"><div class="prog"><div class="bar" role="progressbar" aria-label="خطوات التأسيس" aria-valuemin="0" id="pgr"><i id="pgb"></i></div><span id="pgt"></span></div><ol id="steps"></ol></div></section>
 <h2>وش ينتقل بين المنصات تلقائياً</h2>
-<ul class="flow">
-<li><b>قوى ← التأمينات</b>توثيق العقد يسجّل الموظف في التأمينات، وتعديل العقد الموثق يحدّث أجره، وإنهاء العلاقة التعاقدية يستبعده.</li>
-<li><b>قوى ← مقيم</b>رخصة العمل اللي تصدرها أو تجددها في قوى تطلع في مقيم، والإقامة ما تتجدد لمدة أطول من الرخصة.</li>
-<li><b>مقيم ← قوى والتأمينات</b>مغادرة العامل بالخروج النهائي تنهي علاقته في قوى، وينستبعد من التأمينات.</li>
-<li><b>التأمينات ← مُدد</b>مُدد يطابق ملف الأجور مع أجر التأمينات، والراتب الأساسي لازم يساوي المسجّل فيها.</li>
-<li><b>مُدد ← قوى</b>نسبة الالتزام بحماية الأجور تطلع في لوحة قوى.</li>
-<li class="fb"><b>منصة الأعمال ← التأمينات</b>إصدار السجل التجاري يفتح ملف المنشأة في التأمينات آلياً.</li>
-<li class="fb"><b>صناعي ← قوى</b>فتح ملف المنشأة في قوى يحتاج الترخيص الصناعي، لأن النشاط صناعي.</li>
-<li class="fb"><b>بلدي ← صناعي</b>الترقية لحالة «الإنتاج» تحتاج رخصة بلدي سارية للمصنع.</li>
-</ul>
+<ul class="flow" id="flow"></ul>
 <p class="note">واللي تدخله بنفسك: رخصة العمل في قوى، والإقامة في مقيم، وملف الأجور في مُدد، وبلاغ الإصابة والفاتورة في التأمينات. ولو ما انعكس التسجيل أو الاستبعاد آلياً، فيه طريقة يدوية في التأمينات مثل الواقع.</p>
-
-<ol id="log" hidden></ol><span id="nolog" hidden></span>
 </main>
+<a class="ai-fab" href="index.html#ai"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 18a7 7 0 1 1 0-14 7 7 0 0 1 0 14zM20 20l-4-4"/></svg><span>المساعد</span></a>
 <footer>محاكاة تعليمية ببيانات وهمية. غير تابعة لأي جهة حكومية.</footer>
 <script>
 (function(){var acc='a';try{acc=localStorage.getItem('ln-account')==='b'?'b':'a'}catch(e){}
  if(acc==='b')document.body.classList.add('b');
- document.querySelectorAll('[data-acc]').forEach(function(b){b.setAttribute('aria-pressed',String(b.dataset.acc===acc));b.addEventListener('click',function(){try{localStorage.setItem('ln-account',b.dataset.acc)}catch(e){}location.reload()})});
- var P=[['business.html','#a3366f','أ','منصة الأعمال','تسجيل المستثمر، الاسم التجاري، السجل التجاري',1],['senaei.html','#4f7d2f','ص','صناعي','الترخيص الصناعي: التأسيس، الإنشاء، الإنتاج',1],
-  ['qiwa.html','#6b3fb6','ق','قوى','العقود، رخص العمل، التأشيرات، النطاقات'],['muqeem.html','#9a4f14','م','مقيم','الإقامات، الخروج والعودة، رصيد المنشأة'],['gosi.html','#1f5fbf','ت','التأمينات الاجتماعية','المشتركين، الأجور، إصابات العمل، الفواتير'],
-  ['mudad.html','#0f7b6c','د','مُدد','حماية الأجور، الرواتب، المحافظ الإلكترونية'],['chamber.html','#8c2f39','غ','الغرفة التجارية','الاشتراك، تصديق المستندات، التوقيعات'],['balady.html','#2f6f8f','ب','بلدي','الرخص التجارية، الشهادات الصحية، المخالفات'],['qiwa.html#ai','#3b5b7a','م','المساعد','قل وش تبي تسوي، ويعطيك الإجراء والمستند الجاهز. وفيه «المراجع»: الأنظمة واللوائح والمخالفات والتدريب']];
- var ul=document.getElementById('pls');P.forEach(function(p){if(p[5]&&acc!=='b')return;var li=document.createElement('li'),a=document.createElement('a');a.className='pl';a.href=p[0];a.style.setProperty('--c',p[1]);
-  a.innerHTML='<i></i><div><b></b><span></span></div>';a.querySelector('i').textContent=p[2];a.querySelector('b').textContent=p[3];a.querySelector('span').textContent=p[4];li.appendChild(a);ul.appendChild(li)});
+ var W=document.getElementById('accw'),AB=document.getElementById('accb');document.getElementById('accn').textContent=acc==='b'?'المنشأة (ب)':'المنشأة (أ)';
+ function shut(){W.classList.remove('open');AB.setAttribute('aria-expanded','false')}
+ AB.addEventListener('click',function(e){e.stopPropagation();var o=W.classList.toggle('open');AB.setAttribute('aria-expanded',String(o));if(o){var c=W.querySelector('[aria-current=true]');if(c)c.focus()}});
+ document.addEventListener('click',function(e){if(!W.contains(e.target))shut()});document.addEventListener('keydown',function(e){if(e.key==='Escape'&&W.classList.contains('open')){shut();AB.focus()}});
+ document.querySelectorAll('[data-acc]').forEach(function(b){b.setAttribute('aria-current',String(b.dataset.acc===acc));b.addEventListener('click',function(){if(b.dataset.acc===acc){shut();return}try{localStorage.setItem('ln-account',b.dataset.acc)}catch(e){}location.reload()})});
  var S=null;try{S=JSON.parse(localStorage.getItem(acc==='b'?'qiwa-portal-arkavi-v1':'qiwa-portal-v1')||'null')}catch(e){}
- var rv=document.getElementById('rvc');if(rv){var R=S&&S.rvSum;if(R&&(R.a||R.b||R.c)){document.getElementById('rvs').textContent='عاجل: '+(R.a||0)+' · قريب: '+(R.b||0)+' · للمتابعة: '+(R.c||0);var rl=document.getElementById('rvl');(R.top||[]).forEach(function(t){var li=document.createElement('li');li.textContent=t;rl.appendChild(li)})}else if(R){document.getElementById('rvs').textContent='ما فيه شي ناقص في المنشأة الحين.'}}
- if(acc==='b'){var T=['تسجيل المستثمر الأجنبي','حجز الاسم التجاري','تأسيس الشركة وإصدار السجل التجاري','الاشتراك في الغرفة التجارية','الترخيص الصناعي: حالة «التأسيس»','الرخصة التجارية للمصنع (بلدي)','فتح ملف المنشأة في قوى والاشتراك','تفعيل حساب المنشأة في التأمينات','الاشتراك في مقيم وشحن رصيد الداخلية','التسجيل في مُدد','توظيفك أنت: أول سعودي','رصيد التأسيس وأول تأشيرتين','التأشيرة الثالثة بعد التوطين','نقل خدمات مارلون كروز','وصول العمالة: فحص وتأمين، رخصة عمل، إقامة','الترخيص الصناعي: «الإنشاء» ثم «الإنتاج»','أول ملف حماية أجور'],
-  d=(S&&S.arkDone)||'',ol=document.getElementById('steps');T.forEach(function(t,i){var li=document.createElement('li');li.textContent=t;if(d.charAt(i)==='1'){li.className='ok';li.setAttribute('aria-label','تم: '+t)}ol.appendChild(li)})}
- var L=(S&&S.log)||[],lg=document.getElementById('log'),START=Date.UTC(2026,11,12);
- function fmt(d){var t=new Date(START+d*864e5);return t.getUTCFullYear()+'/'+String(t.getUTCMonth()+1).padStart(2,'0')+'/'+String(t.getUTCDate()).padStart(2,'0')}
- if(!L.length){document.getElementById('nolog').hidden=false;lg.hidden=true;return}
- L.slice(0,8).forEach(function(x){var li=document.createElement('li'),s=document.createElement('small');s.textContent=fmt(x.d||0);li.appendChild(s);li.appendChild(document.createTextNode(String(x.t||'')));lg.appendChild(li)})})();
+ var R=S&&S.rvSum,PL=R&&R.pl,LV=[['a','عاجل'],['b','قريب'],['c','للمتابعة']];
+ var hk=document.getElementById('hk');if(R&&typeof R.a==='number')LV.forEach(function(x){var a=document.createElement('a');a.href='index.html';a.innerHTML='<b></b><span></span>';a.firstChild.textContent=R[x[0]]||0;a.lastChild.textContent=x[1];hk.appendChild(a)});else hk.hidden=true;
+ var T=['تسجيل المستثمر الأجنبي','حجز الاسم التجاري','تأسيس الشركة وإصدار السجل التجاري','الاشتراك في الغرفة التجارية','الترخيص الصناعي: حالة «التأسيس»','الرخصة التجارية للمصنع (بلدي)','فتح ملف المنشأة في قوى والاشتراك','تفعيل حساب المنشأة في التأمينات','الاشتراك في مقيم وشحن رصيد الداخلية','التسجيل في مُدد','توظيفك أنت: أول سعودي','رصيد التأسيس وأول تأشيرتين','التأشيرة الثالثة بعد التوطين','نقل خدمات مارلون كروز','وصول العمالة: فحص وتأمين، رخصة عمل، إقامة','الترخيص الصناعي: «الإنشاء» ثم «الإنتاج»','أول ملف حماية أجور'];var d=(S&&S.arkDone)||'',M=['bz','bz','bz','cc','sn','bl','qiwa','gs','mq','md','qiwa','qiwa','qiwa','qiwa','mq','sn','md'],GN=-1;if(acc==='b')for(var q=0;q<T.length;q++)if(d.charAt(q)!=='1'){GN=q;break}
+ var P=[['qiwa','qiwa.html','#6b3fb6','ق','قوى','العقود، رخص العمل، التأشيرات، النطاقات',1],['mq','muqeem.html','#9a4f14','م','مقيم','الإقامات، الخروج والعودة، رصيد المنشأة',1],['gs','gosi.html','#1f5fbf','ت','التأمينات الاجتماعية','المشتركين، الأجور، إصابات العمل، الفواتير',1],['md','mudad.html','#0f7b6c','د','مُدد','حماية الأجور، الرواتب، المحافظ الإلكترونية',1],
+  ['bz','business.html','#a3366f','أ','منصة الأعمال','تسجيل المستثمر، الاسم التجاري، السجل التجاري',2,1],['sn','senaei.html','#4f7d2f','ص','صناعي','الترخيص الصناعي: التأسيس، الإنشاء، الإنتاج',2,1],['cc','chamber.html','#8c2f39','غ','الغرفة التجارية','الاشتراك، تصديق المستندات، التوقيعات',2],['bl','balady.html','#2f6f8f','ب','بلدي','الرخص التجارية، الشهادات الصحية، المخالفات',2]];
+ P.forEach(function(p){if(p[7]&&acc!=='b')return;var li=document.createElement('li'),a=document.createElement('a');a.className='pl';a.href=p[1];a.style.setProperty('--c',p[2]);
+  a.innerHTML='<span class="hd"><i></i><span><b></b><span class="ds"></span></span></span>';a.querySelector('i').textContent=p[3];a.querySelector('b').textContent=p[4];a.querySelector('.ds').textContent=p[5];
+  var st=document.createElement('span'),any=false;st.className='st';
+  if(acc==='b'){var nx=-1;M.forEach(function(k,i){if(k===p[0]&&nx<0&&d.charAt(i)!=='1')nx=i});var f=document.createElement('span');any=true;
+   if(nx<0){f.className='ch ok';f.textContent='خلصت خطواتها'}else{f.className='ch '+(nx===GN?'nx':'b');f.textContent='الخطوة '+(nx+1)+': '+T[nx];if(nx===GN)a.classList.add('nxc')}st.appendChild(f)}
+  if(PL){var c=PL[p[0]]||{};LV.forEach(function(x){if(!c[x[0]])return;any=true;var s=document.createElement('span');s.className='ch '+x[0];s.innerHTML='<span class="n"></span><span></span>';s.firstChild.textContent=c[x[0]];s.lastChild.textContent=x[1];st.appendChild(s)});
+   if(!any){var k=document.createElement('span');k.className='ch ok';k.textContent='كل شي تمام';st.appendChild(k);any=true}}
+  if(any)a.appendChild(st)
+  li.appendChild(a);document.getElementById(p[6]===1?'pg1':'pg2').appendChild(li)});
+ if(acc==='b'){var g1=document.getElementById('g1');g1.parentNode.insertBefore(document.getElementById('g2'),g1);
+   var ol=document.getElementById('steps'),n=0;T.forEach(function(t,i){var li=document.createElement('li');li.textContent=t;if(d.charAt(i)==='1'){n++;li.className='ok';li.setAttribute('aria-label','تم: '+t)}ol.appendChild(li)});
+  document.getElementById('pgb').style.width=Math.round(n*100/T.length)+'%';var pr=document.getElementById('pgr');pr.setAttribute('aria-valuemax',T.length);pr.setAttribute('aria-valuenow',n);document.getElementById('pgt').textContent='تم '+n+' من '+T.length+' خطوة'}
+ var C={qiwa:['قوى','#6b3fb6'],mq:['مقيم','#9a4f14'],gs:['التأمينات','#1f5fbf'],md:['مُدد','#0f7b6c'],bz:['منصة الأعمال','#a3366f'],sn:['صناعي','#4f7d2f'],bl:['بلدي','#2f6f8f']};
+ var F=[[['qiwa'],['gs'],'توثيق العقد يسجّل الموظف في التأمينات، وتعديل العقد الموثق يحدّث أجره، وإنهاء العلاقة التعاقدية يستبعده.'],[['qiwa'],['mq'],'رخصة العمل اللي تصدرها أو تجددها في قوى تطلع في مقيم، والإقامة ما تتجدد لمدة أطول من الرخصة.'],[['mq'],['qiwa','gs'],'مغادرة العامل بالخروج النهائي تنهي علاقته في قوى، وينستبعد من التأمينات.'],[['gs'],['md'],'مُدد يطابق ملف الأجور مع أجر التأمينات، والراتب الأساسي لازم يساوي المسجّل فيها.'],[['md'],['qiwa'],'نسبة الالتزام بحماية الأجور تطلع في لوحة قوى.'],
+  [['bz'],['gs'],'إصدار السجل التجاري يفتح ملف المنشأة في التأمينات آلياً.',1],[['sn'],['qiwa'],'فتح ملف المنشأة في قوى يحتاج الترخيص الصناعي، لأن النشاط صناعي.',1],[['bl'],['sn'],'الترقية لحالة «الإنتاج» تحتاج رخصة بلدي سارية للمصنع.',1]];
+ var fl=document.getElementById('flow');function chips(L,h){L.forEach(function(k){var s=document.createElement('span');s.className='pc';s.style.setProperty('--c',C[k][1]);s.textContent=C[k][0];h.appendChild(s)})}
+ F.forEach(function(f){if(f[3]&&acc!=='b')return;var li=document.createElement('li'),h=document.createElement('div'),p=document.createElement('p'),ar=document.createElement('span');h.className='fh';chips(f[0],h);ar.className='arr';ar.setAttribute('aria-hidden','true');ar.textContent='←';h.appendChild(ar);chips(f[1],h);p.textContent=f[2];li.appendChild(h);li.appendChild(p);fl.appendChild(li)})})();
 </script>
 <script>
 (function(){var en=false;try{en=localStorage.getItem('ln-lang')==='en';localStorage.setItem('ln-en','0')}catch(e){}
