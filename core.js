@@ -2389,7 +2389,9 @@ const hrMe=()=>{const L=hrUsers();return L.find(u=>S.auth&&u.id===S.auth.uid)||L
 
 // الصفحات
 // سطر النطاق القصير في البطاقة، والشرح الكامل (rvNitLine) يطلع تحت المؤشرات لما تنضغط
-function hrNitS(){const n=rvNitNeed();return !n?'':n.top?'أعلى نطاق':`ناقصك ${n.k} سعودي للنطاق الأعلى`}
+function hrNitS(){const n=rvNitNeed();return !n?'':n.top?'أعلى نطاق':tx(`ناقصك ${arSa(n.k)} للنطاق الأعلى`,`${n.k} more Saudi${n.k===1?'':'s'} to the next band`)}
+// صيغة العدد: واحد، اثنين، 3 إلى 10، وأكثر (تظهر كثير في المنشآت الصغيرة)
+const arNo=(n,one,two,few,many)=>n===1?one:n===2?two:n+' '+(n>=3&&n<=10?few:many),arSa=n=>arNo(n,'سعودي واحد','سعوديين','سعوديين','سعودي'),arAmt=n=>tx(arNo(n,'مبلغ واحد مفتوح','مبلغين مفتوحين','مبالغ مفتوحة','مبلغ مفتوح'),n+' open amount'+(n===1?'':'s'));
 const HV={};
 const HR_PLH={qiwa:'#home',mq:'#m/home',gs:'#g/home',md:'#d/home',bl:'#b/home',cc:'#c/home',bz:'#z/home',sn:'#s/home'};
 HV.home=()=>{let I=[],k={},mt=null,MO={L:[],tot:0},h='';try{I=rvItems()}catch(e){}try{k=rvKNow()}catch(e){}try{mt=rvMetrics(I)}catch(e){}try{MO=rvMoney()}catch(e){}try{h=vRV()}catch(e){}
@@ -2402,7 +2404,7 @@ HV.home=()=>{let I=[],k={},mt=null,MO={L:[],tot:0},h='';try{I=rvItems()}catch(e)
  const sc=mt?mt.score:0,ci=k.ci,w=k.w,g=+k.g||0;let nl='';try{nl=typeof rvNitLine==='function'?rvNitLine():''}catch(e){}
  const K=[['score','صحة الامتثال',String(sc),mt?mt.word:'',sc>=80?'#2e7d32':sc>=60?'#b26a00':'#c8372d'],['nit','النطاق',ci!=null?NIT[ci]:'—',k.r!=null?'التوطين '+k.r+'%':'',ci!=null?NITC[ci]:'#5c6b7a'],
   ['wps','حماية الأجور',w!=null?w+'%':'—',w==null?'ما فيه بيانات':w>=80?'ملتزم':'غير ملتزم',w==null?'#5c6b7a':w>=80?'#2e7d32':'#c8372d'],['gs','التأمينات',money(g)+' ريال',g?'فواتير غير مسددة':'ما عليها فواتير',g?'#b26a00':'#2e7d32'],
-  ['money','المبالغ المفتوحة',money(MO.tot)+' ريال',MO.L.length?MO.L.length+' مبالغ مفتوحة':'ما فيه مبالغ',MO.tot?'#c8372d':'#2e7d32']];
+  ['money','المبالغ المفتوحة',money(MO.tot)+' ريال',MO.L.length?arAmt(MO.L.length):'ما فيه مبالغ',MO.tot?'#c8372d':'#2e7d32']];
  const act=HRV.m?'money':HRV.lv||HRV.who?'':HRV.pl==='qiwa'?'nit':HRV.pl==='md'?'wps':HRV.pl==='gs'?'gs':'';
  const kpi=`<div class="hxkpi">${K.map(([x,l,v,s,c])=>`<button data-a="hrKF" data-x="${x}" style="--kc:${c}" aria-pressed="${act===x}"><small>${l}</small><b>${esc(v)}</b><span>${esc(s)}</span>${x==='nit'&&nl?`<span class="hxknl">${esc(hrNitS())}</span>`:''}</button>`).join('')}</div>${act==='nit'&&nl?`<div class="hxnit" role="status">${ic('building')}${nl}</div>`:''}`;
  const plOf=x=>rvPl(x.r),PLs=[...new Set(I.map(plOf))],WHO=[...new Set(I.map(x=>x.who).filter(Boolean))];
@@ -4955,7 +4957,7 @@ document.head.insertAdjacentHTML('beforeend',`<style id="q38css">
 function rvNitNeed(){const a=active();if(!a.length)return null;const sa=a.filter(e=>e.saudi),ex=a.filter(e=>!e.saudi).length,sd=sa.filter(e=>(e.c||{}).st==='موثق').length,t=(S.est&&S.est.thr)||[10,20,30,40],m=M();
  if(m.ci>=4)return {top:1};const T=t[m.ci];let k=Math.max(1,Math.ceil(((T/100)*(sd+ex)-sd)/(1-T/100)-1e-9));while(k<500&&(sd+k)/(sd+k+ex)*100<T)k++;return {k,next:NIT[m.ci+1],undoc:sa.length-sd,t}}
 function rvNitLine(){const n=rvNitNeed();if(!n)return '';if(n.top)return '<span class="knext">أنت في أعلى نطاق</span>';
- return `<span class="knext">ناقصك ${n.k} سعودي بعقد موثق عشان توصل ${n.next}${n.undoc>0?`<br>عندك ${n.undoc} سعودي عقده مو موثق`:''}</span>`}
+ /* بالإنجليزي تبقى الصيغة القديمة لأن القوالب تترجمها */return tx(`<span class="knext">ناقصك ${arSa(n.k)} بعقد موثق عشان توصل ${n.next}${n.undoc>0?`<br>عندك ${arSa(n.undoc)} ${n.undoc===1?'عقده مو موثق':'عقودهم مو موثقة'}`:''}</span>`,`<span class="knext">ناقصك ${n.k} سعودي بعقد موثق عشان توصل ${n.next}${n.undoc>0?`<br>عندك ${n.undoc} سعودي عقده مو موثق`:''}</span>`)}
 // ---- 2) أسهم التغير ----
 function rvKNow(){const o={e:active().length};try{const m=M();o.ci=m.ci;o.r=Math.round(m.ratio*10)/10}catch(e){}try{const w=typeof lnWps==='function'?lnWps(S):null;if(w!=null)o.w=w}catch(e){}
  o.g=Math.round(((S.gs&&S.gs.bills)||[]).filter(b=>!b.paid).reduce((t,b)=>t+(+b.amt||0)+(+b.fee||0),0));return o}
@@ -4968,7 +4970,7 @@ const RVK_KEY={'الموظفين':'emps','النطاق':'nit','حماية الأ
 const RVR_KEY={'العقود الموثقة':'docs','رخص العمل السارية':'wp','المسجلين في التأمينات':'gosi','حماية الأجور':'wps','التوطين':'sa'};
 rvKHtml=function(K){const P=rvPrev(),cur=rvKNow();return `<div class="rvk">${K.map(k=>{const t=rvKTone(k),key=RVK_KEY[k[0]];return `<div${t?` class="kt" style="--kc:${t.c}"`:''}${key?` data-a="rvWhy" data-x="${key}" role="button" tabindex="0" title="اضغط لشرح المؤشر"`:''}><small>${k[0]}</small><b>${esc(k[1])}${rvArrow(key,cur,P)}</b><small>${esc(k[2])}</small>${t&&t.s?`<span class="kst">${t.s}</span>`:''}${key==='nit'?rvNitLine():''}</div>`}).join('')}</div>`};
 function rvWhyData(k){const I=rvItems(),m=rvMetrics(I),rv=l=>{const r=m.R.find(x=>x[1]===l);return r?Math.round(r[0])+'%':'—'},t=(S.est&&S.est.thr)||[10,20,30,40],n=rvNitNeed();
- const sa=n?(n.top?'أنت في أعلى نطاق.':`ناقصك ${n.k} سعودي بعقد موثق عشان توصل ${n.next}.${n.undoc>0?` عندك ${n.undoc} سعودي عقده مو موثق، وتوثيقه يرفع النسبة على طول.`:''}`):'';
+ const sa=n?(n.top?'أنت في أعلى نطاق.':tx(`ناقصك ${arSa(n.k)} بعقد موثق عشان توصل ${n.next}.${n.undoc>0?` عندك ${arSa(n.undoc)} ${n.undoc===1?'عقده مو موثق، وتوثيقه يرفع النسبة على طول':'عقودهم مو موثقة، وتوثيقها يرفع النسبة على طول'}.`:''}`,`ناقصك ${n.k} سعودي بعقد موثق عشان توصل ${n.next}.${n.undoc>0?` عندك ${n.undoc} سعودي عقده مو موثق، وتوثيقه يرفع النسبة على طول.`:''}`)):'';
  const nitHow=`السعوديين بعقود موثقة، مقسوم على (هم + غير السعوديين). حدود النطاقات في المحاكي ${t.join(' و')}% (قيم تدريبية)، والنسبة الرسمية تحسبها قوى.`;
  const D={score:{t:'صحة الامتثال',v:`${m.score} من 100 · ${m.word}`,how:'متوسط أربع نسب: العقود الموثقة، ورخص العمل السارية، والمسجلين في التأمينات، وحماية الأجور. بعدها ينقص 2 عن كل بند عاجل و1 عن كل بند قريب. مؤشر تدريبي في المحاكي، مو رقم رسمي.',up:'ابدأ بالبنود اللي في «وش أسوي الحين؟»، بعدها العاجل ثم القريب.'},
   docs:{t:'العقود الموثقة',v:rv('العقود الموثقة'),how:'عدد الموظفين اللي عقودهم موثقة في قوى، مقسوم على كل الموظفين.',up:'وثّق العقود الناقصة من قوى ← إدارة عقود العمل، والموظف يوافق من قوى أفراد.',pl:'qiwa'},
@@ -5860,9 +5862,15 @@ function lnLoadOff(){const e=document.getElementById('lnLoad');if(e&&!document.d
 const _r54=render;render=function(){const r=_r54.apply(this,arguments);try{lnDial(false);lnLoadOff();if(innerWidth<=760)document.querySelectorAll('#app .seg.lbt').forEach(s=>{const b=s.querySelector('.on');if(b&&s.scrollWidth>s.clientWidth+4){const p=b.getBoundingClientRect(),q=s.getBoundingClientRect();s.scrollLeft+=p.left+p.width/2-(q.left+q.width/2)}})}catch(e){}return r};
 const _ea54=enAll;enAll=function(){const r=_ea54.apply(this,arguments);try{lnLoadOff()}catch(e){}return r};
 setTimeout(()=>{const e=document.getElementById('lnLoad');if(e&&document.querySelector('#app')&&document.querySelector('#app').children.length)e.remove()},2700);
+// صيغة العدد مع اليوم والشهر في أي نص معروض بالعربي: «5 يوم» تصير «5 أيام»، و«2 يوم» «يومين». على العرض بس، لأن التلميحات والقوالب والأولويات تتعرف على البند من نصه الأصلي.
+const AR_NO={'يوم':['يوم واحد','يومين','أيام'],'شهر':['شهر واحد','شهرين','شهور']},arNum=t=>t.replace(/(^|[^\d,./])(\d{1,2}) (يوم|شهر)(?![\u0621-\u064a])/g,(m,b,n,w)=>+n===1?b+AR_NO[w][0]:+n===2?b+AR_NO[w][1]:+n>=3&&+n<=10?b+n+' '+AR_NO[w][2]:m);
+function arFix(root){if(EN_FULL||!root)return;const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);let n;while(n=w.nextNode()){if(!/\d (يوم|شهر)/.test(n.data))continue;const p=n.parentElement;if(p&&p.closest('script,style,textarea,option'))continue;const v=arNum(n.data);if(v!==n.data)n.data=v}}
+const _r54b=render;render=function(){const r=_r54b.apply(this,arguments);try{arFix(document.getElementById('app'))}catch(e){}return r};
+const _m54=modal;modal=function(){const r=_m54.apply(this,arguments);try{arFix(document.getElementById('ov'))}catch(e){}return r};
 const _st54=selftest2;selftest2=function(o,T){_st54(o,T);const r={},h=document.documentElement,was=h.className;try{
  const t=document.querySelector('#app .trb');lnDial(true);r.dial=t?h.classList.contains('dlo')&&LN_DL.getAttribute('aria-expanded')==='true'&&!!LN_DL.title:!h.classList.contains('dl2');lnDial(false);r.shut=!h.classList.contains('dlo')&&LN_DL.getAttribute('aria-expanded')==='false';
- r.nit=(()=>{const n=rvNitNeed();if(!n)return true;const s=hrNitS();return n.top?/أعلى/.test(s):s.includes(String(n.k))&&s.length<40})()}catch(e){r.err=e.message}h.className=was;o.polish=r};
+ r.num=arNum('منتهية منذ 5 يوم')==='منتهية منذ 5 أيام'&&arNum('باقي 1 يوم')==='باقي يوم واحد'&&arNum('بعد 2 يوم')==='بعد يومين'&&arNum('مهلة 90 يوم')==='مهلة 90 يوم'&&arNum('3 يومياً')==='3 يومياً'&&arNum('2026/12/2 يوم')==='2026/12/2 يوم';
+ r.nit=(()=>{const n=rvNitNeed();if(!n)return true;const s=hrNitS();return n.top?/أعلى/.test(s):s.includes(arSa(n.k))&&s.length<40})()}catch(e){r.err=e.message}h.className=was;o.polish=r};
 
 // q55.js (2026-12-24): «منشأة جديدة» — المتدرب ينشئ منشأة وهمية من نموذج داخل صفحة «المنشأة»، وتشتغل في كل المنصات (طلب نضال: «نفس العمل لمنشآتي المستقبلية»).
 // كل منشأة = وصف صغير (spec: الاسم، النشاط، المدينة، العدد أو جدول الموظفين، المستوى، ورقم عشوائي ثابت) محفوظ في localStorage ln-ests، ومنه تنبني البيانات كاملة (lnGen)،
