@@ -311,6 +311,7 @@ details.more>summary{color:var(--pri);cursor:pointer}
 // صفحة «الموارد البشرية» (نظام المنشأة الداخلي) في النظام المرتبط. المنطق كله في q42.js.
 document.title='الموارد البشرية: نظام المنشأة الداخلي (محاكاة)';
 document.head.insertAdjacentHTML('beforeend','<style>:root{--plum:#172036;--plum2:#26314f;--pri:#4338ca;--prid:#3730a3;--tint:#eef0ff}</style>');
+window.HR_ALLT=TASKS.slice();
 for(let i=TASKS.length-1;i>=0;i--)if(!TASKS[i].go.startsWith('#h/'))TASKS.splice(i,1);
 vLogin=function(){hrEnsure();return `<div class="gate hrg"><div class="gcard"><span class="logo big">${ic('users')}</span><h1>الموارد البشرية</h1><p class="sub">نظام المنشأة الداخلي (محاكاة): ملفات الموظفين، والهيكل التنظيمي، والتنبيهات، وكل إجراء مربوط بالمنصة اللي ينسوّى فيها.</p><span class="hxac">${esc(S.est.name)}</span>
  <div class="hxu">${hrUsers().map(u=>`<button data-a="hrIn" data-x="${u.id}">${hrAvN(u.name,HR_TONES[0])}<span><b>${esc(u.name)}</b><small>${esc(u.role)}</small></span></button>`).join('')}</div>

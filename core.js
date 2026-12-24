@@ -1883,7 +1883,7 @@ const _rLN=render;render=function(){const r=_rLN.apply(this,arguments),app=$('#a
 const _vtLN=vTrain;vTrain=function(){return _vtLN().replace('<button data-a="reset">ابدأ من جديد</button>','<button data-a="reset">ابدأ من جديد</button><p class="sub">البيانات مشتركة بين كل المنصات، فالبداية الجديدة وتقديم الوقت يمشون على الكل، في الحساب الحالي بس.</p>')};
 
 // Menu that opens the other platforms (separate pages, same data).
-const LN_MENU=[['index.html','كل المنصات'],['business.html','منصة الأعمال'],['senaei.html','صناعي'],['qiwa.html','قوى'],['muqeem.html','مقيم'],['gosi.html','التأمينات الاجتماعية'],['mudad.html','مُدد'],['chamber.html','الغرفة التجارية'],['balady.html','بلدي'],['hr.html','الموارد البشرية']];
+const LN_MENU=[['index.html','كل المنصات'],['business.html','منصة الأعمال'],['senaei.html','صناعي'],['qiwa.html','قوى'],['muqeem.html','مقيم'],['gosi.html','التأمينات الاجتماعية'],['mudad.html','مُدد'],['chamber.html','الغرفة التجارية'],['balady.html','بلدي']];
 function lnMenu(){if(location.hash==='#selftest'||$('#lnk'))return;const cur=LN_FILES[LN_PL];
  document.head.insertAdjacentHTML('beforeend','<style>#lnk{position:fixed;bottom:14px;left:128px;z-index:60}#lnk summary{list-style:none;cursor:pointer;background:#fff;color:#222;border:1px solid #d6d0e2;border-radius:999px;padding:9px 16px;font-weight:700;box-shadow:0 2px 8px rgba(0,0,0,.14)}#lnk summary::-webkit-details-marker{display:none}#lnk summary:focus-visible,#lnk a:focus-visible{outline:2px solid var(--pri,#6b3fb6);outline-offset:2px}#lnk nav{position:absolute;bottom:48px;left:0;background:#fff;border:1px solid #d6d0e2;border-radius:12px;padding:6px;min-width:190px;box-shadow:0 10px 28px rgba(0,0,0,.18)}#lnk nav p{margin:4px 8px 6px;font-size:12px;color:#666}#lnk a{display:block;padding:9px 10px;border-radius:8px;color:#222;text-decoration:none}#lnk a:hover{background:#f2eef8}#lnk a[aria-current]{font-weight:700;background:#f2eef8}</style>');
  const w=document.createElement('div');w.id='lnk';
@@ -2356,12 +2356,15 @@ const hrPct=(x,y)=>y?Math.round(x*100/y):100;
 const hrOpt=(L,v)=>L.map(([k,l])=>`<option value="${esc(k)}"${k===v?' selected':''}>${esc(l)}</option>`).join('');
 
 // الغلاف
-function hrSh(v,mc){const x=route().split('/')[1]||'home',u=hrMe(),on=n=>x===n||(n==='emps'&&x==='emp');let na=0;try{na=rvItems().filter(a=>a.lv==='a').length}catch(e){}
- const nav=[['home','الرئيسية','grid'],['emps','الموظفين','users'],['org','الهيكل التنظيمي','hOrg'],['rv','مراجعة المنشأة','gauge']];
- return `<header class="top"><button class="mb" data-a="nav" aria-label="القائمة">${ic('menu')}</button><a class="brand" href="#h/home"><span class="logo">${ic('users')}</span><span><b>الموارد البشرية</b><small>نظام المنشأة الداخلي، محاكاة</small></span></a>
+const hrRail=()=>{try{return localStorage.getItem('hr-rail')==='1'}catch(e){return false}};
+function hrSh(v,mc){const x=route().split('/')[1]||'home',u=hrMe(),on=n=>x===n||(n==='emps'&&x==='emp'),rail=hrRail();let na=0;try{na=rvItems().filter(a=>a.lv==='a').length}catch(e){}
+ const nd=typeof hrDocOpen==='function'?hrDocOpen().length:0;
+ const it=(k,l,i,b)=>`<a href="#h/${k}" class="${on(k)?'on':''}"${on(k)?' aria-current="page"':''} title="${l}">${ic(i)}<span class="hxl">${l}</span>${b?`<span class="hxn">${b}</span>`:''}</a>`;
+ return `<header class="top"><button class="mb hxmb" data-a="hrNav" aria-label="إظهار القائمة وإخفاؤها" aria-expanded="${innerWidth>900?!rail:NAVOPEN}">${ic('menu')}</button><a class="brand" href="#h/home"><span class="logo">${ic('users')}</span><span><b>الموارد البشرية</b><small>نظام المنشأة الداخلي، محاكاة</small></span></a>
  <div class="tr"><span class="estc"><span class="si" style="width:28px;height:28px">${ic('building')}</span><span><b>${esc(S.est.name)}</b><small>${S.est.cr?'السجل التجاري '+S.est.cr:'ما صدر سجل للحين'}</small></span></span><span class="who">${hrAvN(u.name,HR_TONES[0],'sm')}<span class="wn"><b>${esc(u.name)}</b><small>${esc(u.role)}</small></span></span><button class="out" data-a="logout">خروج</button></div></header>${TAPE}
- <div class="lay"><nav class="side${NAVOPEN?' open':''}" aria-label="قائمة الموارد البشرية">${nav.map(n=>`<a href="#h/${n[0]}" class="${on(n[0])?'on':''}"${on(n[0])?' aria-current="page"':''}>${ic(n[2])}<span>${n[1]}</span>${n[0]==='rv'&&na?`<span class="hxn" title="بنود عاجلة">${na}</span>`:''}</a>`).join('')}
- <p class="hxg">أدوات</p><a href="#ai">${ic('search')}<span>المساعد</span></a></nav>${NAVOPEN?'<div class="scrim" data-a="nav"></div>':''}
+ <div class="lay"><nav class="side${NAVOPEN?' open':''}" aria-label="قائمة الموارد البشرية">${it('home','المنشأة','gauge',na)}${it('emps','الموظفين','users')}${it('org','الهيكل التنظيمي','hOrg')}
+ <p class="hxg"><span class="hxl">المنصات الحكومية</span></p>${it('doc','توثيق المعاملات','doc',nd)}${it('train','التدريب على المنصات','cert')}
+ <p class="hxg"><span class="hxl">أدوات</span></p><a href="#ai" title="المساعد">${ic('search')}<span class="hxl">المساعد</span></a></nav>${NAVOPEN?'<div class="scrim" data-a="hrNav"></div>':''}
  <main id="mn"${mc?` class="${mc}"`:''}>${v}<p class="foot">محاكاة تعليمية ببيانات وهمية. نظام داخلي تدريبي غير تابع لأي جهة حكومية. الأرقام المكتوب عندها «تدريبي» مو رسمية.</p></main></div>
  <button class="trb" data-a="tr" aria-expanded="${TROPEN}">تلميحات</button>${vTrain()}`}
 const hrUsers=()=>{const L=[{id:'u-hr1',name:'أنت (المتدرب)',role:'أخصائي موارد بشرية وشؤون إدارية'}],k=S.acc!=='b'&&E('1000000201');if(k&&!k.left)L.push({id:'u-hr2',name:k.name,role:'مدير الموارد البشرية',eid:k.id});return L};
@@ -2369,37 +2372,35 @@ const hrMe=()=>{const L=hrUsers();return L.find(u=>S.auth&&u.id===S.auth.uid)||L
 
 // الصفحات
 const HV={};
-HV.home=()=>{const A=hrAct(),u=hrMe(),ns=A.filter(e=>!e.saudi),sa=A.length-ns.length,day=S.day,pay=A.reduce((t,e)=>t+(+e.basic||0)+(+e.hous||0)+(+e.trans||0),0);
- let rm=null;try{rm=rvMetrics(rvItems())}catch(e){}
- const PR=A.map(e=>{const p=hrP(e.id)||{};return [e,p,p.hire+(p.prob||0)-day]}).filter(([e,p,l])=>hrSt(e)[0]==='تحت التجربة'&&l>=0).sort((a,b)=>a[2]-b[2]);
- const D=S.hr.depts.map(d=>[d,A.filter(e=>(hrP(e.id)||{}).d===d.id).length]).sort((a,b)=>b[1]-a[1]),mx=Math.max(1,...D.map(x=>x[1]));
- const N={};A.forEach(e=>{const k=e.saudi?'سعودي':(e.nat||'');N[k]=(N[k]||0)+1});const NL=Object.entries(N).sort((a,b)=>b[1]-a[1]),nx=Math.max(1,...NL.map(x=>x[1]));
- const bar=(n,m)=>`<span class="hxbt"><i style="width:${Math.max(n?4:0,n*100/m)}%"></i></span>`,LG=S.hr.log.slice(0,6);
- return `<section class="hxhero"><p class="hxday">اليوم: ${fmt(day)}</p><h1>أهلاً، ${esc(u.name)}</h1><p>${esc(S.est.name)}</p>
- <div class="hxk"><a href="#h/emps"><small>الموظفين على رأس العمل</small><b>${A.length}</b><span><span>${sa} سعودي</span><span> · </span><span>${ns.length} غير سعودي</span></span></a>
- <a href="#h/emps" data-a="hrProb"><small>تحت التجربة</small><b>${PR.length}</b><span>${PR.length?'أقربهم تنتهي بعد '+PR[0][2]+' يوم':'ما فيه أحد تحت التجربة'}</span></a>
- <a href="#h/emps"><small>الرواتب الشهرية (ريال)</small><b>${money(pay)}</b><span>الأساسي مع البدلات</span></a>
- <a href="#h/rv"><small>صحة الامتثال</small><b>${rm?rm.score:0}</b><span>${rm&&rm.a?rm.a+' بند عاجل في مراجعة المنشأة':'افتح مراجعة المنشأة'}</span></a></div></section>
- ${A.length?'':`<div class="hxc"><p class="empty">ما فيه موظفين للحين. التوظيف يبدأ من عقد في قوى، وأول ما يتوثق يطلع الموظف هنا.</p><p style="text-align:center"><a class="b pri" href="qiwa.html#svc/contracts">${ic('hPlus')}<span>توظيف عبر قوى</span></a></p></div>`}
- <div class="hxgrid"><div>
- <section class="hxc"><h2>${ic('users')}<span>تحت التجربة</span></h2>${PR.length?`<ul class="hxpb">${PR.map(([e,p,l])=>{const pc=Math.min(100,Math.max(0,(day-p.hire)*100/(p.prob||1))),k=l<=7?'a':l<=30?'b':'i';return `<li><a href="#h/emp/${e.id}">${hrAv(e)}<span class="bd"><b>${esc(e.name)}</b><small><span>${esc(hrTitle(e))}</span><span> · </span><span>${'تنتهي '+fmt(p.hire+p.prob)}</span></small><span class="hxbt"><i style="width:${pc}%"></i></span></span><span class="hxs ${k}">${l?'باقي '+l+' يوم':'تنتهي اليوم'}</span></a></li>`}).join('')}</ul>`:'<p class="empty">ما فيه أحد تحت التجربة.</p>'}
- <p class="note hxnote">قيّم الموظف قبل نهاية التجربة. خلالها يحق لأي طرف إنهاء العقد، وما يزيد مجموعها على 180 يوم. ${lbLnk('libArt','law:53','المادة 53')}</p></section>
- <section class="hxc"><h2>${ic('doc')}<span>آخر التعديلات</span></h2>${LG.length?`<ul class="hxlog">${LG.map(l=>{const e=l.eid&&E(l.eid);return `<li><span class="ltr" dir="ltr">${fmt(l.d)}</span><span>${e?`<a href="#h/emp/${e.id}">${esc(l.t)}</a>`:esc(l.t)}</span></li>`}).join('')}</ul>`:'<p class="empty">ما فيه تعديلات للحين. أي نقل أو تعديل في الملفات يطلع هنا.</p>'}</section>
- </div><div>
- <section class="hxc"><h2>${ic('hOrg')}<span>الموظفين حسب القسم</span><a href="#h/org">الهيكل</a></h2><ul class="hxbars">${D.map(([d,n])=>`<li><a href="#h/emps/${d.id}"><span class="hxbn">${esc(d.n)}</span>${bar(n,mx)}<b>${n}</b></a></li>`).join('')}</ul></section>
- <section class="hxc"><h2>${ic('users')}<span>حسب الجنسية</span></h2><ul class="hxbars">${NL.map(([k,n])=>`<li><div class="hxbr"><span class="hxbn">${esc(k)}</span>${bar(n,nx)}<b>${n}</b></div></li>`).join('')||'<li class="empty">ما فيه موظفين.</li>'}</ul></section>
- </div></div>`};
+HV.home=()=>{let h='';try{h=vRV()}catch(e){return '<div class="hxc"><p class="empty">ما قدرنا نعرض صفحة المنشأة.</p></div>'}
+ const d=document.createElement('div');d.innerHTML=h;const m=d.querySelector('main');if(!m)return h;m.querySelectorAll(':scope>p.foot').forEach(f=>f.remove());
+ const t1=m.querySelector('.rvhero h1');if(t1)t1.textContent='المنشأة';
+ const pb=m.querySelector('.rvhero [data-a="rvPrint"]');if(pb)pb.classList.remove('pri');
+ const bar=m.querySelector('.rvhero .rvbar');if(bar)bar.insertAdjacentHTML('afterbegin',`<button class="b pri" data-a="hrDocNew">${ic('hPlus')}<span>توثيق معاملة</span></button>`);
+ const ids={};S.emps.forEach(e=>{ids[e.name]=e.id});
+ m.querySelectorAll('button.rvwho').forEach(b=>{const id=ids[b.textContent.trim()];if(id)b.insertAdjacentHTML('afterend',`<a class="rvfile" href="#h/emp/${id}">الملف</a>`)});
+ const hero=m.querySelector('.rvhero');if(hero&&typeof hrDocCard==='function')hero.insertAdjacentHTML('afterend',hrDocCard());
+ return m.innerHTML};
 HV.emps=y=>{const d=y&&hrD(y)?y:'',AL=hrAlerts(),L=S.emps.filter(e=>{const p=hrP(e.id)||{},st=hrSt(e)[0];
   if(HRF.s==='left'){if(!(e.left||(e.c&&e.c.st==='منتهي')))return false}else if(e.left)return false;
   if(d&&p.d!==d)return false;if(HRF.n==='sa'&&!e.saudi||HRF.n==='ns'&&e.saudi)return false;
   if(HRF.s==='prob'&&st!=='تحت التجربة'||HRF.s==='res'&&st!=='مستقيل')return false;return true}).sort((a,b)=>(hrP(a.id)||{}).no-(hrP(b.id)||{}).no);
- const card=e=>{const p=hrP(e.id)||{},[st,sk]=hrSt(e),n=hrAlFor(e.id,AL),dn=hrDN(p.d),en=hrNm(e.name),q=[e.name,e.id,p.no,hrTitle(e),dn,e.nat,en,en.toLowerCase()].join(' ');
-  return `<a class="hxe sv" href="#h/emp/${e.id}" data-n="${esc(q)}">${hrAv(e)}<span class="bd"><b>${esc(e.name)}</b><span class="t">${esc(hrTitle(e))}</span><span class="t">${esc(dn)}</span><span class="m"><span class="hxs ${sk}">${st}</span>${n.a?`<span class="hxs a">${n.a} عاجل</span>`:n.b?`<span class="hxs b">${n.b} قريب</span>`:''}</span></span><span class="hxno">${p.no}</span></a>`};
+ const day=S.day,card=e=>{const p=hrP(e.id)||{},[st,sk]=hrSt(e),n=hrAlFor(e.id,AL),dn=hrDN(p.d),en=hrNm(e.name),q=[e.name,e.id,p.no,hrTitle(e),dn,e.nat,en,en.toLowerCase()].join(' '),pl=p.hire+(p.prob||0)-day;
+  const pbar=st==='تحت التجربة'?`<span class="hxpr"><span class="hxbt"><i style="width:${Math.min(100,Math.max(0,(day-p.hire)*100/(p.prob||1)))}%"></i></span><span>${pl?'باقي '+pl+' يوم من التجربة':'التجربة تنتهي اليوم'}</span></span>`:'';
+  return `<a class="hxe sv" href="#h/emp/${e.id}" data-n="${esc(q)}">${hrAv(e)}<span class="bd"><b>${esc(e.name)}</b><span class="t">${esc(hrTitle(e))}</span><span class="t">${esc(dn)}</span><span class="m"><span class="hxs ${sk}">${st}</span>${n.a?`<span class="hxs a">${n.a} عاجل</span>`:n.b?`<span class="hxs b">${n.b} قريب</span>`:''}</span>${pbar}</span><span class="hxno">${p.no}</span></a>`};
+ const A=hrAct(),ns=A.filter(e=>!e.saudi).length,PR=A.filter(e=>hrSt(e)[0]==='تحت التجربة'),pay=A.reduce((t,e)=>t+(+e.basic||0)+(+e.hous||0)+(+e.trans||0),0);
+ const nx=PR.map(e=>{const p=hrP(e.id)||{};return p.hire+(p.prob||0)-day}).filter(x=>x>=0).sort((a,b)=>a-b)[0];
+ const DD=S.hr.depts.map(x=>[x,A.filter(e=>(hrP(e.id)||{}).d===x.id).length]).sort((a,b)=>b[1]-a[1]),dm=Math.max(1,...DD.map(x=>x[1])),NN={};A.forEach(e=>{const k=e.saudi?'سعودي':(e.nat||'');NN[k]=(NN[k]||0)+1});
+ const NL=Object.entries(NN).sort((a,b)=>b[1]-a[1]),nm=Math.max(1,...NL.map(x=>x[1])),bar=(n,m)=>`<span class="hxbt"><i style="width:${Math.max(n?4:0,n*100/m)}%"></i></span>`;
+ const tiles=`<div class="hxst"><div><small>على رأس العمل</small><b>${A.length}</b><span><span>${A.length-ns} سعودي</span><span> · </span><span>${ns} غير سعودي</span></span></div>
+ <button data-a="hrProb" aria-pressed="${HRF.s==='prob'}"><small>تحت التجربة</small><b>${PR.length}</b><span>${nx!=null?'أقربهم تنتهي بعد '+nx+' يوم':'ما فيه أحد تحت التجربة'}</span></button>
+ <div><small>الرواتب الشهرية (ريال)</small><b>${money(pay)}</b><span>الأساسي مع البدلات</span></div><a href="#h/org"><small>الأقسام</small><b>${S.hr.depts.length}</b><span>الهيكل التنظيمي</span></a></div>`;
+ const dist=A.length?`<details class="hxc hxdist"><summary>${ic('hOrg')}<span>توزيع الموظفين</span></summary><div class="hxgrid"><div><h3>حسب القسم</h3><ul class="hxbars">${DD.map(([x,n])=>`<li><a href="#h/emps/${x.id}"><span class="hxbn">${esc(x.n)}</span>${bar(n,dm)}<b>${n}</b></a></li>`).join('')}</ul></div><div><h3>حسب الجنسية</h3><ul class="hxbars">${NL.map(([k,n])=>`<li><div class="hxbr"><span class="hxbn">${esc(k)}</span>${bar(n,nm)}<b>${n}</b></div></li>`).join('')}</ul></div></div></details>`:'';
  const DS=[['','كل الأقسام']].concat(S.hr.depts.map(x=>[x.id,x.n]));
- return `<div class="ph"><div><h1>الموظفين</h1><p class="sub">${L.length} موظف في هالقائمة. اضغط على أي موظف يفتح ملفه.</p></div><a class="b" href="qiwa.html#svc/contracts">${ic('hPlus')}<span>توظيف عبر قوى</span></a></div>
+ return `<div class="ph"><div><h1>الموظفين</h1><p class="sub">${L.length} موظف في هالقائمة. اضغط على أي موظف يفتح ملفه.</p></div><a class="b" href="qiwa.html#svc/contracts">${ic('hPlus')}<span>توظيف عبر قوى</span></a></div>${tiles}
  <div class="hxbar"><label class="srch">${ic('search')}<input data-q placeholder="ابحث بالاسم أو الرقم" aria-label="بحث في الموظفين"></label>
  <select data-hf="d" aria-label="القسم">${hrOpt(DS,d)}</select><select data-hf="n" aria-label="الجنسية">${hrOpt([['','كل الجنسيات'],['sa','سعودي'],['ns','غير سعودي']],HRF.n)}</select><select data-hf="s" aria-label="الحالة">${hrOpt([['','على رأس العمل'],['prob','تحت التجربة'],['res','مستقيل'],['left','انتهت خدمتهم']],HRF.s)}</select></div>
- ${L.length?`<div class="hxcards">${L.map(card).join('')}</div>`:'<div class="hxc"><p class="empty">ما فيه موظفين بهالتصفية.</p></div>'}`};
+ ${L.length?`<div class="hxcards">${L.map(card).join('')}</div>`:'<div class="hxc"><p class="empty">ما فيه موظفين بهالتصفية.</p></div>'}${dist}`};
 HV.emp=id=>{const e=E(id),p=e&&hrP(id);if(!e||!p)return `<div class="hxc"><p class="empty">ما لقينا الموظف.</p><p style="text-align:center"><a class="b" href="#h/emps">الموظفين</a></p></div>`;
  if(HRT_ID!==id){HRT_ID=id;HRT='ov'}const [st,sk]=hrSt(e),day=S.day,c=e.c||{},AL=hrAlFor(id).L,mg=p.mgr&&E(p.mgr),age=hrAge(e.dob),loc=(S.locs||[]).find(l=>l.id===e.loc);
  const tabs=[['ov','نظرة عامة'],['job','الوظيفة والعقد'],['pay','الراتب'],['fam','العائلة'],['pl','في المنصات']];
@@ -2432,10 +2433,10 @@ HV.emp=id=>{const e=E(id),p=e&&hrP(id);if(!e||!p)return `<div class="hxc"><p cla
   const hc=((S.bl&&S.bl.hc)||[]).find(h=>h.eid===id);if(hc)R.push(['bl','الشهادة الصحية',hc.exp<day?'منتهية منذ '+fmt(hc.exp):'سارية حتى '+fmt(hc.exp),cls(hc.exp),'#b/hc']);
   const SL={o:'سليم',w:'يحتاج متابعة',a:'يحتاج إجراء',n:'منتهي'};
   body=`<section class="hxc"><h2>${ic('hLink')}<span>الموظف في المنصات</span></h2><p class="sub hxlead">كل سطر من بيانات المنصة نفسها. لو فيه شي يحتاج إجراء، افتح المنصة وسوّه هناك، وبيتحدّث هنا على طول.</p>
-  <ul class="hxpl">${R.map(([pl,l,v,k,r])=>{const cc=HR_PLC[pl]||HR_PLC.qiwa;return `<li><span class="pi" style="--c:${cc[0]}" aria-hidden="true"><span class="har" data-ln-keep>${cc[1]}</span><span class="hen">${cc[2]}</span></span><span class="bd"><b>${l}</b><small><span>${HR_PLN[pl]}</span><span> · </span><span>${v}</span></small></span><span class="hxs ${k}">${SL[k]}</span><a class="b" href="${hrHref(r)}">افتح في ${HR_PLN[pl]}</a></li>`}).join('')}</ul></section>`}
+  <ul class="hxpl">${R.map(([pl,l,v,k,r])=>{const cc=HR_PLC[pl]||HR_PLC.qiwa;return `<li><span class="pi" style="--c:${cc[0]}" aria-hidden="true"><span class="har" data-ln-keep>${cc[1]}</span><span class="hen">${cc[2]}</span></span><span class="bd"><b>${l}</b><small><span>${HR_PLN[pl]}</span><span> · </span><span>${v}</span></small></span><span class="hxs ${k}">${SL[k]}</span><a class="b" href="${hrHref(r)}">افتح في ${HR_PLN[pl]}</a></li>`}).join('')}</ul></section>${typeof hrDocsFor==='function'?hrDocsFor(id):''}`}
  return `<nav class="hxcr" aria-label="مسار التنقل"><a href="#h/emps">الموظفين</a><span aria-hidden="true"> ‹ </span><span>${esc(e.name)}</span></nav>
  <section class="hxc hxph"><div class="hxphr">${hrAv(e,'lg')}<div class="bd"><h1>${esc(e.name)}</h1><p class="sub">${esc(hrTitle(e))}<span> · </span>${esc(hrDN(p.d))}</p><div class="m"><span class="hxs ${sk}">${st}</span><span class="hxs n">${e.saudi?'سعودي':'غير سعودي'}</span></div></div>
- <div class="hxact"><button data-a="hrJob" data-x="${id}">${ic('hEdit')}<span>تعديل الوظيفة</span></button><button data-a="hrInfo" data-x="${id}">${ic('id')}<span>تعديل البيانات</span></button></div></div>
+ <div class="hxact"><button data-a="hrJob" data-x="${id}">${ic('hEdit')}<span>تعديل الوظيفة</span></button><button data-a="hrInfo" data-x="${id}">${ic('id')}<span>تعديل البيانات</span></button><button data-a="hrDocNew" data-x="${id}">${ic('doc')}<span>توثيق معاملة</span></button></div></div>
  <div class="hxfacts"><div><small>رقم الموظف</small><b>${p.no}</b></div><div><small>${e.saudi?'رقم الهوية':'رقم الإقامة'}</small><b class="ltr" dir="ltr">${esc(e.id)}</b></div><div><small>تاريخ المباشرة</small><b>${fmt(p.hire)}</b></div><div><small>مدة الخدمة</small><b>${hrTen(day-p.hire)}</b></div></div></section>
  <div class="hxtabs" role="group" aria-label="أقسام الملف">${tabs.map(([k,l])=>`<button data-a="hrTab" data-x="${k}" aria-pressed="${HRT===k}">${l}</button>`).join('')}</div>${body}`};
 HV.org=()=>{const H=S.hr,A=hrAct(),gm=S.acc!=='b'&&(S.users||[]).find(u=>u.role==='مدير المجموعة'),kids=pid=>H.depts.filter(d=>(d.par||null)===pid);
@@ -2446,15 +2447,9 @@ HV.org=()=>{const H=S.hr,A=hrAct(),gm=S.acc!=='b'&&(S.users||[]).find(u=>u.role=
  return `<div class="ph"><div><h1>الهيكل التنظيمي</h1><p class="sub">الأقسام ومدراؤها. اضغط على القسم يفتح لك موظفينه، ومن زر النقاط تغيّر مدير القسم أو تضيف قسم فرعي.</p></div><button class="pri" data-a="hrDNew" data-x="">${ic('hPlus')}<span>قسم جديد</span></button></div>
  <div class="hxc hxorg"><div class="hxroot"><span class="hxri">${ic('building')}</span><span class="bd"><b>${esc(S.est.name)}</b><small>${gm?'المدير العام: '+esc(gm.name):'الإدارة العليا'}</small></span><span class="hxs">${A.length} موظف</span></div>
  <ul class="hxtree">${kids(null).map(node).join('')}</ul>${orphan.length?`<p class="note">بدون قسم: ${orphan.map(e=>`<a href="#h/emp/${e.id}">${esc(e.name)}</a>`).join('، ')}</p>`:''}</div>`};
-HV.rv=()=>{let h='';try{h=vRV()}catch(e){return '<div class="hxc"><p class="empty">ما قدرنا نعرض مراجعة المنشأة.</p></div>'}
- const d=document.createElement('div');d.innerHTML=h;const m=d.querySelector('main');if(!m)return h;m.querySelectorAll(':scope>p.foot,.rvk>.kt[data-x="emps"]').forEach(f=>f.remove());
- const ids={};S.emps.forEach(e=>{ids[e.name]=e.id});
- m.querySelectorAll('button.rvwho').forEach(b=>{const id=ids[b.textContent.trim()];if(id)b.insertAdjacentHTML('afterend',`<a class="rvfile" href="#h/emp/${id}">الملف</a>`)});
- return m.innerHTML};
-
 // الإجراءات
 A.hrIn=uid=>{if(!hrUsers().some(u=>u.id===uid))return;const to=HR_TO||(/^#h\/[a-z]/.test(location.hash)?location.hash:'#h/home');HR_TO=null;S.auth={acct:'hr',uid};NF=null;save();if(location.hash===to)render();else location.hash=to};
-A.hrTab=x=>{HRT=x||'ov'};A.hrProb=()=>{HRF.s='prob';HRF.n='';location.hash='#h/emps'};
+A.hrTab=x=>{HRT=x||'ov'};A.hrNav=()=>{if(innerWidth>900){try{localStorage.setItem('hr-rail',hrRail()?'0':'1')}catch(e){}NAVOPEN=false}else NAVOPEN=!NAVOPEN};A.hrProb=()=>{HRF.s='prob';HRF.n='';location.hash='#h/emps'};
 A.hrJob=id=>{const e=E(id),p=hrP(id);if(!e||!p)return;const M=[['','الإدارة العليا (بدون مدير)']].concat(hrAct().filter(x=>x.id!==id).map(x=>[x.id,x.name+' · '+hrTitle(x)]));
  modal(`<h3>تعديل الوظيفة: ${esc(e.name)}</h3><div class="hxf"><label>القسم<select id="hjd" data-hjd="${id}">${hrOpt(S.hr.depts.map(d=>[d.id,d.n]),p.d)}</select></label><label>المدير المباشر<select id="hjm">${hrOpt(M,p.mgr||'')}</select></label>
  <label>المسمى الوظيفي (داخلي)<input id="hjt" type="text" maxlength="60" value="${esc(p.title||'')}" placeholder="${esc(e.prof||'')}"></label><label>مدة فترة التجربة في العقد (يوم)<input id="hjp" type="number" min="0" max="180" inputmode="numeric" value="${p.prob||0}"></label>
@@ -2495,13 +2490,13 @@ document.addEventListener('toggle',ev=>{const d=ev.target;if(d&&d.dataset&&d.dat
 // العرض
 const _rH42=render;render=function(){const on=!!(S.auth&&S.auth.acct==='hr'),app=$('#app');if(!on||!app)return _rH42.apply(this,arguments);
  hrEnsure();if(!window.LIBD&&typeof libLoad==='function'){try{libLoad()}catch(e){}}
- const [r,x,y]=route().split('/');if(r!=='h'){location.replace('#h/home');return}if(x==='alerts'){location.replace('#h/rv');return}
- app.className='hrx';app.innerHTML=hrSh((HV[x]||HV.home)(y),x==='rv'?'libm rvm':'')};
+ const [r,x,y]=route().split('/');if(r!=='h'){location.replace('#h/home');return}if(x==='alerts'||x==='rv'){location.replace('#h/home');return}
+ const k=HV[x]?x:'home';app.className='hrx'+(hrRail()?' rail':'');app.innerHTML=hrSh(HV[k](y),k==='home'?'libm rvm':'')};
 
 // مهام التدريب (صفحة الموارد البشرية فقط)
 if(HR_PG)TASKS.push(
  {t:'انقل ساجد خان لقسم الصيانة',h:'الموظفين ← ساجد خان ← تعديل الوظيفة: القسم «الصيانة». المدير المباشر يتعدل لمدير القسم تلقائياً.',go:'#h/emps',ok:()=>{const p=hrP('2000000108');return !!p&&p.d==='mnt'&&p.mgr==='2000000102'}},
- {t:'حل تنبيه استقالة جوزيف سانتوس',h:'مراجعة المنشأة ← «قدّم استقالته وعقده ما انتهى في قوى» ← افتح، وأنهِ عقده في قوى بسبب الاستقالة. ارجع هنا تلقى البند راح، وحالته في ملفه «انتهت خدمته».',go:'#h/rv',ok:()=>{const e=E('2000000106');return !!e&&(!!e.left||(e.c&&e.c.st==='منتهي'))}},
+ {t:'حل تنبيه استقالة جوزيف سانتوس',h:'المنشأة ← «قدّم استقالته وعقده ما انتهى في قوى» ← افتح، وأنهِ عقده في قوى بسبب الاستقالة. ارجع هنا تلقى البند راح، وحالته في ملفه «انتهت خدمته».',go:'#h/home',ok:()=>{const e=E('2000000106');return !!e&&(!!e.left||(e.c&&e.c.st==='منتهي'))}},
  {t:'جدّد مستندات راجيش كومار من المنصات',h:'ملف راجيش ← في المنصات: رخصة العمل والإقامة منتهية. جدّد الرخصة من قوى، وبعدها الإقامة من مقيم، وارجع للملف تلقاها سارية.',go:'#h/emps',ok:()=>{const e=E('2000000103');return !!e&&typeof e.iq==='number'&&e.iq>S.day}},
  {t:'أضف تابع لموظف',h:'ملف أي موظف ← العائلة ← إضافة تابع. البيانات وهمية.',go:'#h/emps',ok:()=>!!(S.hr&&S.hr.log.some(l=>l.k==='dep'))});
 
@@ -2524,16 +2519,6 @@ body:has(#app.hrx){background:#f5f6fb}
 #app.hrx .hxc h2>a,#app.hrx .hxc h2>.lnk{margin-inline-start:auto;font-size:13.5px;font-weight:500}
 #app.hrx .hxlead{margin:-4px 0 12px;font-size:13.5px}
 #app.hrx .hxmut{color:var(--mut);font-weight:400}
-#app.hrx .hxhero{position:relative;overflow:hidden;border-radius:20px;padding:22px 22px 18px;color:#fff;background:radial-gradient(110% 130% at 0% 0%,rgba(255,255,255,.13),transparent 46%),linear-gradient(135deg,#1b2456 0%,#3730a3 58%,#4338ca 100%);margin-bottom:16px;box-shadow:0 16px 32px -20px rgba(55,48,163,.75)}
-#app.hrx .hxhero::after{content:'';position:absolute;inset-inline-end:-70px;top:-80px;width:240px;height:240px;border-radius:50%;background:rgba(255,255,255,.06);pointer-events:none}
-#app.hrx .hxhero h1{font-size:24px;margin:0;line-height:1.35}
-#app.hrx .hxhero p{margin:2px 0 0;color:#e2e5ff}
-#app.hrx .hxhero .hxday{font-size:13px;margin:0 0 4px}
-#app.hrx .hxk{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:18px;position:relative;z-index:1}
-#app.hrx .hxk a{display:block;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);border-radius:14px;padding:12px 14px;color:#fff;text-decoration:none}
-#app.hrx .hxk a:hover{background:rgba(255,255,255,.17)}
-#app.hrx .hxk a>small,#app.hrx .hxk a>span{display:block;color:#e2e5ff;font-size:12.5px}
-#app.hrx .hxk b{display:block;font-size:27px;line-height:1.25;margin:2px 0;font-variant-numeric:tabular-nums}
 #app.hrx .hxgrid{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:14px;align-items:start}
 #app.hrx .hxgrid>div>.hxc:last-child{margin-bottom:0}
 #app.hrx .hxbars{list-style:none;margin:0;padding:0;display:grid;gap:6px}
@@ -2637,14 +2622,27 @@ html[dir=ltr] .hxav.dual .har,html[dir=ltr] .pi .har{display:none}html[dir=ltr] 
 #app.hrx .hxdn summary small{display:block;font-size:12.5px;color:var(--mut)}
 #app.hrx .hxdt{width:8px;align-self:stretch;min-height:36px;border-radius:6px;background:var(--af);opacity:.85}
 #app.hrx .hxdn .hxmem{padding:0 12px 12px}
-#app.hrx .hxpb{list-style:none;margin:0;padding:0;display:grid;gap:8px}
-#app.hrx .hxpb a{display:flex;align-items:center;gap:12px;border:1px solid #e9ebf4;border-radius:12px;padding:10px 12px;color:inherit;text-decoration:none}
-#app.hrx .hxpb a:hover{border-color:#c3c8f4}
-#app.hrx .hxpb .bd{flex:1;min-width:0}#app.hrx .hxpb b{display:block;font-size:14px}#app.hrx .hxpb small{display:block;color:var(--mut);font-size:12.5px;margin-bottom:5px}
-#app.hrx .hxpb .hxbt{height:6px}
 #app.hrx .hxlog a{color:inherit}
 #app.hrx main.rvm{background:transparent}
 #app.hrx main.rvm .rvhero{margin-top:0;background:linear-gradient(135deg,#1b2456 0%,#3730a3 58%,#4338ca 100%);box-shadow:0 16px 32px -20px rgba(55,48,163,.75)}
+#app.hrx .mb{display:grid;place-items:center;border-radius:10px;width:40px;height:40px}
+#app.hrx .mb:hover{background:#eef0f8}
+#app.hrx .side .hxg{min-height:1px}
+@media(min-width:901px){#app.hrx .side{transition:width .18s}
+ #app.hrx.rail .side{width:72px;padding:14px 10px}
+ #app.hrx.rail .side .hxl{display:none}
+ #app.hrx.rail .side .hxg{margin:12px 6px 8px;padding-top:0}
+ #app.hrx.rail .side a{justify-content:center;position:relative;padding:11px 0}
+ #app.hrx.rail .side a .hxn{position:absolute;top:3px;inset-inline-end:4px;min-width:18px;line-height:18px;font-size:11px;padding:0 4px}}
+#app.hrx .hxst{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:0 0 14px}
+#app.hrx .hxst>*{display:block;text-align:start;background:#fff;border:1px solid #e6e8f2;border-radius:14px;padding:12px 14px;color:inherit;text-decoration:none;font:inherit}
+#app.hrx .hxst>a:hover,#app.hrx .hxst>button:hover{border-color:#c3c8f4}
+#app.hrx .hxst>button[aria-pressed=true]{border-color:var(--pri);box-shadow:0 0 0 3px #e0e3ff}
+#app.hrx .hxst small,#app.hrx .hxst>*>span{display:block;color:var(--mut);font-size:12.5px}
+#app.hrx .hxst b{display:block;font-size:24px;line-height:1.25;margin:2px 0;font-variant-numeric:tabular-nums}
+#app.hrx .hxpr{display:block;margin-top:8px;font-size:12px;color:var(--mut)}#app.hrx .hxpr .hxbt{height:6px;margin-bottom:4px}
+#app.hrx .hxdist{margin-top:14px}#app.hrx .hxdist summary{display:flex;align-items:center;gap:8px;font-weight:600;cursor:pointer}#app.hrx .hxdist summary svg.i{color:var(--pri)}
+#app.hrx .hxdist h3{font-size:14px;margin:14px 0 8px}
 #app.hrx .rvfile{font-size:12.5px;margin-inline-start:8px;color:var(--pri)}
 #app.hrx main.rvm .dbw[style*="2e9e5b"]{color:#17603a!important}#app.hrx main.rvm .dbw[style*="e8952a"]{color:#8a4b00!important}#app.hrx main.rvm .dbw[style*="d64545"]{color:#b42318!important}
 #app.hrx main.rvm summary small{color:#5f5a6e}
@@ -2661,7 +2659,7 @@ html[dir=ltr] .hxav.dual .har,html[dir=ltr] .pi .har{display:none}html[dir=ltr] 
 .hrg .hxu button:hover{border-color:#a5acf5;background:#f7f7ff}
 .hrg .hxu b{display:block;font-size:15px}.hrg .hxu small{display:block;color:var(--mut);font-size:12.5px}
 @media(max-width:1000px){#app.hrx .hxgrid{grid-template-columns:1fr}#app.hrx .hxgrid>div>.hxc:last-child{margin-bottom:14px}}
-@media(max-width:760px){#app.hrx .hxk{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}#app.hrx .hxk b{font-size:22px}#app.hrx .hxhero{padding:18px 16px 16px}#app.hrx .hxhero h1{font-size:21px}
+@media(max-width:760px){#app.hrx .hxst{grid-template-columns:repeat(2,minmax(0,1fr))}
  #app.hrx .hxplm li,#app.hrx .hxpl li{grid-template-columns:38px minmax(0,1fr) auto}#app.hrx .hxplm li .b,#app.hrx .hxpl li .b{grid-column:2/-1;justify-self:start}
  #app.hrx .hxtree{margin-inline-start:8px}#app.hrx .hxtree ul{margin-inline-start:12px}#app.hrx .hxtree li{padding-inline-start:16px}#app.hrx .hxtree li::before{width:12px}
  #app.hrx .hxbar select{flex:1 1 140px}#app.hrx .hxroot .hxs{display:none}}
@@ -2674,8 +2672,10 @@ const _stH42=selftest2;selftest2=function(o,T){_stH42(o,T);const r={},S0=S,F0=JS
  r.no=H.p['1000000201'].no===1001&&H.p['2000000111'].no===1016;
  r.mgr=H.p['2000000106'].mgr==='2000000102'&&H.p['2000000102'].mgr==='2000000101'&&H.p['2000000101'].mgr===null&&H.p['1000000204'].mgr==='1000000201';
  r.mail=/^rajesh\.kumar@est-a\.test$/.test(H.p['2000000103'].mail)||H.p['2000000103'].mail.endsWith('@est-a.test');
- T('hr.home',HV.home);T('hr.emps',()=>HV.emps());T('hr.empsD',()=>HV.emps('mnt'));T('hr.org',HV.org);T('hr.rv',HV.rv);T('hr.sh',()=>hrSh('x'.repeat(40)));
- const RV=HV.rv(),HO=HV.home();r.rv=RV.includes('صحة الامتثال')&&RV.includes('rvfile')&&!/<header/.test(RV)&&!RV.includes('data-x="emps"');r.home=(HO.match(/class="hxpb"/g)||[]).length===1&&(HO.match(/<li><a href="#h\/emp\//g)||[]).length===3&&!HO.includes('hxplm')&&HO.includes('#h/rv');r.nav=hrSh('x'.repeat(40)).includes('#h/rv')&&!hrSh('x').includes('#h/alerts');
+ T('hr.home',HV.home);T('hr.emps',()=>HV.emps());T('hr.empsD',()=>HV.emps('mnt'));T('hr.org',HV.org);T('hr.sh',()=>hrSh('x'.repeat(40)));
+ const HO=HV.home(),SH=hrSh('x'.repeat(40)),EM=HV.emps();r.home=HO.includes('<h1>المنشأة</h1>')&&HO.includes('صحة الامتثال')&&HO.includes('rvfile')&&!/<header/.test(HO)&&HO.includes('data-a="hrDocNew"')&&HO.includes('hxdocs');
+ r.nav=['#h/home','#h/emps','#h/org','#h/doc','#h/train'].every(x=>SH.includes(x))&&!SH.includes('#h/rv')&&!SH.includes('#h/alerts')&&SH.includes('data-a="hrNav"');
+ r.emps=EM.includes('class="hxst"')&&(EM.match(/class="hxpr"/g)||[]).length===3&&EM.includes('hxdist');
  ['ov','job','pay','fam','pl'].forEach(t=>{HRT_ID='2000000103';HRT=t;T('hr.emp.'+t,()=>HV.emp('2000000103'))});HRT_ID='1000000201';HRT='fam';r.fam=HV.emp('1000000201').includes('سعد خالد الدوسري');
  const AL=hrAlerts();r.alRaj=AL.some(a=>a.eid==='2000000103'&&a.lv==='a');r.alJos=AL.some(a=>a.eid==='2000000106'&&/استقالت/.test(a.t));r.noLic=!AL.some(a=>/^#b\/lic|^#c\//.test(a.r));
  r.st=hrSt(E('1000000203'))[0]==='تحت التجربة'&&hrSt(E('2000000106'))[0]==='مستقيل'&&hrSt(E('2000000101'))[0]==='على رأس العمل';
@@ -2686,7 +2686,7 @@ const _stH42=selftest2;selftest2=function(o,T){_stH42(o,T);const r={},S0=S,F0=JS
  r.ten=hrTen(400).includes('سنة واحدة')&&hrTen(800).includes('سنتين')&&hrY(3)==='3 سنوات';
  S.emps.push(Object.assign(JSON.parse(JSON.stringify(E('1000000203'))),{id:'1000000299',name:'موظف اختبار',prof:'محاسب'}));hrEnsure();r.newP=!!hrP('1000000299')&&hrP('1000000299').d==='fin'&&hrP('1000000299').no===1017;
  const B=mig(seed());B.acc='b';B.hr=null;B.emps=[];hrMig(B);r.b=B.hr.depts.length===4&&B.hr.depts[0].id==='adm';
- r.users=hrUsers().length===2;r.task=!HR_PG||TASKS.filter(t=>t.go.startsWith('#h/')).length===4;
+ r.users=hrUsers().length===2;r.task=!HR_PG||TASKS.filter(t=>t.go.startsWith('#h/')).length===5;
 }catch(e){r.err=e.message+' '+(e.stack||'').split('\n')[1]}finally{S=S0;Object.assign(HRF,JSON.parse(F0));[HRT,HRT_ID]=V0}o.hr1=r};
 
 // ===== q17.js: مقيم، الجولة الثانية — أقرب لطريقة شغل المنصة الرسمية (muqeem.sa، 2026-12-14) =====
@@ -5254,6 +5254,139 @@ const _q41st=selftest2;selftest2=function(o,T){_q41st(o,T);const r={},sv=EN_FULL
 // q43 (2026-12-23): «مراجعة المنشأة» صارت قسم داخل منصة الموارد البشرية (طلب نضال: منصة وحدة بدون تكرار).
 // أي رابط #rv في أي صفحة يروح لـ hr.html#h/rv، وفي صفحة الموارد البشرية نفسها لـ #h/rv. يتحمّل آخر شي عشان يلف على غلاف q28.
 document.head.insertAdjacentHTML('beforeend','<style id="q43css">.rvbg{background:#c62828!important;color:#fff!important}</style>');
-const hrRvTo=()=>HR_PG?'#h/rv':'hr.html#h/rv';
+const hrRvTo=()=>HR_PG?'#h/home':'hr.html#h/home';
+// في قائمة «المنصات»: رابط #rv صار مدخل الموارد البشرية (صفحتها الأولى «المنشأة») قبل المساعد.
+(()=>{const i=LN_MENU.findIndex(m=>m[0]==='#rv');if(i<0)return;const it=LN_MENU.splice(i,1)[0];it[1]='الموارد البشرية';const j=LN_MENU.findIndex(m=>m[0]==='#ai');LN_MENU.splice(j<0?LN_MENU.length:j,0,it)})();
 const _rQ43=render;render=function(){if(/^#rv(\/|$)/.test(location.hash)&&!(typeof ST!=='undefined'&&ST)){location.replace(hrRvTo());return}return _rQ43.apply(this,arguments)};
-const _stQ43=selftest2;selftest2=function(o,T){_stQ43(o,T);const r={};try{r.to=hrRvTo()===(HR_PG?'#h/rv':'hr.html#h/rv');r.menu=LN_MENU.some(m=>m[0]==='#rv');r.hv=typeof HV.rv==='function'&&!HV.alerts}catch(e){r.err=e.message}o.hrm=r};
+const _stQ43=selftest2;selftest2=function(o,T){_stQ43(o,T);const r={};try{r.to=hrRvTo()===(HR_PG?'#h/home':'hr.html#h/home');r.menu=LN_MENU.some(m=>m[0]==='#rv'&&m[1]==='الموارد البشرية')&&!LN_MENU.some(m=>m[0]==='hr.html');r.hv=typeof HV.doc==='function'&&typeof HV.train==='function'&&!HV.rv&&!HV.alerts}catch(e){r.err=e.message}o.hrm=r};
+
+// q44 (2026-12-24): «المنصات الحكومية» داخل منصة الموارد البشرية (طلب نضال):
+// - «توثيق المعاملات» (#h/doc): تسجّل المعاملة اللي يحتاجها الموظف أو المنشأة، أو اللي تمت. تطلع على طول في أعلى صفحة المنشأة،
+//   ولو سجلتها «تمت» مع تاريخ انتهاء جديد (رخصة عمل، إقامة، جواز، شهادة صحية) يتحدّث التاريخ في بيانات الموظف وتنحل بنوده.
+// - «التدريب على المنصات» (#h/train): المنصات المحاكية مع تقدّم مهام التدريب في كل منصة.
+const HR_DK={qiwa:[['wpIssue','إصدار رخصة عمل','wp'],['wpRenew','تجديد رخصة عمل','wp'],['conDoc','توثيق عقد عمل'],['conEdit','تعديل عقد عمل'],['profEdit','تعديل مهنة'],['transfer','نقل خدمات'],['conEnd','إنهاء عقد عمل']],
+ mq:[['iqIssue','إصدار هوية مقيم','iq'],['iqRenew','تجديد الإقامة','iq'],['ppUpd','تحديث معلومات الجواز','pp'],['exitRe','تأشيرة خروج وعودة'],['finalExit','تأشيرة خروج نهائي']],
+ gs:[['gsReg','تسجيل مشترك'],['gsWage','تعديل أجر مشترك'],['gsExcl','استبعاد مشترك'],['gsPay','سداد فاتورة الاشتراكات',0,1]],
+ md:[['wpsUp','رفع ملف حماية الأجور',0,1],['mdBank','تحديث الحساب البنكي للموظف']],
+ bl:[['hcIssue','إصدار شهادة صحية','hc'],['hcRenew','تجديد شهادة صحية','hc'],['licRenew','تجديد رخصة تجارية',0,1]],
+ cc:[['ccRenew','تجديد اشتراك الغرفة',0,1],['ccAttest','تصديق مستند',0,1]],
+ ot:[['other','معاملة أخرى',0,1]]};
+const HR_DPL=['qiwa','mq','gs','md','bl','cc','ot'],HR_DS={need:'مطلوبة',prog:'قيد التنفيذ',done:'تمت'},HR_DE={wp:'رخصة العمل',iq:'الإقامة',pp:'الجواز',hc:'الشهادة الصحية'};
+const HR_TRP=[['qiwa.html','#6b3fb6','ق','Q','قوى','العقود، رخص العمل، التأشيرات، النطاقات','qiwa'],['muqeem.html','#9a4f14','م','M','مقيم','الإقامات، الخروج والعودة، رصيد المنشأة','mq'],['gosi.html','#1f5fbf','ت','G','التأمينات الاجتماعية','المشتركين، الأجور، إصابات العمل، الفواتير','gs'],['mudad.html','#0f7b6c','د','D','مُدد','حماية الأجور، الرواتب، المحافظ الإلكترونية','md'],['chamber.html','#8c2f39','غ','C','الغرفة التجارية','الاشتراك، تصديق المستندات، التوقيعات','cc'],['balady.html','#2f6f8f','ب','B','بلدي','الرخص التجارية، الشهادات الصحية، المخالفات','bl'],['business.html','#a3366f','أ','BP','منصة الأعمال','تسجيل المستثمر، الاسم التجاري، السجل التجاري','bz',1],['senaei.html','#4f7d2f','ص','S','صناعي','الترخيص الصناعي: التأسيس، الإنشاء، الإنتاج','sn',1]];
+const hrPLN=p=>p==='ot'?'جهة أخرى':(HR_PLN[p]||p),hrDK=(pl,k)=>(HR_DK[pl]||[]).find(x=>x[0]===k)||null;
+const hrDocT=r=>r.k==='other'?(r.title||'معاملة أخرى'):((hrDK(r.pl,r.k)||[])[1]||r.k),hrDocF=r=>(hrDK(r.pl,r.k)||[])[2]||0;
+const hrOff=v=>Math.round((Date.parse(v+'T00:00:00Z')-START)/DAY),hrISO=d=>dd(d).toISOString().slice(0,10),hrDate=v=>/^\d{4}-\d{2}-\d{2}$/.test(v||'')?hrOff(v):null;
+const hrDocs=()=>((S.hr&&S.hr.docs)||[]);
+const hrDocOpen=()=>hrDocs().filter(r=>r.st!=='done').sort((a,b)=>(a.due==null?1e9:a.due)-(b.due==null?1e9:b.due));
+const hrDocLv=r=>r.st==='done'?'o':r.due==null?'c':r.due-S.day<=7?'a':r.due-S.day<=30?'b':'c';
+const _migH44=mig;mig=function(s){s=_migH44(s);try{if(s&&s.hr){if(!Array.isArray(s.hr.docs))s.hr.docs=[];if(!s.hr.tseq)s.hr.tseq=1}}catch(e){}return s};
+function hrDocCheck(o){const k=hrDK(o.pl,o.k);if(!k)return 'اختر المعاملة.';const f=k[2]||0,e=o.eid?E(o.eid):null;
+ if(o.k==='other'&&String(o.title||'').trim().length<3)return 'اكتب وصف المعاملة.';
+ if(!k[3]&&!e)return 'اختر الموظف.';
+ if(e&&e.saudi&&(o.pl==='mq'||f==='wp'))return 'هذي المعاملة لغير السعوديين بس.';
+ if(!HR_DS[o.st])return 'اختر الحالة.';
+ if(o.st==='done'){if(o.done==null)return 'اختر تاريخ الإنجاز.';if(o.done>S.day)return 'تاريخ الإنجاز ما يكون بعد اليوم.';
+  if(f){if(o.exp==null)return 'اكتب تاريخ الانتهاء الجديد.';if(o.exp<=o.done)return 'تاريخ الانتهاء الجديد لازم يكون بعد تاريخ الإنجاز.';
+   if(f==='iq'&&e&&typeof e.wp==='number'&&o.exp>e.wp)return 'الإقامة ما تتجدد لمدة أطول من رخصة العمل، ورخصته تنتهي '+fmt(e.wp)+'. وثّق تجديد الرخصة أول.';
+   if(f==='pp'&&e&&!e.pp)return 'ما فيه جواز مسجل لهالموظف.'}}
+ return ''}
+function hrDocApply(r){const e=r.eid&&E(r.eid),f=hrDocF(r);if(!e||r.st!=='done'||!f||typeof r.exp!=='number')return false;
+ if(f==='wp')e.wp=r.exp;else if(f==='iq')e.iq=r.exp;else if(f==='pp'){if(!e.pp)return false;e.pp.exp=r.exp}
+ else if(f==='hc'){const h=((S.bl&&S.bl.hc)||[]).find(x=>x.eid===e.id);if(!h)return false;h.exp=r.exp}else return false;return true}
+function hrDocSave(o,id){const H=S.hr;let r=id&&H.docs.find(x=>x.id===id);if(!r){r={id:'T-'+String(H.tseq++).padStart(4,'0'),d:S.day};H.docs.unshift(r)}
+ const f=hrDocF(o);Object.assign(r,{pl:o.pl,k:o.k,title:o.k==='other'?String(o.title||'').trim():'',eid:o.eid||null,st:o.st,due:o.st==='done'?null:(o.due==null?null:o.due),done:o.st==='done'?o.done:null,exp:o.st==='done'&&f?o.exp:null,ref:String(o.ref||'').trim().slice(0,30),note:String(o.note||'').trim().slice(0,300)});
+ const ap=hrDocApply(r),e=r.eid&&E(r.eid);r.ap=ap;hrLog(r.eid,e?'توثيق: '+hrDocT(r)+' لـ'+e.name+' ('+HR_DS[r.st]+')':'توثيق: '+hrDocT(r)+' ('+HR_DS[r.st]+')','doc');return {r,ap}}
+const hrEnFix=el=>{try{if(typeof EN_FULL!=='undefined'&&EN_FULL&&el&&typeof lnRoot==='function')lnRoot(el)}catch(e){}};
+
+// العرض
+const hrDocLi=(r,full)=>{const e=r.eid&&E(r.eid),lv=hrDocLv(r),f=hrDocF(r);let w;
+ if(r.st==='done')w=`<span>${'تمت '+fmt(r.done)}</span>`+(r.exp!=null?`<span> · </span><span>${'تاريخ الانتهاء الجديد '+fmt(r.exp)}</span>`:'');
+ else if(r.due!=null){const l=r.due-S.day;w=`<span>${'آخر موعد '+fmt(r.due)}</span><span> · </span><span>${l<0?'متأخرة '+(-l)+' يوم':l===0?'آخر موعد اليوم':'باقي '+l+' يوم'}</span>`}else w='<span>بدون موعد</span>';
+ const q=[hrDocT(r),e?e.name:'',e?hrNm(e.name):'',r.ref,hrPLN(r.pl),r.id].join(' ');
+ return `<li class="lv-${lv==='o'?'c':lv}${full?' sv':''}"${full?` data-n="${esc(q)}"`:''}><span class="hxs ${lv}">${HR_DS[r.st]}</span><span class="tx"><b>${esc(hrDocT(r))}</b><small>${e?`<a href="#h/emp/${e.id}">${esc(e.name)}</a>`:'<span>على مستوى المنشأة</span>'}<span> · </span><span>${hrPLN(r.pl)}</span>${full?`<span> · </span><bdi class="hxref" dir="ltr">${esc(r.id)}</bdi>`:''}</small><small>${w}${r.ref?`<span> · </span><span>رقم المرجع</span> <bdi class="hxref" dir="ltr">${esc(r.ref)}</bdi>`:''}</small>${full&&r.note?`<small class="hxnt">${esc(r.note)}</small>`:''}${r.st==='done'&&f&&!r.ap&&full?`<small class="hxnt">ما تحدّث تاريخ في البيانات لأن الموظف ما له سجل يناسب المعاملة.</small>`:''}</span>
+ <span class="go">${r.st!=='done'?`<button class="b pri" data-a="hrDocDone" data-x="${r.id}">تمت</button>`:''}<button class="b" data-a="hrDocEdit" data-x="${r.id}">تعديل</button>${full?`<button class="lnk" data-a="hrDocDel" data-x="${r.id}">حذف</button>`:''}</span></li>`};
+function hrDocCard(){const O=hrDocOpen(),D=hrDocs().filter(r=>r.st==='done'&&S.day-r.done<=30).sort((a,b)=>b.done-a.done);
+ return `<section class="hxc hxdocs"><h2>${ic('doc')}<span>المعاملات الموثقة</span><a href="#h/doc">كل المعاملات</a></h2>
+ ${O.length?`<ul class="hxal">${O.slice(0,5).map(r=>hrDocLi(r)).join('')}</ul>${O.length>5?`<p class="hxmore"><a href="#h/doc">${'و'+(O.length-5)+' معاملات ثانية'}</a></p>`:''}`:''}
+ ${D.length?`<h3 class="hxdh">تمت خلال 30 يوم</h3><ul class="hxal">${D.slice(0,3).map(r=>hrDocLi(r)).join('')}</ul>`:''}
+ ${!O.length&&!D.length?'<p class="empty">ما فيه معاملات موثقة. وثّق أي معاملة يحتاجها موظف أو سويتها في المنصات، وتطلع هنا على طول.</p>':''}</section>`}
+function hrDocsFor(id){const L=hrDocs().filter(r=>r.eid===id);return `<section class="hxc"><h2>${ic('doc')}<span>المعاملات الموثقة</span><button class="lnk" data-a="hrDocNew" data-x="${id}">توثيق معاملة</button></h2>${L.length?`<ul class="hxal">${L.map(r=>hrDocLi(r)).join('')}</ul>`:'<p class="empty">ما فيه معاملات موثقة لهالموظف.</p>'}</section>`}
+HV.doc=()=>{const all=hrDocs(),fs=HRF.ds||'',fp=HRF.dp||'',n=k=>all.filter(r=>r.st===k).length;
+ const L=all.filter(r=>(!fs||r.st===fs)&&(!fp||r.pl===fp)).sort((a,b)=>(a.st==='done')-(b.st==='done')||(a.st==='done'?b.done-a.done:(a.due==null?1e9:a.due)-(b.due==null?1e9:b.due)));
+ return `<div class="ph"><div><h1>توثيق المعاملات</h1><p class="sub">سجّل أي معاملة يحتاجها موظف أو المنشأة، أو سويتها في المنصات الحكومية. تطلع على طول في أعلى صفحة المنشأة، ولو سجلتها «تمت» مع تاريخ انتهاء جديد يتحدّث التاريخ في بيانات الموظف وتنحل بنوده.</p></div><button class="pri" data-a="hrDocNew" data-x="">${ic('hPlus')}<span>معاملة جديدة</span></button></div>
+ <div class="hxbar">${all.length?`<label class="srch">${ic('search')}<input data-q placeholder="ابحث بالموظف أو المعاملة أو المرجع" aria-label="بحث في المعاملات"></label>`:''}<div class="seg hxseg" role="group" aria-label="الحالة">${[['','الكل',all.length],['need','مطلوبة',n('need')],['prog','قيد التنفيذ',n('prog')],['done','تمت',n('done')]].map(([k,l,c])=>`<button data-a="hrDF" data-x="${k}" aria-pressed="${fs===k}"><span>${l}</span><span class="hxcnt">${c}</span></button>`).join('')}</div>
+ <select data-hf="dp" aria-label="الجهة">${hrOpt([['','كل الجهات']].concat(HR_DPL.map(p=>[p,hrPLN(p)])),fp)}</select></div>
+ ${L.length?`<ul class="hxal hxdocl">${L.map(r=>hrDocLi(r,1)).join('')}</ul>`:`<div class="hxc"><p class="empty">${all.length?'ما فيه معاملات بهالتصفية.':'ما وثّقت أي معاملة للحين. اضغط «معاملة جديدة» وسجّل مثلاً إن موظف يحتاج تجديد رخصة عمل، ولما تخلص سجّل إنها تمت.'}</p></div>`}
+ <p class="note hxnote">الفرق بين التوثيق والتدريب: في التوثيق تسجّل المعاملة بنفسك لما تحتاجها أو بعد ما تسويها، وفي التدريب تسويها خطوة بخطوة في المنصات المحاكية. الاثنين يحدّثون نفس بيانات المنشأة.</p>`};
+HV.train=()=>{const B=S.acc==='b',pr={};if(!B)(window.HR_ALLT||[]).forEach(t=>{const g=t.go||'',p=/^#m\//.test(g)?'mq':/^#g\//.test(g)?'gs':/^#d\//.test(g)?'md':/^#c\//.test(g)?'cc':/^#b\//.test(g)?'bl':/^#z\//.test(g)?'bz':/^#s\//.test(g)?'sn':/^#h\//.test(g)?'hr':'qiwa';let ok=false;try{ok=!!t.ok()}catch(e){}const q=pr[p]=pr[p]||[0,0];q[1]++;if(ok)q[0]++});
+ return `<div class="ph"><div><h1>التدريب على المنصات</h1><p class="sub">منصات محاكاة ببيانات وهمية، تتدرب فيها على المعاملات خطوة بخطوة. أي شي تسويه فيها يطلع في صفحة المنشأة وملفات الموظفين.</p></div></div>
+ <div class="hxtr">${HR_TRP.filter(p=>!p[7]||B).map(([f,c,a,en,nm,ds,k])=>{const q=pr[k];return `<a class="hxtc" href="${f}"><span class="pi" style="--c:${c}" aria-hidden="true"><span class="har" data-ln-keep>${a}</span><span class="hen">${en}</span></span><span class="bd"><b>${nm}</b><small>${ds}</small>${q?`<span class="hxpr"><span class="hxbt"><i style="width:${hrPct(q[0],q[1])}%"></i></span><span>${q[0]+' من '+q[1]+' مهام'}</span></span>`:''}</span><span class="b">افتح المنصة</span></a>`}).join('')}</div>
+ <p class="note hxnote">الدخول في كل منصة تجريبي بمستخدم وهمي، ولكل منصة مهام تدريب في «تلميحات». تبي المنشأة الثانية؟ بدّل الحساب من <a href="index.html">صفحة المنصات</a>.</p>`};
+
+// النموذج والإجراءات
+function hrDocForm(r,eid){const pl=r?r.pl:'qiwa',k=r?r.k:HR_DK.qiwa[0][0],st=r?r.st:'need',ee=r?(r.eid||''):(eid||'');
+ return `<div class="hxf"><label>الجهة<select id="hdp">${hrOpt(HR_DPL.map(p=>[p,hrPLN(p)]),pl)}</select></label><label>المعاملة<select id="hdk">${hrOpt((HR_DK[pl]||[]).map(x=>[x[0],x[1]]),k)}</select></label>
+ <label id="hdtw">وصف المعاملة<input id="hdt" type="text" maxlength="80" value="${esc(r&&r.title||'')}"></label>
+ <label>الموظف<select id="hde">${hrOpt([['','على مستوى المنشأة']].concat(hrAct().map(e=>[e.id,e.name+' · '+(e.saudi?'سعودي':e.nat)])),ee)}</select></label>
+ <label>الحالة<select id="hds">${hrOpt([['need','مطلوبة'],['prog','قيد التنفيذ'],['done','تمت']],st)}</select></label>
+ <label id="hddw">آخر موعد (اختياري)<input id="hdd" type="date" value="${r&&r.due!=null?hrISO(r.due):''}"></label>
+ <label id="hdfw">تاريخ الإنجاز<input id="hdf" type="date" max="${hrISO(S.day)}" value="${hrISO(r&&r.done!=null?r.done:S.day)}"></label>
+ <label id="hdxw">تاريخ الانتهاء الجديد<input id="hdx" type="date" value="${r&&r.exp!=null?hrISO(r.exp):''}"></label>
+ <label>رقم المرجع (اختياري)<input id="hdr" type="text" dir="ltr" maxlength="30" value="${esc(r&&r.ref||'')}"></label><label>ملاحظات (اختياري)<textarea id="hdn" maxlength="300" rows="2">${esc(r&&r.note||'')}</textarea></label>
+ <p class="note" id="hdh"></p><p class="hxerr" id="hdE" role="alert"></p></div>`}
+function hrDocSync(){const p=$('#hdp'),k=$('#hdk'),s=$('#hds');if(!p||!k||!s)return;const d=hrDK(p.value,k.value),f=d&&d[2],st=s.value,sh=(i,on)=>{const el=$('#'+i);if(el)el.hidden=!on};
+ sh('hdtw',k.value==='other');sh('hddw',st!=='done');sh('hdfw',st==='done');sh('hdxw',st==='done'&&!!f);
+ const h=$('#hdh');if(h)h.textContent=f?(st==='done'?'لما تحفظها «تمت» يتحدّث تاريخ '+HR_DE[f]+' في بيانات الموظف، وتنحل بنوده في صفحة المنشأة.':'لما تخلص، سجّلها «تمت» مع تاريخ الانتهاء الجديد، ويتحدّث تاريخ '+HR_DE[f]+' تلقائياً.'):'';hrEnFix($('#ov'))}
+function hrDocSubmit(id){const v=x=>{const el=$('#'+x);return el?el.value:''};
+ const o={pl:v('hdp'),k:v('hdk'),title:v('hdt'),eid:v('hde')||null,st:v('hds'),due:hrDate(v('hdd')),done:hrDate(v('hdf')),exp:hrDate(v('hdx')),ref:v('hdr'),note:v('hdn')};
+ const er=hrDocCheck(o);if(er){const el=$('#hdE');el.textContent=er;hrEnFix(el);return false}
+ const res=hrDocSave(o,id);toast(res.ap?'انحفظت المعاملة وتحدّثت بيانات الموظف':'انحفظت المعاملة')}
+A.hrDocNew=eid=>{modal(`<h3>توثيق معاملة</h3>${hrDocForm(null,eid&&E(eid)?eid:'')}`,[['حفظ',()=>hrDocSubmit(null),'pri'],['إلغاء',()=>{}]]);hrDocSync()};
+A.hrDocEdit=id=>{const r=hrDocs().find(x=>x.id===id);if(!r)return;modal(`<h3>${'تعديل المعاملة '+r.id}</h3>${hrDocForm(r)}`,[['حفظ',()=>hrDocSubmit(id),'pri'],['إلغاء',()=>{}]]);hrDocSync()};
+A.hrDocDone=id=>{const r=hrDocs().find(x=>x.id===id);if(!r)return;const f=hrDocF(r);
+ modal(`<h3>${esc(hrDocT(r))}: تمت</h3><div class="hxf"><label>تاريخ الإنجاز<input id="hdf" type="date" max="${hrISO(S.day)}" value="${hrISO(S.day)}"></label>${f?`<label>تاريخ الانتهاء الجديد<input id="hdx" type="date"></label><p class="note">${'يتحدّث تاريخ '+HR_DE[f]+' في بيانات الموظف، وتنحل بنوده في صفحة المنشأة.'}</p>`:''}<label>رقم المرجع (اختياري)<input id="hdr" type="text" dir="ltr" maxlength="30" value="${esc(r.ref||'')}"></label><p class="hxerr" id="hdE" role="alert"></p></div>`,
+ [['حفظ',()=>{const o=Object.assign({},r,{st:'done',done:hrDate($('#hdf').value),exp:$('#hdx')?hrDate($('#hdx').value):null,ref:$('#hdr').value}),er=hrDocCheck(o);if(er){const el=$('#hdE');el.textContent=er;hrEnFix(el);return false}
+  const res=hrDocSave(o,id);toast(res.ap?'انحفظت المعاملة وتحدّثت بيانات الموظف':'انحفظت المعاملة')},'pri'],['إلغاء',()=>{}]])};
+A.hrDocDel=id=>{const r=hrDocs().find(x=>x.id===id);if(!r)return;modal(`<h3>${'تحذف المعاملة '+r.id+'؟'}</h3><p class="sub">الحذف ما يرجّع أي تاريخ تحدّث في بيانات الموظف.</p>`,[['حذف',()=>{S.hr.docs=S.hr.docs.filter(x=>x.id!==id);toast('انحذفت المعاملة')},'pri'],['إلغاء',()=>{}]])};
+A.hrDF=x=>{HRF.ds=x||''};
+document.addEventListener('change',ev=>{const id=ev.target&&ev.target.id;if(id==='hdp'){const k=$('#hdk');if(k)k.innerHTML=hrOpt((HR_DK[ev.target.value]||[]).map(x=>[x[0],x[1]]),'')}if(id==='hdp'||id==='hdk'||id==='hds')hrDocSync()});
+
+if(HR_PG)TASKS.push({t:'وثّق تجديد رخصة وإقامة تشانغ وي',h:'المنصات الحكومية ← توثيق المعاملات ← معاملة جديدة: قوى، تجديد رخصة عمل، تشانغ وي، والحالة «مطلوبة»، وشوفها في أعلى صفحة المنشأة. بعدين اضغط «تمت» وحط تاريخ الانتهاء الجديد. سوّ نفس الشي لتجديد إقامته في مقيم (ما تزيد مدتها على الرخصة)، وشوف بنوده تنحل.',go:'#h/doc',ok:()=>['wpRenew','iqRenew'].every(k=>hrDocs().some(r=>r.eid==='2000000102'&&r.k===k&&r.st==='done'))});
+
+if(HR_PG)document.head.insertAdjacentHTML('beforeend',`<style id="q44css">
+#app.hrx .hxdocs{margin:0 0 14px}
+#app.hrx .hxdh{font-size:14px;margin:14px 0 8px;color:var(--mut)}
+#app.hrx .hxmore{margin:8px 0 0;font-size:13.5px}
+#app.hrx .hxal li.lv-c.hxdone{--c:#17603a}
+#app.hrx .hxal .tx small+small{margin-top:2px}
+#app.hrx .hxal .tx small{display:block}
+#app.hrx .hxnt{color:#3f4659!important;margin-top:4px}
+#app.hrx .hxref{font-variant-numeric:tabular-nums;font-weight:600;color:#3f4659}
+#app.hrx .hxseg button{display:inline-flex;align-items:center;gap:6px}
+#app.hrx .hxcnt{background:#eceef7;color:#3f4659;border-radius:999px;font-size:12px;padding:0 7px;line-height:1.6;font-weight:600}
+#app.hrx .hxseg button[aria-pressed=true] .hxcnt{background:rgba(255,255,255,.22);color:inherit}
+#app.hrx .hxtr{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:12px}
+#app.hrx .hxtc{display:grid;grid-template-columns:42px minmax(0,1fr);gap:12px;align-items:start;background:#fff;border:1px solid #e6e8f2;border-radius:16px;padding:16px;color:inherit;text-decoration:none;transition:box-shadow .15s,border-color .15s}
+#app.hrx .hxtc:hover{border-color:#c3c8f4;box-shadow:0 12px 26px -16px rgba(67,56,202,.55)}
+#app.hrx .hxtc .pi{width:42px;height:42px;font-size:16px}
+#app.hrx .hxtc b{display:block;font-size:15px}#app.hrx .hxtc small{display:block;color:var(--mut);font-size:12.5px;line-height:1.6}
+#app.hrx .hxtc>.b{grid-column:2;justify-self:start;padding:5px 12px;font-size:13px;border-radius:9px;margin-top:4px}
+#ov .hxf textarea{width:100%;font:inherit;font-size:15px;padding:9px 12px;border:1px solid #cfcadc;border-radius:8px;background:#fff;color:var(--ink);resize:vertical}
+#ov .hxf [hidden]{display:none}
+</style>`);
+
+const _stH44=selftest2;selftest2=function(o,T){_stH44(o,T);const r={},S0=S,F0=JSON.stringify(HRF);try{
+ S=mig(seed());S.auth={acct:'hr',uid:'u-hr1'};const day=S.day,iq0=E('2000000102').iq;
+ r.cat=HR_DPL.every(p=>(HR_DK[p]||[]).length)&&Array.isArray(S.hr.docs);
+ r.chk=hrDocCheck({pl:'qiwa',k:'wpRenew',st:'need'})==='اختر الموظف.'&&hrDocCheck({pl:'mq',k:'iqRenew',eid:'1000000201',st:'need'})==='هذي المعاملة لغير السعوديين بس.'&&/الانتهاء الجديد/.test(hrDocCheck({pl:'qiwa',k:'wpRenew',eid:'2000000103',st:'done',done:day}))&&hrDocCheck({pl:'gs',k:'gsPay',st:'need'})==='';
+ r.order=/رخصة العمل/.test(hrDocCheck({pl:'mq',k:'iqRenew',eid:'2000000103',st:'done',done:day,exp:day+300}));
+ const a=hrDocSave({pl:'mq',k:'iqRenew',eid:'2000000102',st:'need',due:day+5},null);r.open=hrDocOpen().length===1&&hrDocLv(a.r)==='a'&&HV.home().includes('تجديد الإقامة');
+ r.cap=/رخصة العمل/.test(hrDocCheck(Object.assign({},a.r,{st:'done',done:day,exp:day+200})));hrDocSave({pl:'qiwa',k:'wpRenew',eid:'2000000102',st:'done',done:day,exp:day+365},null);const b=hrDocSave(Object.assign({},a.r,{st:'done',done:day,exp:day+300}),a.r.id);r.done=b.ap&&E('2000000102').iq===day+300&&E('2000000102').wp===day+365&&iq0!==E('2000000102').iq&&hrDocOpen().length===0&&!rvItems().some(x=>x.who===E('2000000102').name);
+ const c=hrDocSave({pl:'qiwa',k:'wpRenew',eid:'2000000103',st:'done',done:day,exp:day+365},null);r.wp=c.ap&&E('2000000103').wp===day+365&&!rvItems().some(x=>x.who==='راجيش كومار'&&/رخصة العمل/.test(x.t));
+ const h=hrDocSave({pl:'bl',k:'hcRenew',eid:'2000000107',st:'done',done:day,exp:day+365},null);r.hc=h.ap&&S.bl.hc.find(x=>x.eid==='2000000107').exp===day+365;
+ hrDocSave({pl:'ot',k:'other',title:'تجديد عقد إيجار المكتب',st:'prog'},null);r.other=hrDocs()[0].title==='تجديد عقد إيجار المكتب'&&hrDocs()[0].eid===null;
+ T('hr.doc',HV.doc);T('hr.train',HV.train);T('hr.docCard',hrDocCard);T('hr.docForm',()=>hrDocForm(null,'2000000103'));T('hr.docsFor',()=>hrDocsFor('2000000102'));
+ HRF.ds='done';r.filt=(HV.doc().match(/data-a="hrDocEdit"/g)||[]).length===4;HRF.ds='';
+ r.train=(HV.train().match(/class="hxtc"/g)||[]).length===6;r.log=S.hr.log.some(l=>l.k==='doc');
+ r.task=!HR_PG||TASKS.some(t=>t.go==='#h/doc');
+}catch(e){r.err=e.message+' '+(e.stack||'').split('\n')[1]}finally{S=S0;Object.assign(HRF,JSON.parse(F0))}o.hr44=r};
