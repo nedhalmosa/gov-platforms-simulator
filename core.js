@@ -5443,3 +5443,76 @@ const _st47=selftest2;selftest2=function(o,T){_st47(o,T);const r={};try{
  r.has=!lnCHas({v:1,log:[{d:0,t:'x'}],day:0})&&lnCHas({log:[{d:0,t:'x'},{d:1,t:'y'}]})&&lnCHas({log:[],day:3})&&lnCRead({s:'{"v":1}'})==='{"v":1}'&&lnCRead({})==='';
  r.off=LNC.ref===null&&!!LNC_T[LNC.st];r.chip=/class="lncl"/.test(lnCChip())&&lnCChip().includes(LNC_T[LNC.st]);
  r.home=typeof HV==='undefined'||!HV.home||!HR_PG||HV.home().includes('class="lncl"')}catch(e){r.err=e.message}o.cloud=r};
+
+// q48.js (2026-12-24): جولة تعريفية في صفحة «المنشأة» (طلب نضال: «جولة تعريفية او فيديو تعريفي»، ووافق نبدأ بالجولة).
+// تطلع أول مرة تنفتح فيها «المنشأة» على الجهاز (localStorage ln-tour)، وتنعاد من زر «الجولة» في الشريط اللي فوق (جنب زر اللغة).
+// كل خطوة تأشر على عنصر حقيقي بإضاءة (#lnTour .lts) وبطاقة شرح (.ltc)؛ الخطوة اللي عنصرها مو موجود تنتخطى.
+// النصوص عربي وإنجليزي هنا مباشرة (data-ln-keep) عشان ما تعتمد على الترجمة الآلية. Esc يقفلها، والصفحة تحتها inert وقت الجولة.
+Object.assign(IP,{hHelp:'M12 3a9 9 0 1 0 0 18a9 9 0 1 0 0-18zM9.6 9.3a2.5 2.5 0 0 1 4.8.9c0 1.7-2.4 2.2-2.4 3.8M12 17.2h.01'});
+const LNT_STEPS=[
+ {sel:null,t:['أهلاً بك في المحاكي','Welcome to the simulator'],d:['هذا محاكي تدريبي للمنصات الحكومية ببيانات وهمية. خلني أوريك كيف يشتغل في دقيقة.','This is a training simulator of government platforms with fictional data. Let me show you how it works in a minute.']},
+ {sel:'#app .hxacc',t:['اختيار المنشأة','Choose the establishment'],d:['هنا تختار المنشأة: (أ) منشأة قائمة فيها 16 موظف، و(ب) مصنع تأسسه من الصفر. كل وحدة لها بياناتها وتقدمها.','Here you choose the establishment: A is an existing establishment with 16 employees, and B is a factory you found from scratch. Each has its own data and progress.']},
+ {sel:'#app .hxkpi',t:['المؤشرات','Indicators'],d:['حالة المنشأة بنظرة: صحة الامتثال والنطاق وحماية الأجور والتأمينات والمبالغ المفتوحة. اضغط أي مؤشر يصفّي القائمة اللي تحته.','The establishment at a glance: compliance health, Nitaqat band, wage protection, GOSI and open amounts. Click any indicator to filter the list below it.']},
+ {sel:'#app .hxlist',top:1,maxh:300,t:['اللي يحتاج إجراء','Needs action'],d:['أهم جزء: كل اللي يحتاج إجراء في كل المنصات بمكان واحد، والعاجل أول. وتقدر تصفّيها بالمنصة أو بالموظف.','The most important part: everything that needs action on all platforms in one place, urgent first. You can filter it by platform or employee.']},
+ {sel:'#app .hxal li .go a',t:['«افتح»','"Open"'],d:['اضغط «افتح» ويوديك على طول للمنصة والخدمة المطلوبة، وتسوي الإجراء هناك مثل الواقع.','Click "Open" to go straight to the right platform and service, and do the procedure there as in real life.']},
+ {sel:'#app .hxrec',t:['آخر ما تم','Recently done'],d:['لما تخلص الإجراء، البند ينشال من القائمة ويطلع هنا. والمنصات مربوطة ببعض: اللي تسويه في منصة ينعكس في الثانية.','When you finish a procedure, the item leaves the list and shows up here. The platforms are linked: what you do in one is reflected in the others.']},
+ {sel:'#app .side a[href="platforms.html"]',alt:'#app .hxmb',t:['المنصات الحكومية','Government platforms'],d:['من هنا تفتح أي منصة مباشرة: قوى ومقيم والتأمينات ومُدد والغرفة وبلدي.','From here you open any platform directly: Qiwa, Muqeem, GOSI, Mudad, the Chamber and Balady.'],da:['من زر القائمة تلقى الموظفين والهيكل التنظيمي والمنصات الحكومية.','The menu button has the employees, the org structure and the government platforms.']},
+ {sel:'#app .trb',t:['«تلميحات» و«المساعد»','"Hints" and the "Assistant"'],d:['تحت: «تلميحات» فيها مهام تدريبية تمشي فيها خطوة بخطوة، و«المساعد» تسأله عن أي إجراء أو نظام.','At the bottom: "Hints" has training tasks you follow step by step, and the "Assistant" answers questions about any procedure or regulation.']},
+ {sel:null,t:['جاهز','You are ready'],d:['ابدأ بأول بند عاجل في القائمة. وتقدر تعيد الجولة من زر «الجولة» اللي فوق.','Start with the first urgent item in the list. You can replay the tour from the "Tour" button at the top.']}];
+const LNT={on:false,i:0,box:null,raf:0,steps:[]};
+const lnTL=()=>EN_FULL?1:0;
+const lnTVis=el=>{if(!el)return false;const r=el.getBoundingClientRect();if(r.width<2||r.height<2)return false;const cs=getComputedStyle(el);if(cs.visibility==='hidden'||cs.display==='none')return false;const x=r.left+r.width/2;return x>=0&&x<=innerWidth};
+function lnTEl(st){if(!st.sel)return null;let el=document.querySelector(st.sel),alt=false;if(!lnTVis(el)&&st.alt){el=document.querySelector(st.alt);alt=true}return lnTVis(el)?{el,alt}:null}
+// مكان البطاقة: تحت العنصر إذا فيه مكان، وإلا فوقه، وإلا داخل الشاشة تحت؛ وأفقياً على وسط العنصر بدون ما تطلع برا الشاشة.
+function lnTPos(r,w,h,vw,vh){const g=12,m=8;let top,side;
+ if(!r){return {left:Math.max(m,(vw-w)/2),top:Math.max(m,(vh-h)/2),side:'c'}}
+ if(r.bottom+g+h<=vh-m){top=r.bottom+g;side='b'}else if(r.top-g-h>=m){top=r.top-g-h;side='t'}else{top=Math.max(m,vh-h-m);side='i'}
+ let left=r.left+r.width/2-w/2;left=Math.min(Math.max(m,left),Math.max(m,vw-w-m));return {left,top,side}}
+function lnTAuto(){try{return HR_PG&&!ST&&location.hash!=='#selftest'&&/^(#?|#h\/home)$/.test(location.hash)&&localStorage.getItem('ln-tour')!=='1'}catch(e){return false}}
+function lnTInert(v){['app','lnAi','lnk','lnLang'].forEach(id=>{const e=document.getElementById(id);if(e){if(v)e.setAttribute('inert','');else e.removeAttribute('inert')}})}
+function lnTStart(){if(!HR_PG)return;if(location.hash&&!/^#h\/home/.test(location.hash)){location.hash='#h/home'}
+ LNT.steps=LNT_STEPS.filter(s=>!s.sel||lnTEl(s));LNT.i=0;LNT.on=true;if(!LNT.box){const b=document.createElement('div');b.id='lnTour';b.setAttribute('data-ln-keep','');
+  b.innerHTML='<div class="lts"></div><div class="ltc" role="dialog" aria-modal="true" aria-labelledby="ltcT" tabindex="-1"><p class="ltn"></p><h2 id="ltcT"></h2><p class="ltd"></p><div class="ltb"><button type="button" class="ltx"></button><span></span><button type="button" class="b ltp"></button><button type="button" class="b pri ltf"></button></div></div>';
+  document.body.appendChild(b);LNT.box=b;
+  b.querySelector('.ltf').addEventListener('click',()=>lnTGo(1));b.querySelector('.ltp').addEventListener('click',()=>lnTGo(-1));b.querySelector('.ltx').addEventListener('click',()=>lnTEnd());
+  addEventListener('keydown',e=>{if(!LNT.on)return;if(e.key==='Escape'){e.preventDefault();lnTEnd()}},true);
+  addEventListener('resize',()=>{if(LNT.on)lnTLay()});addEventListener('scroll',()=>{if(LNT.on){cancelAnimationFrame(LNT.raf);LNT.raf=requestAnimationFrame(lnTLay)}},true)}
+ LNT.box.hidden=false;document.documentElement.classList.add('lnt-on');lnTInert(true);lnTShow(true)}
+function lnTGo(d){let i=LNT.i+d;while(i>0&&i<LNT.steps.length-1&&LNT.steps[i].sel&&!lnTEl(LNT.steps[i]))i+=d;if(i<0)i=0;if(i>=LNT.steps.length){lnTEnd();return}LNT.i=i;lnTShow(true)}
+function lnTEnd(){LNT.on=false;if(LNT.box)LNT.box.hidden=true;document.documentElement.classList.remove('lnt-on');lnTInert(false);try{localStorage.setItem('ln-tour','1')}catch(e){}
+ const q=document.getElementById('lnTourB');if(q)q.focus()}
+function lnTShow(scroll){const st=LNT.steps[LNT.i],L=lnTL(),f=lnTEl(st),b=LNT.box,c=b.querySelector('.ltc'),n=LNT.steps.length,last=LNT.i===n-1;
+ c.querySelector('h2').textContent=st.t[L];c.querySelector('.ltd').textContent=(f&&f.alt&&st.da?st.da:st.d)[L];c.querySelector('.ltn').textContent=L?`Step ${LNT.i+1} of ${n}`:`${LNT.i+1} من ${n}`;
+ const fb=c.querySelector('.ltf'),pb=c.querySelector('.ltp'),xb=c.querySelector('.ltx');fb.textContent=last?(L?"Let's start":'يلا نبدأ'):(L?'Next':'التالي');pb.textContent=L?'Back':'السابق';pb.hidden=LNT.i===0;xb.textContent=L?'Skip tour':'تخطي الجولة';xb.hidden=last;
+ c.lang=L?'en':'ar';c.dir=L?'ltr':'rtl';
+ if(f&&scroll&&getComputedStyle(f.el).position!=='fixed'&&!f.el.closest('header.top')){const r=f.el.getBoundingClientRect(),hh=lnTHdr();if(r.top<hh+10||r.bottom>innerHeight-20){const y=st.top||r.height>innerHeight*.6?scrollY+r.top-hh-14:scrollY+r.top+r.height/2-(innerHeight+hh)/2;scrollTo({top:Math.max(0,y),behavior:'instant'})}}
+ lnTLay();try{c.focus({preventScroll:true})}catch(e){}}
+// الشريط اللي فوق ثابت وقت التمرير، فالإضاءة والتمرير يحسبون حسابه.
+function lnTHdr(){const h=document.querySelector('#app header.top');if(!h)return 0;const r=h.getBoundingClientRect();return r.bottom>0&&r.top<=1?r.bottom:0}
+function lnTLay(){if(!LNT.on||!LNT.box)return;const st=LNT.steps[LNT.i],f=lnTEl(st),s=LNT.box.querySelector('.lts'),c=LNT.box.querySelector('.ltc');let r=null;
+ if(f){const q=f.el.getBoundingClientRect(),p=6,top=Math.max(f.el.closest('header.top')?4:lnTHdr()+4,q.top-p),bot=Math.min(innerHeight-4,q.bottom+p,st.maxh?top+st.maxh:1e9);r={left:q.left-p,top,width:q.width+2*p,height:Math.max(24,bot-top)};r.right=r.left+r.width;r.bottom=r.top+r.height;
+  Object.assign(s.style,{left:r.left+'px',top:r.top+'px',width:r.width+'px',height:r.height+'px'});s.hidden=false;LNT.box.classList.remove('ltc0')}else{s.hidden=true;LNT.box.classList.add('ltc0')}
+ const w=Math.min(360,innerWidth-16);c.style.width=w+'px';const ps=lnTPos(r,w,c.offsetHeight,innerWidth,innerHeight);c.style.left=ps.left+'px';c.style.top=ps.top+'px';c.dataset.side=ps.side}
+A.tourGo=()=>{setTimeout(lnTStart,0)};
+// زر «الجولة» في الشريط اللي فوق بصفحة «المنشأة»، بعد زر اللغة؛ ينبني من جديد مع كل عرض لأن الشريط ينرسم من جديد.
+function lnTBtn(){if(!HR_PG)return;const tr=document.querySelector('#app header.top .tr');if(!tr||tr.querySelector('#lnTourB'))return;const b=document.createElement('button');b.type='button';b.id='lnTourB';b.className='ln-top ln-tq';b.setAttribute('data-a','tourGo');b.setAttribute('data-ln-keep','');
+ const L=lnTL();b.innerHTML=ic('hHelp')+'<span>'+(L?'Tour':'الجولة')+'</span>';b.title=L?'Replay the intro tour':'إعادة الجولة التعريفية';b.setAttribute('aria-label',b.title);const lb=tr.querySelector('#lnLang');if(lb)lb.after(b);else tr.insertBefore(b,tr.firstElementChild)}
+const _r48=render;render=function(){const r=_r48.apply(this,arguments);try{lnTBtn();if(LNT.on)requestAnimationFrame(lnTLay)}catch(e){}return r};
+// تنتظر لين يرد الحفظ في الحساب (q47) أو تنقفل أي نافذة مفتوحة، عشان ما تطلع فوق سؤال «وين تكمل؟».
+let LNT_AUTO=0;function lnTAutoTry(){if(!lnTAuto()||LNT.on)return;const ov=document.getElementById('ov'),busy=(ov&&!ov.hidden)||(typeof LNC!=='undefined'&&LNC.st==='wait');if(busy){if(LNT_AUTO++<15)setTimeout(lnTAutoTry,800);return}if(document.querySelector('#app .hxlist'))lnTStart()}
+setTimeout(lnTAutoTry,900);
+document.head.insertAdjacentHTML('beforeend',`<style id="q48css">#lnTour{position:fixed;inset:0;z-index:9000}#lnTour[hidden]{display:none}
+#lnTour .lts{position:fixed;border-radius:14px;box-shadow:0 0 0 3px #ffbf47,0 0 0 9999px rgba(15,23,42,.58);transition:left .2s,top .2s,width .2s,height .2s;pointer-events:none}
+#lnTour.ltc0{background:rgba(15,23,42,.58)}
+#lnTour .ltc{position:fixed;background:#fff;color:#1e1b2e;border-radius:16px;padding:16px 18px 14px;box-shadow:0 24px 48px -20px rgba(0,0,0,.55);outline:none;font-size:14.5px;line-height:1.65}
+#lnTour .ltn{margin:0 0 2px;color:#5f5b70;font-size:12.5px;font-weight:600}#lnTour h2{margin:0 0 6px;font-size:17px;color:#1b2456}#lnTour .ltd{margin:0 0 14px}
+#lnTour .ltb{display:flex;align-items:center;gap:8px}#lnTour .ltb span{flex:1}#lnTour .ltb .b[hidden],#lnTour .ltx[hidden]{display:none}
+#lnTour .ltx{background:none;border:0;padding:6px 2px;color:#4338ca;font:inherit;font-size:13.5px;font-weight:600;cursor:pointer;text-decoration:underline}
+#lnTour .ltc button:focus-visible{outline:3px solid #ffbf47;outline-offset:2px}
+@media(max-width:600px){.top .ln-tq{padding:0 9px}.top .ln-tq span{display:none}}
+@media print{#lnTour,.ln-tq{display:none!important}}</style>`);
+const _st48=selftest2;selftest2=function(o,T){_st48(o,T);const r={};try{
+ r.steps=LNT_STEPS.length>=8&&LNT_STEPS.every(s=>s.t.length===2&&s.d.length===2&&s.t.every(x=>x&&x.length>1)&&s.d.every(x=>x.length>20))&&!LNT_STEPS[0].sel&&!LNT_STEPS[LNT_STEPS.length-1].sel;
+ const P=[lnTPos({left:100,top:100,right:300,bottom:140,width:200,height:40},360,200,1280,800),lnTPos({left:10,top:700,right:60,bottom:740,width:50,height:40},360,200,1280,800),lnTPos({left:1200,top:300,right:1270,bottom:340,width:70,height:40},300,200,390,844),lnTPos({left:0,top:0,right:390,bottom:844,width:390,height:844},300,200,390,844),lnTPos(null,360,200,1280,800)];
+ r.pos=P[0].side==='b'&&P[1].side==='t'&&P[3].side==='i'&&P[4].side==='c'&&P.every((p,i)=>p.left>=8&&p.top>=8&&p.left+([360,360,300,300,360][i])<=[1280,1280,390,390,1280][i]-7);
+ r.auto=!lnTAuto();r.act=typeof A.tourGo==='function'&&IP.hHelp.length>10}catch(e){r.err=e.message}o.tour=r};
