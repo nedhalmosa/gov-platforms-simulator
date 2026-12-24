@@ -5516,3 +5516,96 @@ const _st48=selftest2;selftest2=function(o,T){_st48(o,T);const r={};try{
  const P=[lnTPos({left:100,top:100,right:300,bottom:140,width:200,height:40},360,200,1280,800),lnTPos({left:10,top:700,right:60,bottom:740,width:50,height:40},360,200,1280,800),lnTPos({left:1200,top:300,right:1270,bottom:340,width:70,height:40},300,200,390,844),lnTPos({left:0,top:0,right:390,bottom:844,width:390,height:844},300,200,390,844),lnTPos(null,360,200,1280,800)];
  r.pos=P[0].side==='b'&&P[1].side==='t'&&P[3].side==='i'&&P[4].side==='c'&&P.every((p,i)=>p.left>=8&&p.top>=8&&p.left+([360,360,300,300,360][i])<=[1280,1280,390,390,1280][i]-7);
  r.auto=!lnTAuto();r.act=typeof A.tourGo==='function'&&IP.hHelp.length>10}catch(e){r.err=e.message}o.tour=r};
+
+// q49.js (2026-12-24): سجل القيم الرسمية + «آخر تحقق» في كل صفحة (طلب نضال: الدقة مع الوقت).
+// البيانات بين /*VALS*/ و/*END*/ بصيغة JSON، وbuild_linked.py يطلعها كملف values.json للمستودع (المراجعة المجدولة كل 3 شهور تقراه).
+// t: o رسمي (من المصدر الرسمي، آخر تحقق LNV.at) · t تدريبي (قيمة للتدريب بس) · s في المحاكي (افتراض المحاكي).
+// العرض: تبويب «القيم الرسمية» داخل «المراجع» في المساعد (#lib و LBV='vals'، والرابط المباشر #lib/vals)، وسطر في تذييل كل صفحة.
+const LNV=/*VALS*/{"at":"2026-12","atAr":"ديسمبر 2026","atEn":"December 2026",
+"src":{"qiwa":["قوى","Qiwa","https://qiwa.sa"],"law":["وزارة الموارد البشرية (نظام العمل)","HRSD (Labor Law)","https://hrsd.gov.sa"],"mq":["مقيم","Muqeem","https://muqeem.sa"],"gs":["التأمينات الاجتماعية","GOSI","https://www.gosi.gov.sa"],"md":["مُدد","Mudad","https://mudad.com.sa"],"cc":["الغرفة التجارية","Chamber of Commerce","https://chamber.org.sa"],"mc":["وزارة التجارة","Ministry of Commerce","https://mc.gov.sa"],"bl":["بلدي","Balady","https://balady.gov.sa"],"misa":["وزارة الاستثمار","Ministry of Investment","https://misa.gov.sa"],"sn":["صناعي","Senaei","https://industry.sa"]},
+"groups":[["qiwa","قوى","Qiwa"],["law","نظام العمل","Labor Law"],["mq","مقيم","Muqeem"],["gs","التأمينات الاجتماعية","GOSI"],["md","مُدد","Mudad"],["cc","الغرفة التجارية","Chamber of Commerce"],["bl","بلدي","Balady"],["bz","منصة الأعمال","Business Platform"],["sn","صناعي","Senaei"]],
+"v":[
+["qiwa","qiwa","o","رخصة العمل: الرسم 100 ريال في السنة، والمقابل المالي 700 ريال في الشهر للوافد إذا عدد الوافدين ما يزيد على السعوديين، و800 ريال إذا زاد.","Work permit: 100 SAR a year, plus an expat levy of 700 SAR a month when expats do not outnumber Saudis, and 800 SAR when they do."],
+["qiwa","qiwa","o","مدة رخصة العمل 3 أو 6 أو 9 أو 12 شهر، وتطلع خلال أول 90 يوم من دخول العامل المملكة.","A work permit lasts 3, 6, 9 or 12 months and is issued within the worker's first 90 days in the Kingdom."],
+["qiwa","qiwa","o","التأشيرة الدائمة 2,000 ريال للتأشيرة، وتنخصم من رصيد المنشأة في وزارة الداخلية.","A permanent work visa costs 2,000 SAR per visa, deducted from the establishment's Ministry of Interior balance."],
+["qiwa","qiwa","o","نقل الخدمات: الخطوة الأخيرة عند وزارة الداخلية تاخذ لين 14 يوم.","Transfer of services: the last step at the Ministry of Interior takes up to 14 days."],
+["qiwa","qiwa","o","طلب توثيق العقد ينلغي إذا ما رد الموظف خلال 10 أيام.","A contract documentation request is cancelled if the employee does not respond within 10 days."],
+["qiwa","qiwa","o","الاعتراض على المخالفة خلال 60 يوم من صدورها.","A violation can be appealed within 60 days of its issue."],
+["qiwa","qiwa","o","اللائحة النموذجية لتنظيم العمل للمنشآت اللي فيها 49 موظف أو أقل، وتنعتمد تلقائياً.","The model work regulations are for establishments with 49 employees or fewer and are approved automatically."],
+["qiwa","qiwa","o","شهادة التوطين تحتاج نطاق أخضر منخفض أو أعلى.","The Saudization certificate needs a Low Green band or higher."],
+["qiwa","qiwa","s","صلاحية شهادة التوطين 3 أشهر.","The Saudization certificate is valid for 3 months."],
+["qiwa","qiwa","o","شهادة حماية الأجور في قوى تحتاج التزام 50% أو أكثر خلال آخر 12 شهر.","The wage protection certificate in Qiwa needs 50% compliance or more over the last 12 months."],
+["qiwa","qiwa","o","فترة التأسيس للمنشأة الجديدة 6 أشهر من فتح ملفها في قوى، وفيها تطلب تأشيرات التأسيس.","A new establishment's founding period is 6 months from opening its Qiwa file, and founding visas are requested during it."],
+["qiwa","qiwa","t","رسوم الاشتراك في قوى 2,000 ريال.","The Qiwa subscription fee is 2,000 SAR."],
+["qiwa","qiwa","t","فترة الإشعار عند الاستقالة 30 يوم.","The notice period on resignation is 30 days."],
+["law","law","o","فترة التجربة 90 يوم، وتمتد لين 180 يوم باتفاق مكتوب (المادة 53).","The probation period is 90 days and can be extended to 180 days by written agreement (Article 53)."],
+["law","law","o","ساعات العمل 8 في اليوم و48 في الأسبوع (المادة 98).","Working hours are 8 a day and 48 a week (Article 98)."],
+["law","law","o","مكافأة نهاية الخدمة: نصف أجر شهر عن كل سنة من أول 5 سنوات، وأجر شهر عن كل سنة بعدها (المادة 84).","End-of-service award: half a month's wage for each of the first 5 years, and a full month's wage for each year after (Article 84)."],
+["law","law","o","إذا ما انصرف أجر العامل 3 أشهر متتالية، يحق له ينقل خدماته بدون موافقة صاحب العمل.","If a worker's wage is unpaid for 3 consecutive months, the worker may transfer services without the employer's approval."],
+["law","md","o","عقد العمل الموثق سند تنفيذي: إذا ما انصرف الأجر كامل يقدر العامل ينفذه بعد 30 يوم من استحقاقه، وإذا انصرف جزء منه بعد 90 يوم.","A documented employment contract is an enforceable instrument: if the wage is unpaid the worker can enforce it 30 days after it is due, or 90 days after if part was paid."],
+["mq","mq","o","رسم الإقامة 650 ريال في السنة، والتجديد 3 أو 6 أو 9 أشهر بنسبته: 163 و325 و488 ريال.","The iqama fee is 650 SAR a year; renewing for 3, 6 or 9 months costs a pro-rated 163, 325 or 488 SAR."],
+["mq","mq","o","الإقامة تطلع خلال 90 يوم من دخول العامل، وبعدها غرامة 500 ريال.","The iqama must be issued within 90 days of the worker's entry, after which there is a 500 SAR fine."],
+["mq","mq","o","غرامة تأخير تجديد الإقامة تبدأ بعد 3 أيام من انتهائها: 500 ريال أول مرة، و1,000 ريال إذا تكرر.","The late iqama renewal fine starts 3 days after expiry: 500 SAR the first time and 1,000 SAR if repeated."],
+["mq","mq","o","الخروج والعودة: المفردة 200 ريال لشهرين و100 لكل شهر زيادة، والمتعددة 500 ريال لـ3 أشهر و200 لكل شهر زيادة، وتحتاج جواز صالح أكثر من 90 يوم.","Exit and re-entry: single 200 SAR for two months plus 100 per extra month; multiple 500 SAR for 3 months plus 200 per extra month; the passport must be valid for more than 90 days."],
+["mq","mq","o","الخروج النهائي بدون رسوم، وصلاحيته 60 يوم، وإلغاؤه بعدها 1,000 ريال.","Final exit has no fee and is valid for 60 days; cancelling it after that costs 1,000 SAR."],
+["mq","mq","o","الخروج النهائي خلال فترة التجربة للمقيم اللي ما كمّل 90 يوم من دخوله.","Final exit during probation is for a resident who has not completed 90 days since entry."],
+["mq","mq","o","باقات مقيم للمنشأة اللي عندها من 0 إلى 9 مقيمين: أساسي 1,100، ومطور 1,210، واحترافي 1,485 ريال، والمستخدم الإضافي 150 ريال.","Muqeem packages for 0 to 9 residents: Basic 1,100, Advanced 1,210 and Professional 1,485 SAR; an extra user is 150 SAR."],
+["mq","mq","o","نقاط مقيم: كل 5 نقاط بريال. تمديد الخروج والعودة 450 نقطة، وتحديث الجواز 300، والخروج النهائي خلال التجربة 300، وبلاغ فقدان الإقامة 150، وطباعة الإقامة 75 (150 مع التوصيل)، والاسم المترجم 125، وإسقاط مقيم 350، والتقارير 125.","Muqeem points: 5 points per riyal. Extending exit and re-entry 450 points, passport update 300, final exit during probation 300, lost iqama report 150, iqama printing 75 (150 with delivery), translated name 125, dropping a resident 350, reports 125."],
+["gs","gs","o","السعودي المسجل قبل 3 يوليو 2024: 9.75% على الموظف، و11.75% على صاحب العمل.","A Saudi registered before 3 July 2024: 9.75% on the employee and 11.75% on the employer."],
+["gs","gs","o","السعودي المشترك الجديد: المعاشات 10% على كل طرف من يوليو 2026، وتزيد 0.5% كل يوليو لين 11% في 2028، وفوقها ساند 0.75% لكل طرف، و2% أخطار مهنية على صاحب العمل.","A newly registered Saudi: pensions 10% on each party from July 2026, rising 0.5% every July to 11% in 2028, plus SANED 0.75% on each party and 2% occupational hazards on the employer."],
+["gs","gs","o","غير السعودي: 2% أخطار مهنية على صاحب العمل بس.","A non-Saudi: 2% occupational hazards on the employer only."],
+["gs","gs","o","الأجر الخاضع للاشتراك: الأساسي والسكن والعمولات، والحد الأعلى 45,000 ريال.","Contributory wage: basic, housing and commissions, capped at 45,000 SAR."],
+["gs","gs","o","الاشتراكات تنسدد قبل يوم 15 من الشهر اللي بعده، وغرامة التأخير 2% عن كل شهر أو جزء منه.","Contributions are due before the 15th of the following month; the late fine is 2% for each month or part of a month."],
+["gs","gs","o","تسجيل المشترك قبل منتصف الشهر اللي بعد التحاقه، واستبعاده قبل نهاية شهر خروجه.","Register a contributor by the middle of the month after joining, and exclude them by the end of the month they leave."],
+["gs","gs","o","إصابة العمل: المصاب يبلّغ صاحب العمل خلال 7 أيام، وصاحب العمل يبلّغ التأمينات خلال 3 أيام من علمه.","Work injury: the injured worker tells the employer within 7 days, and the employer reports it to GOSI within 3 days of knowing."],
+["gs","gs","o","تقسيط المديونية إذا وصلت 6,000 ريال أو أكثر.","Debt can be paid in instalments once it reaches 6,000 SAR or more."],
+["gs","gs","o","تاريخ الالتحاق ما يتعدل بعد 24 شهر، والإضافة بأثر رجعي لين 24 شهر قبل الطلب.","The joining date cannot be changed after 24 months, and backdated additions go back at most 24 months before the request."],
+["gs","gs","o","إعفاء غرامات التأخير: السداد خلال 7 أيام عمل من اعتماد الطلب، وإلا ينلغي الإعفاء.","Late fine waiver: payment within 7 working days of approval, or the waiver is cancelled."],
+["md","md","o","الأجر يستحق أول يوم من كل شهر ميلادي، وملف حماية الأجور يترفع خلال 30 يوم من الاستحقاق.","Wages are due on the first day of each Gregorian month, and the wage protection file is uploaded within 30 days of that date."],
+["md","md","o","التبرير اللي يوصل للعامل: إذا ما رد خلال 3 أيام، النظام يعالجه تلقائياً.","A justification sent to the worker is processed automatically if the worker does not respond within 3 days."],
+["md","md","o","الباقة الأساسية مجانية، والممتازة سنوية شامل الضريبة 15%: 460 ريال (0 إلى 9 موظفين)، و575 (10 إلى 29)، و690 (30 إلى 59)، و805 (60 إلى 99)، و920 (100 إلى 1000).","The basic package is free; the premium package is yearly, VAT 15% included: 460 SAR (0 to 9 employees), 575 (10 to 29), 690 (30 to 59), 805 (60 to 99) and 920 (100 to 1000)."],
+["md","md","o","تحويل الرواتب برسوم رمزية 3 ريال، في الباقة الممتازة.","Salary transfers cost a token 3 SAR, in the premium package."],
+["md","md","o","مستويات الالتزام: الأزرق (الافتراضي)، والذهبي بعد 6 أشهر التزام متتالية، والماسي بعد 12 شهر؛ وقيمة النقاط لكل ريال 3 و4 و5.","Compliance levels: Blue (default), Gold after 6 consecutive compliant months, Diamond after 12; points per riyal are 3, 4 and 5."],
+["md","md","o","شهادة الالتزام: معدل 70% أو أكثر خلال 12 شهر، أو 50% للمنشأة الحديثة.","Compliance certificate: a rate of 70% or more over 12 months, or 50% for a new establishment."],
+["md","md","t","نسبة الالتزام المطلوبة عشان الشهر ينحسب ملتزم 80%.","The compliance rate required for a month to count as compliant is 80%."],
+["md","md","s","رسوم تحويل الرواتب تنخصم من نقاط مُدد، والريال بـ3 نقاط.","Salary transfer fees are deducted from Mudad points, at 3 points per riyal."],
+["cc","cc","o","تصديق المستند 35 ريال من البوابة الرقمية، و40 ريال من الفروع ومراكز الخدمات.","Document attestation is 35 SAR on the digital portal and 40 SAR at branches and service centres."],
+["cc","mc","o","السجل التجاري الجديد معفى من رسوم الاشتراك 3 سنوات، وفي السنة الرابعة والخامسة رسوم مخفضة: 500 ريال للمؤسسات، و200 ريال للشركات اللي رأس مالها أقل من 375 ألف ريال وعمالها 5 أو أقل.","A new commercial registration is exempt from subscription fees for 3 years; in years 4 and 5 the fees are reduced: 500 SAR for sole establishments, and 200 SAR for companies with capital under 375,000 SAR and 5 workers or fewer."],
+["cc","cc","o","المسابقة التجارية: الطلب قبل البداية بـ30 يوم على الأقل، والمدة ما تتجاوز 60 يوم، ومسابقتين بالكثير في السنة، والمراجعة خلال 7 أيام.","Commercial competition: apply at least 30 days before it starts; it lasts no more than 60 days; at most two a year; review within 7 days."],
+["cc","cc","o","رسوم المسابقة: التصريح 500 ريال، وتصديق التعهد 35 ريال، والسحب 600 ريال في أيام الأسبوع و1,000 ريال في الإجازات الرسمية.","Competition fees: permit 500 SAR, undertaking attestation 35 SAR, and the draw 600 SAR on weekdays and 1,000 SAR on official holidays."],
+["cc","cc","o","شهادة منشأ لإعادة التصدير: التصريح 100 ريال، وتصديق التعهد 35، وتصديق فاتورة البيع 35، و20 ريال لكل دولة إضافية.","Certificate of origin for re-export: permit 100 SAR, undertaking attestation 35, sales invoice attestation 35, and 20 SAR for each extra country."],
+["cc","cc","t","رسوم تجديد الاشتراك 2,000 ريال، وفئة الاشتراك.","The subscription renewal fee of 2,000 SAR, and the subscription category."],
+["bl","bl","t","رسوم الرخصة التجارية: الأكبر بين 1,000 ريال والمساحة × 8.","Commercial license fee: the larger of 1,000 SAR and the area × 8."],
+["bl","bl","t","رسوم الدفاع المدني 300 ريال، والشهادة الصحية 50 ريال، وغرامة تأخير التجديد 1,000 ريال.","Civil Defense fee 300 SAR, health certificate 50 SAR, and late renewal fine 1,000 SAR."],
+["bl","bl","s","الرخصة سنة وحدة، والبلدية تراجع النشاط غير الفوري خلال 3 أيام.","A license lasts one year, and the municipality reviews a non-instant activity within 3 days."],
+["bz","misa","o","تسجيل المستثمر الأجنبي: المراجعة 10 أيام عمل، وبعد القبول تسدد الرسوم خلال 15 يوم عمل.","Foreign investor registration: the review takes 10 working days, and after approval the fee is paid within 15 working days."],
+["bz","misa","t","مبلغ رسوم تسجيل المستثمر.","The investor registration fee amount."],
+["bz","mc","o","الاسم التجاري ينحجز بدون نوع الكيان، والمنشأة لها سجل تجاري واحد (نظام السجل التجاري ونظام الأسماء التجارية من 3 أبريل 2025).","A trade name is reserved without the entity type, and an establishment has one commercial registration (Commercial Register and Trade Names laws, from 3 April 2025)."],
+["bz","mc","o","السجل التجاري يتأكد سنوياً بدل التجديد.","The commercial registration is confirmed yearly instead of renewed."],
+["sn","sn","o","الترخيص الصناعي على 3 مراحل: التأسيس (مجاني)، ثم الإنشاء (عقد الإيجار وشهادة الامتثال البيئي للإنشاء)، ثم الإنتاج (شهادة الامتثال للتشغيل وسلامة ورخصة بلدي سارية للمصنع).","The industrial license has 3 stages: Establishment (free), then Construction (lease contract and environmental compliance certificate for construction), then Production (operating compliance certificate, Salama and a valid Balady factory license)."],
+["sn","sn","o","صلاحية الترخيص الصناعي 5 سنوات.","The industrial license is valid for 5 years."]
+]}/*END*/;
+const LNV_TY={o:['رسمي','Official'],t:['تدريبي','Training'],s:['في المحاكي','In the simulator']};
+function lnVFoot(){const L=EN_FULL?1:0;return `<span class="lnvf" data-ln-keep><span>${L?'Fees and rules last checked: '+LNV.atEn:'آخر تحقق من الرسوم والأنظمة: '+LNV.atAr}</span><span> · </span><a href="#lib/vals">${L?'Official values':'القيم الرسمية'}</a></span>`}
+function lnVView(){const L=EN_FULL?1:0,ty=k=>`<span class="lnvt ${k}">${LNV_TY[k][L]}</span>`,host=u=>u.replace(/^https?:\/\/(www\.)?/,'');
+ const head=`<section class="card lnvh"><h2>${L?'Official values':'القيم الرسمية'}</h2><p><b>${L?'Last checked: '+LNV.atEn+'.':'آخر تحقق: '+LNV.atAr+'.'}</b> ${L?'These are all the fees, rates and periods the simulator uses, each with its official source. Rules and fees change, so check the source before any real transaction.':'هذي كل الرسوم والنسب والمدد اللي يستخدمها المحاكي، ومع كل وحدة مصدرها الرسمي. الأنظمة والرسوم تتغير، فقبل أي معاملة حقيقية تأكد من المصدر.'}</p>
+ <p class="lnvk">${ty('o')}<span>${L?'from the official source':'من المصدر الرسمي'}</span>${ty('t')}<span>${L?'a value for training only':'قيمة للتدريب بس'}</span>${ty('s')}<span>${L?'an assumption of the simulator':'افتراض المحاكي'}</span></p></section>`;
+ const g=LNV.groups.map(([k,ar,en])=>{const R=LNV.v.filter(x=>x[0]===k);if(!R.length)return '';
+  return `<section class="card lnvg"><h3>${L?en:ar}</h3><ul class="lnvl">${R.map(x=>{const s=LNV.src[x[1]];return `<li>${ty(x[2])}<span class="lnvx">${esc(L?x[4]:x[3])}</span>${x[2]==='o'?`<a class="lnvs" href="${s[2]}" target="_blank" rel="noopener noreferrer">${esc(L?s[1]:s[0])} · <bdi>${host(s[2])}</bdi></a>`:''}</li>`}).join('')}</ul></section>`}).join('');
+ return `<div class="lnvw" data-ln-keep lang="${L?'en':'ar'}">${head}${g}</div>`}
+const _q49LV=A.libV;A.libV=x=>{if(x==='vals'){LBV='vals';return}_q49LV(x)};
+const _q49L=vLib2;vLib2=function(){const tab=`<button role="tab" data-a="libV" data-x="vals" class="${LBV==='vals'?'on':''}" aria-selected="${LBV==='vals'}">القيم الرسمية</button>`;
+ if(LBV==='vals')return lnVTab(lbShell(lnVView()).replace(/<button[^>]*data-x="ask"[^>]*>[\s\S]*?<\/button>/,''),tab); // نفس q27: بدون «اسأل المكتبة»
+ return lnVTab(_q49L(),tab)};
+function lnVTab(h,tab){const i=h.indexOf('data-x="train"');if(i<0)return h;const j=h.indexOf('</button>',i);return j<0?h:h.slice(0,j+9)+tab+h.slice(j+9)}
+const _r49=render;render=function(){if(location.hash==='#lib/vals')LBV='vals';const r=_r49.apply(this,arguments);try{const f=document.querySelector('#app .foot');if(f&&!f.querySelector('.lnvf'))f.insertAdjacentHTML('beforeend',' '+lnVFoot())}catch(e){}return r};
+document.head.insertAdjacentHTML('beforeend',`<style id="q49css">.lnvf{white-space:nowrap}.lnvf a{font-weight:600}
+.lnvw .lnvh h2{margin:0 0 6px}.lnvw .lnvk{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin:8px 0 0;font-size:13px;color:#4b4760}
+.lnvt{display:inline-block;flex:none;border-radius:999px;padding:1px 9px;font-size:12px;font-weight:700;white-space:nowrap}.lnvt.o{background:#e7f5ec;color:#1e6b3a}.lnvt.t{background:#fff4e0;color:#8a4b00}.lnvt.s{background:#eceef4;color:#3f4659}
+.lnvg h3{margin:0 0 8px}.lnvl{list-style:none;margin:0;padding:0}.lnvl li{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px;padding:9px 0;border-bottom:1px solid #eef0f6}.lnvl li:last-child{border-bottom:0}
+.lnvx{flex:1 1 280px;line-height:1.6}.lnvs{font-size:12.5px;color:#3730a3;white-space:nowrap}</style>`);
+const _st49=selftest2;selftest2=function(o,T){_st49(o,T);const r={};try{
+ r.data=LNV.v.length>=50&&LNV.v.every(x=>x.length===5&&LNV.groups.some(g=>g[0]===x[0])&&LNV.src[x[1]]&&'ots'.includes(x[2])&&x[3].length>15&&x[4].length>15&&!/[\u0621-\u064a]/.test(x[4]))&&Object.values(LNV.src).every(s=>/^https:\/\//.test(s[2]))&&/^\d{4}-\d{2}$/.test(LNV.at);
+ const sv=LBV;LBV='vals';const h=vLib2();LBV=sv;const t=vLib2();
+ r.view=!h.includes('data-x="ask"')&&h.includes('class="lnvw"')&&(h.match(/class="card lnvg"/g)||[]).length===LNV.groups.length&&(h.match(/<li><span class="lnvt/g)||[]).length===LNV.v.length&&h.includes('data-x="vals" class="on"');
+ r.tab=t.includes('data-x="vals"')&&!t.includes('class="lnvw"');r.foot=lnVFoot().includes('#lib/vals')&&lnVFoot().includes(EN_FULL?LNV.atEn:LNV.atAr)}catch(e){r.err=e.message}o.vals=r};
