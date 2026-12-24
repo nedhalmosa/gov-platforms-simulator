@@ -2362,7 +2362,7 @@ function hrSh(v,mc){const x=route().split('/')[1]||'home',u=hrMe(),on=n=>x===n||
  return `<header class="top"><button class="mb hxmb" data-a="hrNav" aria-label="إظهار القائمة وإخفاؤها" aria-expanded="${innerWidth>900?!rail:NAVOPEN}">${ic('menu')}</button><a class="brand" href="#h/home"><span class="logo">${ic('building')}</span><span><b>نظام المنشأة</b><small>محاكاة، بيئة تدريب</small></span></a>
  <div class="tr"><span class="who">${hrAvN(u.name,HR_TONES[0],'sm')}<span class="wn"><b>${esc(u.name)}</b><small>${esc(u.role)}</small></span></span></div></header>${TAPE}
  <div class="lay"><nav class="side${NAVOPEN?' open':''}" aria-label="القائمة الرئيسية">${it('#h/home','المنشأة','gauge',na,on('home'))}${it('#h/emps','الموظفين','users',0,on('emps'))}${it('#h/org','الهيكل التنظيمي','hOrg',0,on('org'))}
- <p class="hxg"></p>${it('platforms.html','المنصات الحكومية','grid')}${it('#ai','المساعد','search')}</nav>${NAVOPEN?'<div class="scrim" data-a="hrNav"></div>':''}
+ <p class="hxg"></p>${it('platforms.html','المنصات الحكومية','grid')}</nav>${NAVOPEN?'<div class="scrim" data-a="hrNav"></div>':''}
  <main id="mn"${mc?` class="${mc}"`:''}>${v}<p class="foot">محاكاة تعليمية ببيانات وهمية. نظام داخلي تدريبي غير تابع لأي جهة حكومية. الأرقام المكتوب عندها «تدريبي» مو رسمية.</p></main></div>
  <button class="trb" data-a="tr" aria-expanded="${TROPEN}">تلميحات</button>${vTrain()}`}
 const hrUsers=()=>{const L=[{id:'u-hr1',name:'أنت (المتدرب)',role:'أخصائي موارد بشرية وشؤون إدارية'}],k=S.acc!=='b'&&E('1000000201');if(k&&!k.left)L.push({id:'u-hr2',name:k.name,role:'مدير الموارد البشرية',eid:k.id});return L};
@@ -2686,7 +2686,7 @@ html[dir=ltr] .hxav.dual .har,html[dir=ltr] .pi .har{display:none}html[dir=ltr] 
 #app.hrx .hxtools summary::-webkit-details-marker{display:none}
 #app.hrx .hxtools summary svg.i{transition:transform .15s;color:var(--pri)}#app.hrx .hxtools[open] summary svg.i{transform:rotate(180deg)}
 #app.hrx .hxtin{margin-top:12px}
-body:has(#app.hrx) #lnk{display:none!important}body:has(#app.hrx) #lnLang{left:128px!important}
+body:has(#app.hrx) #lnk{display:none!important}
 #app.hrx .hxlog{list-style:none;margin:0;padding:0}#app.hrx .hxlog li{display:flex;gap:14px;align-items:baseline;padding:9px 0;border-bottom:1px solid #eef0f6}#app.hrx .hxlog li:last-child{border-bottom:0}
 #app.hrx .hxd{flex:none;min-width:86px;color:var(--mut);font-size:12.5px;font-variant-numeric:tabular-nums}
 #app.hrx .hxmore{display:block;margin:12px auto 0}
@@ -2724,7 +2724,7 @@ const _stH42=selftest2;selftest2=function(o,T){_stH42(o,T);const r={},S0=S,F0=JS
  T('hr.home',HV.home);T('hr.emps',()=>HV.emps());T('hr.empsD',()=>HV.emps('mnt'));T('hr.org',HV.org);T('hr.sh',()=>hrSh('x'.repeat(40)));
  const HO=HV.home(),SH=hrSh('x'.repeat(40)),EM=HV.emps(),IT=rvItems();
  r.home=HO.includes('<h1>المنشأة</h1>')&&(HO.match(/data-a="hrKF" data-x=/g)||[]).length>=5&&(HO.match(/<li class="lv-/g)||[]).length===(IT.length>12?10:IT.length)&&HO.includes('آخر ما تم')&&HO.includes('سجل التقدم')&&HO.includes('data-a="hrAcc"')&&!/وش أسوي الحين|المؤشرات الحيوية|البنود حسب المنصة|<header/.test(HO);
- const SHN=SH.slice(0,SH.indexOf('<main'));r.nav=['#h/home','#h/emps','#h/org','platforms.html','#ai'].every(x=>SHN.includes(x))&&!/#h\/doc|#h\/train|data-a="logout"|مراجعة/.test(SHN)&&SHN.includes('data-a="hrNav"');
+ const SHN=SH.slice(0,SH.indexOf('<main'));r.nav=['#h/home','#h/emps','#h/org','platforms.html'].every(x=>SHN.includes(x))&&!/#ai|#h\/doc|#h\/train|data-a="logout"|مراجعة/.test(SHN)&&SHN.includes('data-a="hrNav"');
  HRV={lv:'',pl:'md',who:'',m:0,all:1};const H1=HV.home();HRV={lv:'',pl:'',who:'',m:1,all:0};const H2=HV.home();HRV={lv:'',pl:'',who:'',m:0,all:1};const H3=HV.home();HRV={lv:'',pl:'',who:'',m:0,all:0};
  r.filt=(H1.match(/<li class="lv-/g)||[]).length===IT.filter(x=>rvPl(x.r)==='md').length&&(H2.match(/<li class="lv-a">/g)||[]).length===rvMoney().L.length&&(H3.match(/<li class="lv-/g)||[]).length===IT.length;
  r.emps=EM.includes('class="hxst"')&&(EM.match(/class="hxpr"/g)||[]).length===3&&EM.includes('hxdist');
@@ -3329,7 +3329,7 @@ const _q21st=selftest2;selftest2=function(o,T){_q21st(o,T);const S0=S,r={},go=f=
   r.rel=LIB.every(i=>i.r.every(x=>LN_FILES[x[0]]&&LIB_PN[x[0]]&&libRouteOk(x[0],x[1])))&&LIB.filter(i=>i.r.length).length===7;
   const h=vLib();r.html=LIB.every(i=>h.includes(esc(i.t)))&&h.includes('class="tape"')&&h.includes('محاكاة')&&(h.match(/data-lg=/g)||[]).length===11;
   A.libK('n');r.tabN=(vLib().match(/class="sv libi"/g)||[]).length===2;A.libK('l');r.tabL=(vLib().match(/class="sv libi"/g)||[]).length===16;A.libK('zz');r.tabAll=LIBK==='all';
-  r.menu=LN_MENU.some(m=>m[0]==='#ai')&&BNAV.some(n=>n[0]==='ai'); // من 2026-12-17 المكتبة داخل المساعد (q27)S.auth={acct:'biz',uid:'1000000902'};r.shell=shell('<p>x</p>').includes('href="#ai"');
+  r.menu=LN_MENU.some(m=>m[0]==='#ai'); // من 2026-12-24 المساعد زر عائم (q45) مو في BNAV // من 2026-12-17 المكتبة داخل المساعد (q27)S.auth={acct:'biz',uid:'1000000902'};r.shell=shell('<p>x</p>').includes('<p>x</p>');
   r.go=libGoNext('qiwa#svc/contracts','qiwa','#home',true)==='go'&&libGoNext('qiwa#svc/contracts','qiwa','#svc/contracts',true)==='clear'&&libGoNext('qiwa#svc/contracts','qiwa','#login',false)===''
    &&libGoNext('mq#m/res','qiwa','#home',true)==='clear'&&libGoNext('cc#c/x','cc','#c/est',true)===''&&libGoNext('md#d/pay','md','#d/home',true)==='go'&&libGoNext(null,'qiwa','#home',true)==='';
   r.href=libHref(window.LN_PL,'x')==='#x'&&/\.html#y$/.test(libHref(window.LN_PL==='mq'?'qiwa':'mq','y'))});
@@ -5312,3 +5312,35 @@ const hrRvTo=()=>HR_PG?'#h/home':'index.html#h/home';
 (()=>{const nv=document.querySelector('#lnk nav'),a=nv&&nv.querySelector('a[href="#rv"]');if(!a)return;a.textContent='المنشأة';const p=nv.querySelector('p');p?p.after(a):nv.prepend(a)})();
 const _rQ43=render;render=function(){if(/^#rv(\/|$)/.test(location.hash)&&!(typeof ST!=='undefined'&&ST)){location.replace(hrRvTo());return}return _rQ43.apply(this,arguments)};
 const _stQ43=selftest2;selftest2=function(o,T){_stQ43(o,T);const r={};try{r.to=hrRvTo()===(HR_PG?'#h/home':'index.html#h/home');r.menu=LN_MENU[0][0]==='#rv'&&LN_MENU[0][1]==='المنشأة'&&LN_MENU.some(m=>m[0]==='platforms.html')&&!LN_MENU.some(m=>/^(index|hr)\.html/.test(m[0]));r.pill=(()=>{const a=document.querySelector('#lnk nav a[href="#rv"]');return !a||(a.firstChild&&a.firstChild.textContent==='المنشأة')})();r.hv=typeof HV.home==='function'&&!HV.doc&&!HV.train&&!HV.rv&&!HV.alerts&&LN_FILES.hr==='index.html'}catch(e){r.err=e.message}o.hrm=r};
+
+// q45.js (2026-12-24): زر «المساعد» العائم جنب «تلميحات» تحت، في كل الصفحات (طلب نضال: «حط المساعد كزر عائم جمب التلميحات في الاسفل»).
+// انشال «المساعد» من القائمة الجانبية في المنشأة (q42)، ومن قائمة «المنصات» العائمة، ومن قائمة قوى الجانبية (BNAV).
+// LN_MENU يبقى فيه #ai لأن اختبارات q23 وq27 تعتمد عليه، بس ما ينعرض في أي قائمة.
+// lnFab() بعد كل render وكل ما تغيّر مقاس زر (ResizeObserver، مثلاً بعد الترجمة): يرص الأزرار العائمة ورا «تلميحات» (المساعد، ثم «المنصات»، ثم English)، وإذا ما كفّت الشاشة يصير المساعد أيقونة بس.
+// المسافة في متغير --fx مو left/right مباشرة: q31 يقلب left/right في الستايل المكتوب على العنصر وفي ملفات CSS، فالقاعدة left:var(--fx) تنقلب لحالها right:var(--fx) في الإنجليزي.
+(()=>{const i=BNAV.findIndex(n=>n[0]==='ai');if(i>=0)BNAV.splice(i,1);const a=document.querySelector('#lnk nav a[href="#ai"]');if(a)a.remove()})();
+document.head.insertAdjacentHTML('beforeend',`<style id="q45css">.ai-fab{position:fixed;bottom:14px;z-index:60;display:inline-flex;align-items:center;gap:6px;border-radius:999px;padding:9px 15px;font-weight:700;line-height:1.2;text-decoration:none;background:var(--pri,#6b3fb6);color:#fff;border:1px solid rgba(0,0,0,.08);box-shadow:0 2px 8px rgba(0,0,0,.18)}
+.ai-fab:hover{filter:brightness(.9)}.ai-fab:focus-visible{outline:3px solid #ffbf47;outline-offset:2px}.ai-fab svg.i{width:18px;height:18px;flex:none}
+.ai-fab.cmp{padding:9px 10px}.ai-fab.cmp span{display:none}.ai-fab[aria-current=page]{box-shadow:0 0 0 2px #fff,0 0 0 4px var(--pri,#6b3fb6)}
+#lnAi{left:var(--fx,110px)!important;right:auto!important}#lnk{left:var(--fx,128px)!important;right:auto!important}#lnLang{left:var(--fx,244px)!important;right:auto!important}
+#lnk nav a[href="#ai"]{display:none!important}
+@media print{.ai-fab{display:none!important}}</style>`);
+const LN_FRO=typeof ResizeObserver==='function'?new ResizeObserver(()=>{try{lnFab()}catch(e){}}):null;let LN_FT=null;
+const LN_AIF=document.createElement('a');LN_AIF.id='lnAi';LN_AIF.className='ai-fab';LN_AIF.href='#ai';LN_AIF.setAttribute('data-ln-keep','');LN_AIF.innerHTML=ic('search')+'<span></span>';document.body.appendChild(LN_AIF);
+function lnFab(){const f=LN_AIF,en=document.documentElement.dir==='ltr',l=en?'Assistant':'المساعد';
+ const sp=f.querySelector('span');if(sp.textContent!==l){sp.textContent=l;f.setAttribute('aria-label',l);f.title=l;f.lang=en?'en':'ar'}
+ if(/^#ai(\/|$)/.test(location.hash))f.setAttribute('aria-current','page');else f.removeAttribute('aria-current');
+ const vis=el=>!!el&&getComputedStyle(el).display!=='none'&&el.getClientRects().length>0,t=document.querySelector('#app .trb');
+ const K=[f,document.getElementById('lnk'),document.getElementById('lnLang')],L=K.filter(vis);
+ if(LN_FRO){K.forEach(e=>e&&LN_FRO.observe(e));if(t!==LN_FT){if(LN_FT)LN_FRO.unobserve(LN_FT);if(t)LN_FRO.observe(t);LN_FT=t}}
+ const place=cmp=>{f.classList.toggle('cmp',cmp);let x=vis(t)?(en?innerWidth-t.getBoundingClientRect().left:t.getBoundingClientRect().right)+8:14;
+  L.forEach(el=>{el.style.removeProperty('left');el.style.removeProperty('right');el.style.setProperty('--fx',Math.round(x)+'px');x+=el.getBoundingClientRect().width+8});return x};
+ if(place(false)>innerWidth-6)place(true)}
+const _r45=render;render=function(){const r=_r45.apply(this,arguments);try{lnFab()}catch(e){}return r};
+addEventListener('resize',()=>{try{lnFab()}catch(e){}});
+const _st45=selftest2;selftest2=function(o,T){_st45(o,T);const r={};try{lnFab();const f=document.getElementById('lnAi');
+ r.btn=!!f&&f.getAttribute('href')==='#ai'&&!!f.getAttribute('aria-label')&&f.parentElement===document.body;
+ r.menus=!document.querySelector('#lnk nav a[href="#ai"]')&&!BNAV.some(n=>n[0]==='ai')&&LN_MENU.some(m=>m[0]==='#ai');
+ const R=[document.querySelector('#app .trb'),f,document.getElementById('lnk'),document.getElementById('lnLang')].filter(e=>e&&getComputedStyle(e).display!=='none'&&e.getClientRects().length).map(e=>e.getBoundingClientRect());
+ r.gap=R.every((a,i)=>R.every((b,j)=>j<=i||a.right<=b.left+.5||b.right<=a.left+.5||a.bottom<=b.top||b.bottom<=a.top));
+ r.fit=R.every(a=>a.left>=0&&a.right<=innerWidth+.5)}catch(e){r.err=e.message}o.fab=r};
