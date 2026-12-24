@@ -5634,36 +5634,51 @@ const _st50=selftest2;selftest2=function(o,T){_st50(o,T);const r={};try{
  r.pill=[...document.styleSheets].some(s=>{try{return [...s.cssRules].some(c=>c.selectorText==='#lnk'&&/none/.test(c.style.display))}catch(e){return false}})||!!document.getElementById('q50css')}catch(e){r.err=e.message}o.home=r};
 
 // q51.js (2026-12-24): زر «الفيديو التعريفي» في شاشات «المنشأة» جنب زر «الجولة» (طلب نضال).
-// يفتح نافذة فيها الفيديو: intro-ar.mp4 أو intro-en.mp4 حسب لغة الصفحة (ملفات جنب index.html، تنحمل بس لما تنفتح النافذة).
+// الفيديو داخل الصفحة مثل يوتيوب (اختيار نضال): مربع فوق المؤشرات فيه صورة (poster-ar/en.jpg) وزر تشغيل، يشتغل مكانه من أول ضغطة،
+// وفيه فصول بأوقاتها، و«إخفاء» (ln-vid-hide). الزر اللي فوق يرجّع المربع ويشغّله. الملفات intro-ar/en.mp4 جنب index.html.
 // الفيديو نفسه مبني بأدوات tools/film (لقطات من المحاكي + موسيقى أصلية بالكود). النصوص عربي وإنجليزي هنا (data-ln-keep).
 Object.assign(IP,{hPlay:'M8 5.5v13l11-6.5z'});
 document.head.insertAdjacentHTML('beforeend',`<style id="q51css">
-#lnVid{position:fixed;inset:0;z-index:9000;background:rgba(14,9,28,.8);display:flex;align-items:center;justify-content:center;padding:16px}
-#lnVid .vb{width:min(1100px,100%);background:#160f2b;border-radius:14px;overflow:hidden;box-shadow:0 20px 60px rgba(0,0,0,.5)}
-#lnVid .vh{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 12px 10px 16px;color:#fff;font-weight:700;font-size:15px}
-#lnVid video{display:block;width:100%;aspect-ratio:16/9;background:#000}
-#lnVid .vx{flex:none;width:36px;height:36px;border:0;border-radius:999px;background:rgba(255,255,255,.14);color:#fff;font-size:22px;line-height:36px;cursor:pointer}
-#lnVid .vx:focus-visible{outline:3px solid #ffbf47;outline-offset:2px}
+#lnVCard{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:18px;align-items:start;background:#fff;border:1px solid var(--line,#e3e0ea);border-radius:16px;padding:14px;margin:0 0 16px}
+#lnVCard .vp{position:relative;display:block;width:100%;aspect-ratio:16/9;border:0;padding:0;border-radius:12px;overflow:hidden;background:#140d24;cursor:pointer}
+#lnVCard .vp img,#lnVCard video{display:block;width:100%;height:100%;object-fit:cover;border-radius:12px;background:#000}
+#lnVCard .vp .pl{position:absolute;inset:0;margin:auto;width:76px;height:76px;border-radius:50%;background:rgba(20,12,40,.72);display:flex;align-items:center;justify-content:center;box-shadow:0 8px 24px rgba(0,0,0,.35);transition:transform .15s}
+#lnVCard .vp:hover .pl{transform:scale(1.07)}#lnVCard .vp .pl svg{width:34px;height:34px;fill:#fff;stroke:none;margin-left:5px}
+#lnVCard .vp .du{position:absolute;bottom:10px;inset-inline-end:10px;background:rgba(0,0,0,.72);color:#fff;font-size:12.5px;font-weight:700;padding:3px 7px;border-radius:6px;direction:ltr}
+#lnVCard .vp:focus-visible{outline:3px solid #ffbf47;outline-offset:3px}
+#lnVCard .vt{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}#lnVCard h3{margin:2px 0 0;font-size:18px}#lnVCard .vs{margin:6px 0 12px;color:var(--mut,#5f5873);font-size:14px;line-height:1.6}
+#lnVCard .vh{flex:none;display:inline-flex;align-items:center;gap:4px;border:1px solid var(--line,#e3e0ea);background:#fff;border-radius:999px;padding:4px 11px;font-size:13px;cursor:pointer;color:#444}
+#lnVCard .ch{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}#lnVCard .ch button{display:flex;align-items:center;gap:10px;width:100%;text-align:start;border:0;background:#f6f4fb;border-radius:10px;padding:7px 10px;font:inherit;font-size:13.5px;cursor:pointer;color:inherit}
+#lnVCard .ch button:hover{background:#eeeaf8}#lnVCard .ch b{direction:ltr;color:var(--pri,#6b3fb6);font-size:12.5px;min-width:30px}
+@media(max-width:760px){#lnVCard{grid-template-columns:minmax(0,1fr);gap:12px}#lnVCard .ch{flex-direction:row;flex-wrap:wrap}#lnVCard .ch button{width:auto;padding:6px 9px}}
 @media(max-width:600px){.top .ln-tv{padding:0 9px}.top .ln-tv span{display:none}}
 @media(max-width:480px){#app.hrx header.top .ln-tq,#app.hrx header.top .ln-tv{padding:0 7px}#app.hrx header.top .brand b{font-size:14px}}
 @media(max-width:400px){#app.hrx header.top .brand .logo{display:none}#app.hrx header.top .brand b{font-size:13px}}
-@media print{.ln-tv,#lnVid{display:none!important}}</style>`);
+@media print{.ln-tv,#lnVCard{display:none!important}}</style>`);
+const LNV_CH=[[4.8,'صفحة المنشأة','The Establishment page'],[10.8,'المنصات مربوطة ببعض','All the platforms'],[16.8,'الربط بين قوى والتأمينات','Qiwa to GOSI link'],[26.4,'الدفع بفاتورة سداد','SADAD payment'],[32.4,'المساعد والمراجع','Assistant and References'],[38.4,'الجولة وحفظ التقدم','Tour and saved progress']];
+let LNV_PLAY=0;
+function lnVHidden(){try{return localStorage.getItem('ln-vid-hide')==='1'}catch(e){return false}}
 function lnVBtn(){if(!HR_PG||!document.querySelector('#app .lay>nav.side'))return;const tr=document.querySelector('#app header.top .tr');if(!tr||tr.querySelector('#lnVidB'))return;
  const b=document.createElement('button'),L=EN_FULL;b.type='button';b.id='lnVidB';b.className='ln-top ln-tv';b.setAttribute('data-a','vidGo');b.setAttribute('data-ln-keep','');
  b.innerHTML=ic('hPlay')+'<span>'+(L?'Intro video':'الفيديو التعريفي')+'</span>';b.title=L?'Watch the intro video (52 sec)':'شاهد الفيديو التعريفي (52 ثانية)';b.setAttribute('aria-label',b.title);
  const t=tr.querySelector('#lnTourB')||tr.querySelector('#lnLang');if(t)t.after(b);else tr.insertBefore(b,tr.firstElementChild)}
-function lnVOpen(){if(document.getElementById('lnVid'))return;const L=EN_FULL,app=document.getElementById('app'),prev=document.activeElement,d=document.createElement('div');
- d.id='lnVid';d.setAttribute('role','dialog');d.setAttribute('aria-modal','true');d.setAttribute('data-ln-keep','');d.setAttribute('aria-label',L?'Intro video':'الفيديو التعريفي');
- d.innerHTML=`<div class="vb" dir="${L?'ltr':'rtl'}" lang="${L?'en':'ar'}"><div class="vh"><span>${L?'Intro video (52 sec)':'الفيديو التعريفي (52 ثانية)'}</span><button type="button" class="vx" aria-label="${L?'Close':'إغلاق'}">×</button></div><video controls playsinline preload="metadata" src="${L?'intro-en.mp4':'intro-ar.mp4'}"></video></div>`;
- document.body.appendChild(d);if(app)app.inert=true;const v=d.querySelector('video'),x=d.querySelector('.vx');
- const close=()=>{try{v.pause()}catch(e){}d.remove();document.removeEventListener('keydown',k,true);if(app)app.inert=false;try{prev&&prev.focus&&prev.focus()}catch(e){}};
- const k=e=>{if(e.key==='Escape'){e.preventDefault();close()}else if(e.key==='Tab'){const f=[x,v];const i=f.indexOf(document.activeElement);e.preventDefault();f[(i+(e.shiftKey?f.length-1:1))%f.length].focus()}};
- x.onclick=close;d.addEventListener('click',e=>{if(e.target===d)close()});document.addEventListener('keydown',k,true);x.focus();
- try{const p=v.play();if(p&&p.catch)p.catch(()=>{})}catch(e){}}
-A.vidGo=()=>{setTimeout(lnVOpen,0)};
-const _r51=render;render=function(){const r=_r51.apply(this,arguments);try{lnVBtn()}catch(e){}return r};
+function lnVCard(){const L=EN_FULL,c=document.createElement('section');c.id='lnVCard';c.setAttribute('data-ln-keep','');c.setAttribute('aria-label',L?'Intro video':'الفيديو التعريفي');
+ c.innerHTML=`<div class="vw"><button type="button" class="vp" aria-label="${L?'Play the intro video, 52 seconds':'تشغيل الفيديو التعريفي، 52 ثانية'}"><img src="${L?'poster-en.jpg':'poster-ar.jpg'}" alt=""><span class="pl">${ic('hPlay')}</span><span class="du">0:52</span></button></div>
+ <div><div class="vt"><div><h3>${L?'Intro video':'الفيديو التعريفي'}</h3></div><button type="button" class="vh" aria-label="${L?'Hide the intro video':'إخفاء الفيديو التعريفي'}">${L?'Hide':'إخفاء'} ×</button></div>
+ <p class="vs">${L?'Get to know the simulator in under a minute: what is in it, and how to start.':'تعرّف على المحاكي في أقل من دقيقة: وش فيه، وكيف تبدأ.'}</p>
+ <ul class="ch">${LNV_CH.map(x=>`<li><button type="button" data-t="${x[0]}"><b>0:${String(Math.round(x[0])).padStart(2,'0')}</b><span>${L?x[2]:x[1]}</span></button></li>`).join('')}</ul></div>`;
+ c.querySelector('.vp').onclick=()=>lnVPlay(c,0);c.querySelectorAll('.ch button').forEach(b=>b.onclick=()=>lnVPlay(c,+b.dataset.t));
+ c.querySelector('.vh').onclick=()=>{try{localStorage.setItem('ln-vid-hide','1')}catch(e){}c.remove();toast(L?'You can bring it back with the Intro video button at the top.':'تقدر ترجّعه من زر «الفيديو التعريفي» فوق.')};return c}
+function lnVPlay(c,t){let v=c.querySelector('video');if(!v){const w=c.querySelector('.vw');v=document.createElement('video');v.controls=true;v.playsInline=true;v.preload='auto';v.src=EN_FULL?'intro-en.mp4':'intro-ar.mp4';v.poster=EN_FULL?'poster-en.jpg':'poster-ar.jpg';v.setAttribute('aria-label',EN_FULL?'Intro video':'الفيديو التعريفي');w.replaceChildren(v)}
+ try{if(t)v.currentTime=t}catch(e){}if(t){const s=()=>{try{v.currentTime=t}catch(e){}};if(v.readyState<1)v.addEventListener('loadedmetadata',s,{once:true})}
+ try{const p=v.play();if(p&&p.catch)p.catch(()=>{})}catch(e){}try{v.focus()}catch(e){}}
+function lnVSet(keep){const k=document.querySelector('#app .hxkpi');if(!HR_PG||!k||lnVHidden())return false;const c=keep||lnVCard();if(k.previousElementSibling!==c)k.before(c);return c}
+A.vidGo=()=>{try{localStorage.removeItem('ln-vid-hide')}catch(e){}LNV_PLAY=1;if(document.querySelector('#app .hxkpi'))render();else location.hash='#h/home'};
+const _r51=render;render=function(){const keep=document.getElementById('lnVCard');if(keep)keep.remove();const r=_r51.apply(this,arguments);
+ try{lnVBtn();const c=lnVSet(keep);if(c&&LNV_PLAY){LNV_PLAY=0;c.scrollIntoView({block:'center'});lnVPlay(c,0)}}catch(e){}return r};
 const _st51=selftest2;selftest2=function(o,T){_st51(o,T);const r={};try{
- r.act=typeof A.vidGo==='function'&&IP.hPlay.length>5;lnVOpen();const d=document.getElementById('lnVid'),v=d&&d.querySelector('video');
- r.open=!!v&&v.hasAttribute('controls')&&d.getAttribute('role')==='dialog'&&document.getElementById('app').inert===true;
- r.src=!!v&&v.getAttribute('src')===(EN_FULL?'intro-en.mp4':'intro-ar.mp4');
- d.querySelector('.vx').click();r.closed=!document.getElementById('lnVid')&&!document.getElementById('app').inert}catch(e){r.err=e.message}o.video=r};
+ r.act=typeof A.vidGo==='function'&&IP.hPlay.length>5&&LNV_CH.length===6;const c=lnVCard(),L=EN_FULL;
+ r.card=c.querySelector('.vp img').getAttribute('src')===(L?'poster-en.jpg':'poster-ar.jpg')&&c.querySelectorAll('.ch button').length===6&&!!c.querySelector('.vh')&&c.querySelector('.du').textContent==='0:52';
+ document.body.appendChild(c);c.querySelector('.vp').click();const v=c.querySelector('video');r.play=!!v&&v.controls&&v.getAttribute('src')===(L?'intro-en.mp4':'intro-ar.mp4')&&!c.querySelector('.vp');
+ let was=null;try{was=localStorage.getItem('ln-vid-hide')}catch(e){}c.querySelector('.vh').click();r.hide=!c.isConnected&&lnVHidden();
+ try{if(was==null)localStorage.removeItem('ln-vid-hide');else localStorage.setItem('ln-vid-hide',was)}catch(e){}}catch(e){r.err=e.message}o.video=r};
