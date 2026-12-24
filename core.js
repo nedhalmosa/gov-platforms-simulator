@@ -285,7 +285,7 @@ function navKey(){const [r,x]=route().split('/');if(r==='i')return 'i/'+(x==='c'
  if(r==='emp')return 'emps';if(r==='wizard')return W&&W.cfg.nav||'services';if(r==='cdet')return 'services';if(r==='notif')return 'home';return r}
 function shell(v){const biz=S.auth.acct==='biz',nk=navKey(),u=biz?me():meI(),nm=u?u.name:'',cnt=biz?alertList(M()).length:indPend(meI()).length;
  return `<header class="top"><button class="mb" data-a="nav" aria-label="القائمة">${ic('menu')}</button>
- <a class="brand" href="${biz?'#home':'#i/home'}"><span class="logo">ت</span><span><b>محاكاة قوى</b><small>${biz?'قطاع الأعمال':'الأفراد'}، بيئة تدريب</small></span></a>
+ <a class="brand" href="${biz?'#home':'#i/home'}"><span class="logo">ق</span><span><b>محاكاة قوى</b><small>${biz?'قطاع الأعمال':'الأفراد'}، بيئة تدريب</small></span></a>
  <div class="tr">${biz?`<a class="estc" href="#est" title="تبديل المنشأة"><span class="si" style="width:28px;height:28px">${ic('building')}</span><span><b>${S.est.name}</b><small>${S.est.no}</small></span></a>`:''}
  <a class="bell" href="${biz?'#notif':'#i/home'}" aria-label="الإشعارات">${ic('bell')}${cnt?`<i>${cnt}</i>`:''}</a>
  <span class="who"><span class="av">${esc(nm.replace(/[()]/g,'').trim().slice(0,1))}</span><span class="wn"><b>${esc(nm)}</b><small>${biz?esc(u.role):'قوى أفراد'}</small></span></span>
@@ -293,7 +293,7 @@ function shell(v){const biz=S.auth.acct==='biz',nk=navKey(),u=biz?me():meI(),nm=
  <div class="lay"><nav class="side${NAVOPEN?' open':''}" aria-label="القائمة الرئيسية">${(biz?BNAV:INAV).map(n=>`<a href="#${n[0]}" class="${nk===n[0]?'on':''}">${ic(n[2])}<span>${n[1]}</span></a>`).join('')}<div class="sfoot">${biz?'':'<button class="lnk" data-a="asBiz">رجوع لقوى أعمال</button>'}</div></nav>${NAVOPEN?'<div class="scrim" data-a="nav"></div>':''}
  <main id="mn">${subWarn()}${v}<p class="foot">محاكاة تعليمية ببيانات وهمية. غير تابعة لقوى أو وزارة الموارد البشرية أو أي جهة حكومية. الأرقام المكتوب عندها «تدريبي» مو رسمية.</p></main></div>
  <button class="trb" data-a="tr" aria-expanded="${TROPEN}">تلميحات</button>${vTrain()}`}
-function vLogin(){return `<div class="gate"><div class="gcard"><span class="logo big">ت</span><h1>محاكاة منصة قوى</h1><p class="sub">بيئة تدريب على خدمات قوى بنفس خطوات الشرح الرسمي، على منشأة وهمية.</p>
+function vLogin(){return `<div class="gate"><div class="gcard"><span class="logo big">ق</span><h1>محاكاة منصة قوى</h1><p class="sub">بيئة تدريب على خدمات قوى بنفس خطوات الشرح الرسمي، على منشأة وهمية.</p>
  <div class="gopts"><button data-a="gate" data-x="biz"><b>قوى أعمال</b><small>للمنشآت: العقود ورخص العمل والتأشيرات والنقل والمواقع</small></button><button data-a="gate" data-x="ind"><b>قوى أفراد</b><small>للموظف: قبول العقود والنقل وتغيير المهنة والشهادات</small></button></div>
  <p class="note">الدخول تجريبي: تختار هوية وهمية، وما يطلب منك أي كلمة مرور أو بيانات حقيقية.</p></div></div>`}
 function bizIds(){return S.users.filter(u=>u.st!=='بانتظار الدفع').map(u=>({id:u.id,name:u.name,sub:u.role+'، هوية وهمية '+u.id}))}
@@ -1506,7 +1506,7 @@ function vMdEst(){return `<div class="gate"><div class="gcard"><span class="logo
 const MNAV2=[['sep','حماية الأجور'],['d/home','المؤشرات','gauge'],['d/up','رفع الملفات','doc'],['d/viol','المخالفات','alert'],['d/comp','معلومات الالتزام','chart'],['sep','إدارة الرواتب'],['d/pay','الرواتب','wallet'],['d/emps','الموظفين','users'],['d/other','المدفوعات الأخرى','card'],['sep','الإعدادات'],['d/roles','الأدوار الوظيفية','key']];
 const TAPE_MD='<div class="tape">بيئة تدريب ببيانات وهمية. غير تابعة لمُدد ولا لوزارة الموارد البشرية ولا لأي جهة حكومية، ولا تدخل فيها أي بيانات حقيقية.</div>';
 function mdShell(v){const [r,x]=route().split('/'),nk=r==='wizard'?(W&&W.cfg.nav||'d/home'):'d/'+(x||'home'),u=me(),cnt=mdAlerts().length;
- return `<header class="top"><button class="mb" data-a="nav" aria-label="القائمة">${ic('menu')}</button><a class="brand" href="#d/home"><span class="logo">م</span><span><b>محاكاة مُدد</b><small>حماية الأجور وإدارة الرواتب، بيئة تدريب</small></span></a>
+ return `<header class="top"><button class="mb" data-a="nav" aria-label="القائمة">${ic('menu')}</button><a class="brand" href="#d/home"><span class="logo">د</span><span><b>محاكاة مُدد</b><small>حماية الأجور وإدارة الرواتب، بيئة تدريب</small></span></a>
  <div class="tr"><span class="estc"><span class="si" style="width:28px;height:28px">${ic('building')}</span><span><b>${S.est.name}</b><small>الرقم الموحد ${S.est.no}</small></span></span><a class="bell" href="#d/home" aria-label="التنبيهات">${ic('bell')}${cnt?`<i>${cnt}</i>`:''}</a><span class="who"><span class="av">${esc(u.name.replace(/[()]/g,'').trim().slice(0,1))}</span><span class="wn"><b>${esc(u.name)}</b><small>مفوض حماية الأجور</small></span></span><button class="out" data-a="logout">خروج</button></div></header>${TAPE_MD}
  <div class="lay"><nav class="side${NAVOPEN?' open':''}" aria-label="قائمة مدد">${MNAV2.map(n=>n[0]==='sep'?`<div class="sep">${n[1]}</div>`:`<a href="#${n[0]}" class="${nk===n[0]?'on':''}">${ic(n[2])}<span>${n[1]}</span></a>`).join('')}</nav>${NAVOPEN?'<div class="scrim" data-a="nav"></div>':''}
  <main id="mn">${v}<p class="foot">محاكاة تعليمية ببيانات وهمية. غير تابعة لمُدد أو وزارة الموارد البشرية أو أي جهة حكومية. الأرقام المكتوب عندها «تدريبي» مو رسمية.</p></main></div>
@@ -2376,6 +2376,8 @@ const hrUsers=()=>{const L=[{id:'u-hr1',name:'أنت (المتدرب)',role:'أ�
 const hrMe=()=>{const L=hrUsers();return L.find(u=>S.auth&&u.id===S.auth.uid)||L[0]};
 
 // الصفحات
+// سطر النطاق القصير في البطاقة، والشرح الكامل (rvNitLine) يطلع تحت المؤشرات لما تنضغط
+function hrNitS(){const n=rvNitNeed();return !n?'':n.top?'أعلى نطاق':`ناقصك ${n.k} سعودي للنطاق الأعلى`}
 const HV={};
 const HR_PLH={qiwa:'#home',mq:'#m/home',gs:'#g/home',md:'#d/home',bl:'#b/home',cc:'#c/home',bz:'#z/home',sn:'#s/home'};
 HV.home=()=>{let I=[],k={},mt=null,MO={L:[],tot:0},h='';try{I=rvItems()}catch(e){}try{k=rvKNow()}catch(e){}try{mt=rvMetrics(I)}catch(e){}try{MO=rvMoney()}catch(e){}try{h=vRV()}catch(e){}
@@ -2390,7 +2392,7 @@ HV.home=()=>{let I=[],k={},mt=null,MO={L:[],tot:0},h='';try{I=rvItems()}catch(e)
   ['wps','حماية الأجور',w!=null?w+'%':'—',w==null?'ما فيه بيانات':w>=80?'ملتزم':'غير ملتزم',w==null?'#5c6b7a':w>=80?'#2e7d32':'#c8372d'],['gs','التأمينات',money(g)+' ريال',g?'فواتير غير مسددة':'ما عليها فواتير',g?'#b26a00':'#2e7d32'],
   ['money','المبالغ المفتوحة',money(MO.tot)+' ريال',MO.L.length?MO.L.length+' مبالغ مفتوحة':'ما فيه مبالغ',MO.tot?'#c8372d':'#2e7d32']];
  const act=HRV.m?'money':HRV.lv||HRV.who?'':HRV.pl==='qiwa'?'nit':HRV.pl==='md'?'wps':HRV.pl==='gs'?'gs':'';
- const kpi=`<div class="hxkpi">${K.map(([x,l,v,s,c])=>`<button data-a="hrKF" data-x="${x}" style="--kc:${c}" aria-pressed="${act===x}"><small>${l}</small><b>${esc(v)}</b><span>${esc(s)}</span>${x==='nit'&&nl?`<span class="hxknl">${nl}</span>`:''}</button>`).join('')}</div>`;
+ const kpi=`<div class="hxkpi">${K.map(([x,l,v,s,c])=>`<button data-a="hrKF" data-x="${x}" style="--kc:${c}" aria-pressed="${act===x}"><small>${l}</small><b>${esc(v)}</b><span>${esc(s)}</span>${x==='nit'&&nl?`<span class="hxknl">${esc(hrNitS())}</span>`:''}</button>`).join('')}</div>${act==='nit'&&nl?`<div class="hxnit" role="status">${ic('building')}${nl}</div>`:''}`;
  const plOf=x=>rvPl(x.r),PLs=[...new Set(I.map(plOf))],WHO=[...new Set(I.map(x=>x.who).filter(Boolean))];
  const L=I.filter(x=>(!HRV.lv||x.lv===HRV.lv)&&(!HRV.pl||plOf(x)===HRV.pl)&&(!HRV.who||x.who===HRV.who)).sort((a,b)=>o[a.lv]-o[b.lv]);
  const li=x=>{const e=x.who&&byN[x.who],pl=plOf(x);return `<li class="lv-${x.lv}"><span class="hxs ${x.lv}">${HR_LV[x.lv]}</span><span class="tx"><b>${esc(x.t)}</b><small><span>${RV_PL[pl]||''}</span>${x.who?`<span> · </span>${e?`<a href="#h/emp/${e.id}">${esc(x.who)}</a>`:`<span>${esc(x.who)}</span>`}`:''}</small></span><span class="go"><a class="b" href="${hrHref(x.r)}">افتح</a></span></li>`};
@@ -2679,7 +2681,8 @@ html[dir=ltr] .hxav.dual .har,html[dir=ltr] .pi .har{display:none}html[dir=ltr] 
 #app.hrx .hxkpi small{display:block;color:var(--mut);font-size:12.5px}
 #app.hrx .hxkpi b{display:block;font-size:22px;line-height:1.3;margin:2px 0;font-variant-numeric:tabular-nums}
 #app.hrx .hxkpi span{display:block;font-size:12.5px;color:#3f4659}
-#app.hrx .hxkpi .hxknl{margin-top:4px;color:var(--mut)}
+#app.hrx .hxkpi .hxknl{margin-top:2px;color:var(--mut)}
+#app.hrx .hxnit{display:flex;gap:10px;align-items:flex-start;background:#eef0ff;border:1px solid #d9dcf7;border-radius:12px;padding:10px 14px;margin:-4px 0 14px;font-size:13.5px}#app.hrx .hxnit .knext{font-size:13.5px;line-height:1.7;color:#2b2f4a;margin:0}#app.hrx .hxnit svg.i{width:18px;height:18px;flex:none;margin-top:3px;color:#4338ca}
 #app.hrx .hxlh{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px}
 #app.hrx .hxlh h2{margin:0;margin-inline-end:auto}
 #app.hrx .hxlh select{width:auto;min-width:150px;border-radius:12px}
@@ -5445,14 +5448,14 @@ const _st47=selftest2;selftest2=function(o,T){_st47(o,T);const r={};try{
 // النصوص عربي وإنجليزي هنا مباشرة (data-ln-keep) عشان ما تعتمد على الترجمة الآلية. Esc يقفلها، والصفحة تحتها inert وقت الجولة.
 Object.assign(IP,{hHelp:'M12 3a9 9 0 1 0 0 18a9 9 0 1 0 0-18zM9.6 9.3a2.5 2.5 0 0 1 4.8.9c0 1.7-2.4 2.2-2.4 3.8M12 17.2h.01'});
 const LNT_STEPS=[
- {sel:null,t:['أهلاً بك في المحاكي','Welcome to the simulator'],d:['هذا محاكي تدريبي للمنصات الحكومية ببيانات وهمية. خلني أوريك كيف يشتغل في دقيقة.','This is a training simulator of government platforms with fictional data. Let me show you how it works in a minute.']},
+ {sel:null,w:1,t:['أهلاً بك في المحاكي','Welcome to the simulator'],d:['هذا محاكي تدريبي للمنصات الحكومية ببيانات وهمية. كيف تحب تبدأ؟','This is a training simulator of government platforms with fictional data. How would you like to start?']},
  {sel:'#app .hxacc',t:['اختيار المنشأة','Choose the establishment'],d:['هنا تختار المنشأة: (أ) منشأة قائمة فيها 16 موظف، و(ب) مصنع تأسسه من الصفر. كل وحدة لها بياناتها وتقدمها.','Here you choose the establishment: A is an existing establishment with 16 employees, and B is a factory you found from scratch. Each has its own data and progress.']},
- {sel:'#app .hxkpi',t:['المؤشرات','Indicators'],d:['حالة المنشأة بنظرة: صحة الامتثال والنطاق وحماية الأجور والتأمينات والمبالغ المفتوحة. اضغط أي مؤشر يصفّي القائمة اللي تحته.','The establishment at a glance: compliance health, Nitaqat band, wage protection, GOSI and open amounts. Click any indicator to filter the list below it.']},
+ {sel:'#app .hxkpi',top:1,maxh:420,t:['المؤشرات','Indicators'],d:['حالة المنشأة بنظرة: صحة الامتثال والنطاق وحماية الأجور والتأمينات والمبالغ المفتوحة. اضغط أي مؤشر يصفّي القائمة اللي تحته.','The establishment at a glance: compliance health, Nitaqat band, wage protection, GOSI and open amounts. Click any indicator to filter the list below it.']},
  {sel:'#app .hxlist',top:1,maxh:300,t:['اللي يحتاج إجراء','Needs action'],d:['أهم جزء: كل اللي يحتاج إجراء في كل المنصات بمكان واحد، والعاجل أول. وتقدر تصفّيها بالمنصة أو بالموظف.','The most important part: everything that needs action on all platforms in one place, urgent first. You can filter it by platform or employee.']},
  {sel:'#app .hxal li .go a',t:['«افتح»','"Open"'],d:['اضغط «افتح» ويوديك على طول للمنصة والخدمة المطلوبة، وتسوي الإجراء هناك مثل الواقع.','Click "Open" to go straight to the right platform and service, and do the procedure there as in real life.']},
  {sel:'#app .hxrec',t:['آخر ما تم','Recently done'],d:['لما تخلص الإجراء، البند ينشال من القائمة ويطلع هنا. والمنصات مربوطة ببعض: اللي تسويه في منصة ينعكس في الثانية.','When you finish a procedure, the item leaves the list and shows up here. The platforms are linked: what you do in one is reflected in the others.']},
  {sel:'#app .side a[href="platforms.html"]',alt:'#app .hxmb',t:['المنصات الحكومية','Government platforms'],d:['من هنا تفتح أي منصة مباشرة: قوى ومقيم والتأمينات ومُدد والغرفة وبلدي.','From here you open any platform directly: Qiwa, Muqeem, GOSI, Mudad, the Chamber and Balady.'],da:['من زر القائمة تلقى الموظفين والهيكل التنظيمي والمنصات الحكومية.','The menu button has the employees, the org structure and the government platforms.']},
- {sel:'#app .trb',t:['«تلميحات» و«المساعد»','"Hints" and the "Assistant"'],d:['تحت: «تلميحات» فيها مهام تدريبية تمشي فيها خطوة بخطوة، و«المساعد» تسأله عن أي إجراء أو نظام.','At the bottom: "Hints" has training tasks you follow step by step, and the "Assistant" answers questions about any procedure or regulation.']},
+ {sel:'#app .trb',alt:'#lnDial',t:['«تلميحات» و«المساعد»','"Hints" and the "Assistant"'],da:['من هذا الزر تفتح «تلميحات» وفيها مهام تدريبية تمشي فيها خطوة بخطوة، و«المساعد» تسأله عن أي إجراء أو نظام.','This button opens "Hints", with training tasks you follow step by step, and the "Assistant", which answers questions about any procedure or regulation.'],d:['تحت: «تلميحات» فيها مهام تدريبية تمشي فيها خطوة بخطوة، و«المساعد» تسأله عن أي إجراء أو نظام.','At the bottom: "Hints" has training tasks you follow step by step, and the "Assistant" answers questions about any procedure or regulation.']},
  {sel:null,t:['جاهز','You are ready'],d:['ابدأ بأول بند عاجل في القائمة. وتقدر تعيد الجولة من زر «الجولة» اللي فوق.','Start with the first urgent item in the list. You can replay the tour from the "Tour" button at the top.']}];
 const LNT={on:false,i:0,box:null,raf:0,steps:[]};
 const lnTL=()=>EN_FULL?1:0;
@@ -5464,21 +5467,24 @@ function lnTPos(r,w,h,vw,vh){const g=12,m=8;let top,side;
  if(r.bottom+g+h<=vh-m){top=r.bottom+g;side='b'}else if(r.top-g-h>=m){top=r.top-g-h;side='t'}else{top=Math.max(m,vh-h-m);side='i'}
  let left=r.left+r.width/2-w/2;left=Math.min(Math.max(m,left),Math.max(m,vw-w-m));return {left,top,side}}
 function lnTAuto(){try{return HR_PG&&!ST&&location.hash!=='#selftest'&&/^(#?|#h\/home)$/.test(location.hash)&&localStorage.getItem('ln-tour')!=='1'}catch(e){return false}}
-function lnTInert(v){['app','lnAi','lnk','lnLang'].forEach(id=>{const e=document.getElementById(id);if(e){if(v)e.setAttribute('inert','');else e.removeAttribute('inert')}})}
-function lnTStart(){if(!HR_PG)return;if(location.hash&&!/^#h\/home/.test(location.hash)){location.hash='#h/home'}
- LNT.steps=LNT_STEPS.filter(s=>!s.sel||lnTEl(s));LNT.i=0;LNT.on=true;if(!LNT.box){const b=document.createElement('div');b.id='lnTour';b.setAttribute('data-ln-keep','');
-  b.innerHTML='<div class="lts"></div><div class="ltc" role="dialog" aria-modal="true" aria-labelledby="ltcT" tabindex="-1"><p class="ltn"></p><h2 id="ltcT"></h2><p class="ltd"></p><div class="ltb"><button type="button" class="ltx"></button><span></span><button type="button" class="b ltp"></button><button type="button" class="b pri ltf"></button></div></div>';
+function lnTInert(v){['app','lnAi','lnDial','lnk','lnLang'].forEach(id=>{const e=document.getElementById(id);if(e){if(v)e.setAttribute('inert','');else e.removeAttribute('inert')}})}
+// auto: أول زيارة تبدأ بشاشة الترحيب وفيها ثلاث خيارات (الفيديو، الجولة، ابدأ على طول). زر «الجولة» يبدأ من الخطوة الأولى مباشرة.
+function lnTStart(auto){if(!HR_PG)return;if(location.hash&&!/^#h\/home/.test(location.hash)){location.hash='#h/home'}
+ LNT.steps=LNT_STEPS.filter(s=>!s.sel||lnTEl(s));LNT.i=auto===true?0:1;LNT.on=true;if(!LNT.box){const b=document.createElement('div');b.id='lnTour';b.setAttribute('data-ln-keep','');
+  b.innerHTML='<div class="lts"></div><div class="ltc" role="dialog" aria-modal="true" aria-labelledby="ltcT" tabindex="-1"><p class="ltn"></p><h2 id="ltcT"></h2><p class="ltd"></p><div class="ltw"><button type="button" class="b pri" data-w="v"></button><button type="button" class="b" data-w="t"></button><button type="button" class="ltx" data-w="s"></button></div><div class="ltb"><button type="button" class="ltx"></button><span></span><button type="button" class="b ltp"></button><button type="button" class="b pri ltf"></button></div></div>';
   document.body.appendChild(b);LNT.box=b;
-  b.querySelector('.ltf').addEventListener('click',()=>lnTGo(1));b.querySelector('.ltp').addEventListener('click',()=>lnTGo(-1));b.querySelector('.ltx').addEventListener('click',()=>lnTEnd());
+  b.querySelector('.ltf').addEventListener('click',()=>lnTGo(1));b.querySelector('.ltp').addEventListener('click',()=>lnTGo(-1));b.querySelector('.ltb .ltx').addEventListener('click',()=>lnTEnd());
+  b.querySelectorAll('.ltw [data-w]').forEach(q=>q.addEventListener('click',()=>{const w=q.dataset.w;if(w==='t'){lnTGo(1);return}lnTEnd();if(w==='v'&&A.vidGo)A.vidGo()}));
   addEventListener('keydown',e=>{if(!LNT.on)return;if(e.key==='Escape'){e.preventDefault();lnTEnd()}},true);
   addEventListener('resize',()=>{if(LNT.on)lnTLay()});addEventListener('scroll',()=>{if(LNT.on){cancelAnimationFrame(LNT.raf);LNT.raf=requestAnimationFrame(lnTLay)}},true)}
  LNT.box.hidden=false;document.documentElement.classList.add('lnt-on');lnTInert(true);lnTShow(true)}
 function lnTGo(d){let i=LNT.i+d;while(i>0&&i<LNT.steps.length-1&&LNT.steps[i].sel&&!lnTEl(LNT.steps[i]))i+=d;if(i<0)i=0;if(i>=LNT.steps.length){lnTEnd();return}LNT.i=i;lnTShow(true)}
 function lnTEnd(){LNT.on=false;if(LNT.box)LNT.box.hidden=true;document.documentElement.classList.remove('lnt-on');lnTInert(false);try{localStorage.setItem('ln-tour','1')}catch(e){}
  const q=document.getElementById('lnTourB');if(q)q.focus()}
-function lnTShow(scroll){const st=LNT.steps[LNT.i],L=lnTL(),f=lnTEl(st),b=LNT.box,c=b.querySelector('.ltc'),n=LNT.steps.length,last=LNT.i===n-1;
- c.querySelector('h2').textContent=st.t[L];c.querySelector('.ltd').textContent=(f&&f.alt&&st.da?st.da:st.d)[L];c.querySelector('.ltn').textContent=L?`Step ${LNT.i+1} of ${n}`:`${LNT.i+1} من ${n}`;
- const fb=c.querySelector('.ltf'),pb=c.querySelector('.ltp'),xb=c.querySelector('.ltx');fb.textContent=last?(L?"Let's start":'يلا نبدأ'):(L?'Next':'التالي');pb.textContent=L?'Back':'السابق';pb.hidden=LNT.i===0;xb.textContent=L?'Skip tour':'تخطي الجولة';xb.hidden=last;
+function lnTShow(scroll){const st=LNT.steps[LNT.i],L=lnTL(),f=lnTEl(st),b=LNT.box,c=b.querySelector('.ltc'),n=LNT.steps.length-1,last=LNT.i===n;
+ c.querySelector('h2').textContent=st.t[L];c.querySelector('.ltd').textContent=(f&&f.alt&&st.da?st.da:st.d)[L];c.querySelector('.ltn').textContent=st.w?'':L?`Step ${LNT.i} of ${n}`:`${LNT.i} من ${n}`;c.querySelector('.ltn').hidden=!!st.w;c.querySelector('.ltw').hidden=!st.w;c.querySelector('.ltb').hidden=!!st.w;
+ if(st.w){const W={v:[`شاهد الفيديو<small>${lnVT(LNVD.T)}</small>`,`Watch the video<small>${lnVT(LNVD.T)}</small>`],t:['جولة سريعة<small>دقيقة</small>','Take a quick tour<small>1 minute</small>'],s:['ابدأ على طول','Start right away']};c.querySelectorAll('.ltw [data-w]').forEach(q=>{q.innerHTML=W[q.dataset.w][L]})}
+ const fb=c.querySelector('.ltf'),pb=c.querySelector('.ltp'),xb=c.querySelector('.ltb .ltx');fb.textContent=last?(L?"Let's start":'يلا نبدأ'):(L?'Next':'التالي');pb.textContent=L?'Back':'السابق';pb.hidden=LNT.i<=1;xb.textContent=L?'Skip tour':'تخطي الجولة';xb.hidden=last;
  c.lang=L?'en':'ar';c.dir=L?'ltr':'rtl';
  if(f&&scroll&&getComputedStyle(f.el).position!=='fixed'&&!f.el.closest('header.top')){const r=f.el.getBoundingClientRect(),hh=lnTHdr();if(r.top<hh+10||r.bottom>innerHeight-20){const y=st.top||r.height>innerHeight*.6?scrollY+r.top-hh-14:scrollY+r.top+r.height/2-(innerHeight+hh)/2;scrollTo({top:Math.max(0,y),behavior:'instant'})}}
  lnTLay();try{c.focus({preventScroll:true})}catch(e){}}
@@ -5488,17 +5494,18 @@ function lnTLay(){if(!LNT.on||!LNT.box)return;const st=LNT.steps[LNT.i],f=lnTEl(
  if(f){const q=f.el.getBoundingClientRect(),p=6,top=Math.max(f.el.closest('header.top')?4:lnTHdr()+4,q.top-p),bot=Math.min(innerHeight-4,q.bottom+p,st.maxh?top+st.maxh:1e9);r={left:q.left-p,top,width:q.width+2*p,height:Math.max(24,bot-top)};r.right=r.left+r.width;r.bottom=r.top+r.height;
   Object.assign(s.style,{left:r.left+'px',top:r.top+'px',width:r.width+'px',height:r.height+'px'});s.hidden=false;LNT.box.classList.remove('ltc0')}else{s.hidden=true;LNT.box.classList.add('ltc0')}
  const w=Math.min(360,innerWidth-16);c.style.width=w+'px';const ps=lnTPos(r,w,c.offsetHeight,innerWidth,innerHeight);c.style.left=ps.left+'px';c.style.top=ps.top+'px';c.dataset.side=ps.side}
-A.tourGo=()=>{setTimeout(lnTStart,0)};
+A.tourGo=()=>{setTimeout(()=>lnTStart(),0)};
 // زر «الجولة» في الشريط اللي فوق بصفحة «المنشأة»، بعد زر اللغة؛ ينبني من جديد مع كل عرض لأن الشريط ينرسم من جديد.
 function lnTBtn(){if(!HR_PG||!document.querySelector('#app .lay>nav.side'))return; /* بس في شاشات «المنشأة» (فيها القائمة الجانبية) */const tr=document.querySelector('#app header.top .tr');if(!tr||tr.querySelector('#lnTourB'))return;const b=document.createElement('button');b.type='button';b.id='lnTourB';b.className='ln-top ln-tq';b.setAttribute('data-a','tourGo');b.setAttribute('data-ln-keep','');
  const L=lnTL();b.innerHTML=ic('hHelp')+'<span>'+(L?'Tour':'الجولة')+'</span>';b.title=L?'Replay the intro tour':'إعادة الجولة التعريفية';b.setAttribute('aria-label',b.title);const lb=tr.querySelector('#lnLang');if(lb)lb.after(b);else tr.insertBefore(b,tr.firstElementChild)}
 const _r48=render;render=function(){const r=_r48.apply(this,arguments);try{lnTBtn();if(LNT.on)requestAnimationFrame(lnTLay)}catch(e){}return r};
 // تنتظر لين يرد الحفظ في الحساب (q47) أو تنقفل أي نافذة مفتوحة، عشان ما تطلع فوق سؤال «وين تكمل؟».
-let LNT_AUTO=0;function lnTAutoTry(){if(!lnTAuto()||LNT.on)return;const ov=document.getElementById('ov'),busy=(ov&&!ov.hidden)||(typeof LNC!=='undefined'&&LNC.st==='wait');if(busy){if(LNT_AUTO++<15)setTimeout(lnTAutoTry,800);return}if(document.querySelector('#app .hxlist'))lnTStart()}
+let LNT_AUTO=0;function lnTAutoTry(){if(!lnTAuto()||LNT.on)return;const ov=document.getElementById('ov'),busy=(ov&&!ov.hidden)||(typeof LNC!=='undefined'&&LNC.st==='wait');if(busy){if(LNT_AUTO++<15)setTimeout(lnTAutoTry,800);return}if(document.querySelector('#app .hxlist'))lnTStart(true)}
 setTimeout(lnTAutoTry,900);
 document.head.insertAdjacentHTML('beforeend',`<style id="q48css">#lnTour{position:fixed;inset:0;z-index:9000}#lnTour[hidden]{display:none}
 #lnTour .lts{position:fixed;border-radius:14px;box-shadow:0 0 0 3px #ffbf47,0 0 0 9999px rgba(15,23,42,.58);transition:left .2s,top .2s,width .2s,height .2s;pointer-events:none}
 #lnTour.ltc0{background:rgba(15,23,42,.58)}
+#lnTour .ltw{display:grid;gap:8px;margin-top:16px}#lnTour .ltw[hidden],#lnTour .ltb[hidden],#lnTour .ltn[hidden]{display:none}#lnTour .ltw .b{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:46px;font-size:15px;font-weight:700}#lnTour .ltw .b small{font-weight:600;opacity:.75;font-variant-numeric:tabular-nums}#lnTour .ltw .ltx{justify-self:center;min-height:40px}
 #lnTour .ltc{position:fixed;background:#fff;color:#1e1b2e;border-radius:16px;padding:16px 18px 14px;box-shadow:0 24px 48px -20px rgba(0,0,0,.55);outline:none;font-size:14.5px;line-height:1.65}
 #lnTour .ltn{margin:0 0 2px;color:#5f5b70;font-size:12.5px;font-weight:600}#lnTour h2{margin:0 0 6px;font-size:17px;color:#1b2456}#lnTour .ltd{margin:0 0 14px}
 #lnTour .ltb{display:flex;align-items:center;gap:8px}#lnTour .ltb span{flex:1}#lnTour .ltb .b[hidden],#lnTour .ltx[hidden]{display:none}
@@ -5670,17 +5677,21 @@ document.head.insertAdjacentHTML('beforeend',`<style id="q51css">
 #lnVCard .ch{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px;max-height:214px;overflow-y:auto;overscroll-behavior:contain}#lnVCard .ch button{display:flex;align-items:center;justify-content:flex-start;gap:10px;width:100%;text-align:start;border:0;background:#f6f4fb;border-radius:10px;padding:7px 10px;font:inherit;font-size:13.5px;cursor:pointer;color:inherit}
 #lnVCard .ch button:hover{background:#eeeaf8}#lnVCard .ch button[aria-current=true]{background:#e6dcfa;font-weight:600}#lnVCard .ch b{direction:ltr;color:var(--pri,#6b3fb6);font-size:12.5px;min-width:30px}
 #lnVCard.on .ch{flex-direction:row;flex-wrap:wrap;max-height:none;overflow:visible}#lnVCard.on .ch button{width:auto;padding:6px 10px;gap:7px}
+#lnVCard.slim{grid-template-columns:150px minmax(0,1fr);align-items:center;padding:10px 14px}#lnVCard.slim .ch,#lnVCard.slim .vs,#lnVCard.slim .vcc{display:none}#lnVCard.slim .pl{width:38px;height:38px}#lnVCard.slim .pl svg.i{width:18px;height:18px}#lnVCard.slim .du{font-size:11px;padding:1px 5px}#lnVCard.slim .vt{margin:0}
 @media(max-width:760px){#lnVCard{grid-template-columns:minmax(0,1fr);gap:12px;padding:12px}#lnVCard .ch,#lnVCard.on .ch{flex-direction:row;flex-wrap:nowrap;max-height:none;overflow-x:auto;overflow-y:hidden;padding-bottom:4px}#lnVCard .ch li{flex:none}#lnVCard .ch button{width:auto;padding:7px 11px;gap:7px;white-space:nowrap}#lnVCard .pl{width:62px;height:62px}}
-@media(max-width:600px){.top .ln-tv{padding:0 9px}.top .ln-tv span{display:none}#lnVCard .vb .vm{display:none}}
+@media(max-width:600px){.top .ln-tv{padding:0 9px}.top .ln-tv span{display:none}}
 @media(max-width:480px){#app.hrx header.top .ln-tq,#app.hrx header.top .ln-tv{padding:0 7px}#app.hrx header.top .brand b{font-size:14px}}
 @media(max-width:400px){#app.hrx header.top .brand .logo{display:none}#app.hrx header.top .brand b{font-size:13px}}
 @media(prefers-reduced-motion:reduce){#lnVCard .pl,#lnVCard .vb,#lnVCard .sub{transition:none}#lnVCard .load::after{animation-duration:3s}}
+@media(max-width:760px){#lnVCard.slim{grid-template-columns:116px minmax(0,1fr);padding:8px 10px}}
 @media print{.ln-tv,#lnVCard{display:none!important}}</style>`);
 const LNVD=/*SUBS*/{"T":213.6,"cues":[[0.5,3.5,"محاكي المنصات الحكومية: بيئة تدريب ببيانات وهمية."],[3.6,6.9,"تتدرب فيه على معاملات المنصات، خطوة بخطوة."],[7.75,11.82,"ابدأ من صفحة «المنشأة»: خمس مؤشرات تبيّن وضع التزامها."],[11.9,15.22,"وتحتها كل شي يحتاج إجراء، والعاجل أول."],[15.3,18.22,"زر Open يوديك على طول للمنصة المطلوبة."],[18.3,21.48,"وتقدر تنسخ البنود للإكسل أو تطبع التقرير."],[22.05,25.92,"الموظفين والهيكل: ابحث وفلتر، وشوف تنبيهات كل موظف."],[26.0,29.92,"وملف الموظف يوضح وضعه في كل منصة."],[30.0,33.48,"والأقسام ومدراءها في هيكل واحد."],[34.05,38.52,"كل المنصات في مكان واحد، وكل بطاقة تبيّن لك العاجل فيها."],[38.6,42.32,"والبيانات تنتقل بين المنصات تلقائياً."],[42.4,45.48,"اختر المنصة عشان تفتحها."],[45.95,50.22,"الدخول محاكاة: اختر الحساب، وبعدها هوية وهمية."],[50.3,52.82,"طابق الرقم، مثل نفاذ."],[52.9,55.08,"بدون كلمات مرور، وبدون هويات حقيقية."],[55.55,58.22,"قوى، توثيق عقد: سلمان ما عنده عقد، فننشئ له واحد."],[58.3,61.02,"الخطوات بنفس ترتيب الدليل الرسمي."],[61.1,66.12,"والبيانات المساعدة تعلمك وش تكتب في كل خانة."],[66.2,70.12,"راجع الملخص وأرسل العقد."],[70.2,74.32,"والموظف يوافق عليه من قوى أفراد."],[74.4,76.68,"وكذا العقد توثّق."],[77.25,81.62,"كل شي مربوط ببعض: سلمان تسجّل في التأمينات تلقائياً."],[81.7,86.32,"ونطاق المنشأة ارتفع للأخضر المتوسط."],[86.4,91.08,"ونفس الشي رخص العمل والأجور والخروج النهائي."],[91.55,96.12,"الدفع محاكاة: رخصة عمل راجيش منتهية، فنجددها."],[96.2,99.22,"راجع الرسوم قبل الإرسال."],[99.3,102.02,"تطلع لك فاتورة سداد برقم وهمي."],[102.1,105.48,"وتدفع بمحاكاة البنك، بدون أي بيانات بنكية حقيقية."],[105.95,108.32,"مقيم، الإقامات والتأشيرات: إقامة راجيش منتهية بعد."],[108.4,111.02,"الرخصة المجددة وصلت هنا، فالشروط اكتملت."],[111.1,114.92,"ادفع الرسوم وتتجدد الإقامة."],[115.0,117.48,"ومن هنا تأشيرات الخروج والعودة والخروج النهائي."],[117.95,120.32,"التأمينات: أجر نورة المسجل ما يطابق عقدها."],[120.4,123.32,"تعدّله بنفس مبالغ العقد."],[123.4,126.32,"وتبلغ عن إصابة العمل قبل ما تنتهي المهلة."],[126.4,129.48,"وتتابع الفاتورة الشهرية وموعد سدادها."],[129.95,132.32,"مُدد، حماية الأجور: ملف أجور الشهر للحين ما انرفع."],[132.4,135.02,"ارفع ملف الأجور المعالج من البنك."],[135.1,137.72,"وتطلع لك نسبة الالتزام والمخالفات."],[137.8,141.48,"تبرر المخالفات، أو تصرف الرواتب من هنا."],[141.95,146.02,"الغرفة التجارية: تصديق الخطابات والشهادات."],[146.1,149.72,"بلدي: إصدار الرخص التجارية وتجديدها."],[149.8,153.48,"والشهادات الصحية لعمال المقصف."],[154.05,157.72,"تأسيس شركة من الصفر: المنشأة (ب) مصنع تأسسه بنفسك."],[157.8,161.72,"17 خطوة، من تسجيل المستثمر لأول ملف أجور."],[161.8,167.88,"ومعها منصتين زيادة: منصة الأعمال وصناعي."],[168.25,170.22,"«تلميحات»: تفتحها في أي وقت."],[170.3,173.52,"قدّم الوقت عشان تشوف المهل وهي تنتهي."],[173.6,176.92,"27 مهمة تدريبية، كل وحدة معها تلميح ورابط."],[177.0,179.88,"والمهمة اللي تخلصها تتأشر تلقائياً."],[180.35,183.92,"المساعد: اكتب اللي تبي تسويه بكلامك."],[184.0,186.92,"ويطلع لك كل خطوة مع رابط منصتها."],[187.0,190.62,"ومعه خطابات جاهزة وحاسبات."],[190.7,194.28,"والمراجع: نظام العمل بالمواضيع، والقيم الرسمية."],[194.75,199.22,"عربي أو إنجليزي، بضغطة زر."],[199.3,202.82,"وتقدمك ينحفظ تلقائياً."],[202.9,206.28,"وفي أول دخول تبدأ لك جولة تعريفية."],[206.9,210.0,"جاهز تبدأ؟ افتح صفحة «المنشأة» وابدأ أول مهمة."],[210.1,213.1,"كل البيانات وهمية، والمحاكي غير تابع لأي جهة حكومية."]],"ch":[[7.2,"المنشأة","Start from the Establishment page"],[21.6,"الموظفين والهيكل","Employees and structure"],[33.6,"كل المنصات","All the platforms in one place"],[45.6,"الدخول محاكاة","Sign-in is simulated"],[55.2,"قوى: توثيق عقد","Qiwa: document a contract"],[76.8,"كل شي مربوط ببعض","Everything is linked"],[91.2,"الدفع محاكاة","Payments are simulated"],[105.6,"مقيم","Muqeem: iqamas and visas"],[117.6,"التأمينات","GOSI: wages, injuries and bills"],[129.6,"مُدد","Mudad: wage protection"],[141.6,"الغرفة وبلدي","The Chamber and Balady"],[153.6,"تأسيس شركة","Set up a company from scratch"],[168.0,"التلميحات","Hints and training tasks"],[180.0,"المساعد والمراجع","Assistant and References"],[194.4,"اللغة والحفظ","Your language, your progress"]]}/*END*/;
 const LNV_SRC='guide.mp4',LNV_IMG='guide-poster.jpg';
 const lnVT=x=>{x=Math.max(0,Math.floor(x));return Math.floor(x/60)+':'+String(x%60).padStart(2,'0')};
 let LNV_PLAY=0,LNV_DEF=0;
 function lnVHidden(){try{return localStorage.getItem('ln-vid-hide')==='1'}catch(e){return false}}
+// بعد ما ينشاف الفيديو (90% منه) يصغر المربع في الزيارات الجاية (ln-vid-seen)
+function lnVSeen(set){try{if(set){localStorage.setItem('ln-vid-seen','1');return true}return localStorage.getItem('ln-vid-seen')==='1'}catch(e){return false}}
 let LNV_CC=null;function lnVCc(){if(LNV_CC==null){try{const x=localStorage.getItem('ln-vid-cc');if(x==='1'||x==='0')LNV_CC=x==='1'}catch(e){}}return LNV_CC==null?!EN_FULL:LNV_CC}
 function lnVBtn(){if(!HR_PG||!document.querySelector('#app .lay>nav.side'))return;const tr=document.querySelector('#app header.top .tr');if(!tr||tr.querySelector('#lnVidB'))return;
  const b=document.createElement('button'),L=EN_FULL;b.type='button';b.id='lnVidB';b.className='ln-top ln-tv';b.setAttribute('data-a','vidGo');b.setAttribute('data-ln-keep','');
@@ -5702,14 +5713,14 @@ function lnVPlayer(){const w=document.createElement('div');w.className='vw idle'
  w._lab=()=>{const L=EN_FULL,p=v.paused,cc=lnVCc(),set=(s,t)=>{const e=q(s);e.title=t;e.setAttribute('aria-label',t)},f=lnVFs(w);w.setAttribute('aria-label',L?'Video player':'مشغّل الفيديو');set('.vp',w.classList.contains('again')?(L?'Watch again':'شاهده مرة ثانية'):(L?'Play the intro video':'شغّل الفيديو التعريفي'));set('.pp',p?(L?'Play (k)':'تشغيل (k)'):(L?'Pause (k)':'إيقاف مؤقت (k)'));set('.cc',cc?(L?'Hide the Arabic subtitles (c)':'إخفاء الترجمة العربية (c)'):(L?'Show the Arabic subtitles (c)':'إظهار الترجمة العربية (c)'));q('.cc').setAttribute('aria-pressed',cc);set('.fs',f?(L?'Exit full screen (f)':'الخروج من ملء الشاشة (f)'):(L?'Full screen (f)':'ملء الشاشة (f)'));rg.setAttribute('aria-label',L?'Seek':'التقديم والترجيع');
   q('.pp').innerHTML=ic(p?'hPlay':'hPause');q('.fs').innerHTML=ic(f?'hFullX':'hFull')};
  w._go=t=>{if(!v.src){v.src=LNV_SRC;v.load();if(!tt&&v.addTextTrack&&window.VTTCue){try{tt=v.addTextTrack('subtitles','العربية','ar');tt.mode='hidden';LNVD.cues.forEach(c=>tt.addCue(new VTTCue(c[0],c[1],c[2])))}catch(e){}}}
-  const er=q('.er');if(er)er.remove();w.classList.remove('idle','again');const C=w.closest('#lnVCard');if(C)C.classList.add('on');
+  const er=q('.er');if(er)er.remove();w.classList.remove('idle','again');const C=w.closest('#lnVCard');if(C){C.classList.add('on');C.classList.remove('slim')}
   if(whole===1){if(t!=null)pend=t;return}
   try{const p=v.play();if(p&&p.catch)p.catch(()=>{})}catch(e){}if(t!=null)seek(t);show()};
  const tog=()=>{if(w.classList.contains('idle'))w._go(v.ended||w.classList.contains('again')?0:null);else if(v.paused)w._go(null);else v.pause()};
  w._cc=on=>{LNV_CC=on==null?!lnVCc():on;try{localStorage.setItem('ln-vid-cc',LNV_CC?'1':'0')}catch(e){}w._lab();w._sync();lnVCcB(w)};
  const fs=()=>{if(lnVFs(w)){(document.exitFullscreen||document.webkitExitFullscreen).call(document);return}const r=w.requestFullscreen||w.webkitRequestFullscreen;if(r){try{const p=r.call(w);if(p&&p.catch)p.catch(()=>{})}catch(e){}}else if(v.webkitEnterFullscreen){if(tt)tt.mode=lnVCc()?'showing':'hidden';try{v.webkitEnterFullscreen()}catch(e){}}};
  v.addEventListener('webkitendfullscreen',()=>{if(tt)tt.mode='hidden';w._lab()});
- v.addEventListener('play',()=>{w._lab();show();loop()});v.addEventListener('pause',()=>{w._lab();show();loop()});v.addEventListener('seeked',()=>w._sync());v.addEventListener('timeupdate',()=>{if(v.paused||document.hidden)w._sync()});
+ v.addEventListener('play',()=>{w._lab();show();loop()});v.addEventListener('pause',()=>{w._lab();show();loop()});v.addEventListener('seeked',()=>w._sync());v.addEventListener('timeupdate',()=>{if(!w._seen&&v.currentTime>LNVD.T*.9){w._seen=1;lnVSeen(1)}if(v.paused||document.hidden)w._sync()});
  v.addEventListener('waiting',()=>w.classList.add('load'));['playing','canplay','error','ended','pause'].forEach(e=>v.addEventListener(e,()=>{if(whole!==1)w.classList.remove('load')}));
  v.addEventListener('loadedmetadata',()=>{if(whole!==2&&pend!=null){const x=pend;pend=null;seek(x)}});
  v.addEventListener('ended',()=>{w.classList.add('idle','again');w.classList.remove('ctl','hid');q('.vp .pl').innerHTML=ic('hAgain');w._lab();w._sync()});
@@ -5728,7 +5739,7 @@ function lnVCard(w){const L=EN_FULL,c=document.createElement('section');c.id='ln
  c.innerHTML=`<div class="vi"><div class="vt"><h3>${L?'Intro video':'الفيديو التعريفي'}</h3><div class="vo"><button type="button" class="vcc"></button><button type="button" class="vh" aria-label="${L?'Hide the intro video':'إخفاء الفيديو التعريفي'}">${L?'Hide':'إخفاء'} ×</button></div></div>
  <p class="vs">${L?`A full guide to the simulator in ${lnVT(LNVD.T)} minutes, with Arabic subtitles you can show or hide.`:`شرح كامل للمحاكي في ${lnVT(LNVD.T)} دقيقة. الفيديو بالإنجليزي، ومعه ترجمة عربية تظهرها أو تخفيها.`}</p>
  <ul class="ch">${LNVD.ch.map(x=>`<li><button type="button" data-t="${x[0]}"><b>${lnVT(x[0])}</b><span>${L?x[2]:x[1]}</span></button></li>`).join('')}</ul></div>`;
- c.prepend(w);if(!w.classList.contains('idle')||w.classList.contains('again'))c.classList.add('on');
+ c.prepend(w);if(!w.classList.contains('idle')||w.classList.contains('again'))c.classList.add('on');else if(lnVSeen())c.classList.add('slim');
  c.querySelectorAll('.ch button').forEach(b=>b.onclick=()=>{w._go(+b.dataset.t+.02);if(c.getBoundingClientRect().top<0)w.scrollIntoView({block:'start'})});c.querySelector('.vcc').onclick=()=>w._cc();
  c.querySelector('.vh').onclick=()=>{try{localStorage.setItem('ln-vid-hide','1')}catch(e){}try{c.querySelector('video').pause()}catch(e){}c.remove();toast(L?'You can bring it back with the Intro video button at the top.':'تقدر ترجّعه من زر «الفيديو التعريفي» فوق.')};
  lnVCcB(w);w._lab();return c}
@@ -5800,3 +5811,41 @@ const _sg53=A.aiSug;A.aiSug=x=>{if(EN_FULL){const e=enT(x);if(e){EN_SG[e.trim().
 const _st53=selftest2;selftest2=function(o,T){_st53(o,T);const r={};try{
  const top=q=>{const z=aiSearch(q);return z.top?z.top.id:z.best?z.best.ty+':'+z.best.id:null},W=[['renew an iqama','iqama_renew'],['I want to renew a work permit','wp_renew'],['employee wants to resign','resign'],['work injury','injury'],['hire a worker from abroad','hire_foreign'],['upload the WPS file','wps'],['attest a letter','attest'],['final exit','final_exit'],['extend exit re-entry visa','reentry_ext'],['end of service award','c:eos'],['overtime','c:ot'],['register employee in GOSI','gosi_reg']];
  const bad=W.filter(([q,id])=>top(q)!==id).map(([q])=>q+' → '+top(q));if(bad.length)r.err=bad.join(' | ');r.clar=aiSearch('visa').clar===true;r.none=top('zzz qqq')===null;r.ar=top('تجديد إقامة')==='iqama_renew'}catch(e){r.err=e.message}o.ensearch=r};
+
+// q54.js (2026-12-24): ترتيب الواجهة بعد المراجعة (طلب نضال: «قم بما يلزم»).
+// 1) الجوال: «تلميحات» و«المساعد» صاروا زر واحد صغير (#lnDial) يفتحهم فوقه، لأنهم كانوا يغطون الأرقام. الشاشات اللي ما فيها تلميحات: أيقونة المساعد بس.
+// 2) تبويبات المساعد والمراجع في الجوال: صف واحد ينسحب بدل صفين. 3) لوحة قوى: ست بطاقات بصفين متساويين. 4) شاشة الدخول في الجوال تبدأ من فوق.
+// 5) شاشة تحميل خفيفة (#lnLoad، مكتوبة في build_linked.py) تنشال بعد أول عرض، وفي الإنجليزي بعد ما توصل الترجمة.
+Object.assign(IP,{hLamp:'M9.500 18h5M10.500 21h3M12 3a6 6 0 0 0-3.700 10.700c.8.7 1.200 1.400 1.200 2.300h5c0-.9.4-1.600 1.200-2.300A6 6 0 0 0 12 3z',hShut:'M6.500 6.500l11 11M17.500 6.500l-11 11'});
+document.head.insertAdjacentHTML('beforeend',`<style id="q54css">#lnDial{display:none}
+.ai-fab[aria-current=page]{display:none!important}
+.seg.lbt::-webkit-scrollbar{display:none}
+@media(min-width:561px){.tiles:has(>:nth-child(6):last-child){grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(min-width:1440px){.tiles:has(>:nth-child(6):last-child){grid-template-columns:repeat(6,minmax(0,1fr))}}
+@media(max-width:760px){
+.gate{align-items:start;padding-top:72px}
+.seg.lbt{display:flex!important;flex-wrap:nowrap!important;overflow-x:auto;scrollbar-width:none;overscroll-behavior-x:contain;max-width:100%}.seg.lbt>button{flex:none!important}
+.ai-fab{width:50px;height:50px;padding:0!important;justify-content:center;bottom:16px}.ai-fab span{display:none}.ai-fab svg.i{width:22px;height:22px}
+html.dl2 #lnDial{display:inline-flex;position:fixed;bottom:16px;left:14px;z-index:61;width:52px;height:52px;border-radius:50%;align-items:center;justify-content:center;background:var(--tape,#f0b43c);color:#3b2a05;border:0;padding:0;box-shadow:0 6px 18px rgba(0,0,0,.24);cursor:pointer}
+html.dl2 #lnDial svg.i{width:24px;height:24px}html.dl2 #lnDial:focus-visible{outline:3px solid #1b2456;outline-offset:2px}
+html.dl2:not(.dlo) #app .trb,html.dl2:not(.dlo) #lnAi{display:none!important}
+html.dl2.dlo #app .trb{left:14px;bottom:82px;height:46px;padding:0 18px;z-index:61}
+html.dl2.dlo #lnAi{left:14px!important;bottom:138px;width:auto;height:46px;padding:0 18px!important;z-index:61}html.dl2.dlo #lnAi span{display:inline}html.dl2.dlo #lnAi svg.i{width:18px;height:18px}
+html.dl2.dlo #lnDial{background:#fff;color:#222}
+html.dl2.dlo body::after{content:"";position:fixed;inset:0;z-index:60;background:rgba(15,23,42,.34)}
+}
+@media print{#lnDial,#lnLoad{display:none!important}}</style>`);
+const LN_DL=document.createElement('button');LN_DL.type='button';LN_DL.id='lnDial';LN_DL.setAttribute('data-ln-keep','');LN_DL.setAttribute('aria-expanded','false');document.body.appendChild(LN_DL);
+function lnDial(open){const h=document.documentElement,two=!!document.querySelector('#app .trb');h.classList.toggle('dl2',two);const o=two&&!!open;h.classList.toggle('dlo',o);LN_DL.setAttribute('aria-expanded',o);
+ const L=EN_FULL?1:0,l=o?['إغلاق','Close'][L]:['التلميحات والمساعد','Hints and Assistant'][L],k=o?'hShut':'hLamp';if(LN_DL.dataset.k!==k){LN_DL.dataset.k=k;LN_DL.innerHTML=ic(k)}if(LN_DL.title!==l){LN_DL.title=l;LN_DL.setAttribute('aria-label',l)}}
+LN_DL.addEventListener('click',e=>{e.stopPropagation();lnDial(LN_DL.getAttribute('aria-expanded')!=='true');if(LN_DL.getAttribute('aria-expanded')==='true'){const a=document.querySelector('#app .trb');if(a&&e.detail===0)a.focus()}});
+document.addEventListener('click',()=>{if(document.documentElement.classList.contains('dlo'))lnDial(false)});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&document.documentElement.classList.contains('dlo')){lnDial(false);LN_DL.focus()}});
+addEventListener('scroll',()=>{if(document.documentElement.classList.contains('dlo'))lnDial(false)},{passive:true});
+function lnLoadOff(){const e=document.getElementById('lnLoad');if(e&&!document.documentElement.classList.contains('ln-wait'))e.remove()}
+const _r54=render;render=function(){const r=_r54.apply(this,arguments);try{lnDial(false);lnLoadOff();if(innerWidth<=760)document.querySelectorAll('#app .seg.lbt').forEach(s=>{const b=s.querySelector('.on');if(b&&s.scrollWidth>s.clientWidth+4){const p=b.getBoundingClientRect(),q=s.getBoundingClientRect();s.scrollLeft+=p.left+p.width/2-(q.left+q.width/2)}})}catch(e){}return r};
+const _ea54=enAll;enAll=function(){const r=_ea54.apply(this,arguments);try{lnLoadOff()}catch(e){}return r};
+setTimeout(()=>{const e=document.getElementById('lnLoad');if(e&&document.querySelector('#app')&&document.querySelector('#app').children.length)e.remove()},2700);
+const _st54=selftest2;selftest2=function(o,T){_st54(o,T);const r={},h=document.documentElement,was=h.className;try{
+ const t=document.querySelector('#app .trb');lnDial(true);r.dial=t?h.classList.contains('dlo')&&LN_DL.getAttribute('aria-expanded')==='true'&&!!LN_DL.title:!h.classList.contains('dl2');lnDial(false);r.shut=!h.classList.contains('dlo')&&LN_DL.getAttribute('aria-expanded')==='false';
+ r.nit=(()=>{const n=rvNitNeed();if(!n)return true;const s=hrNitS();return n.top?/أعلى/.test(s):s.includes(String(n.k))&&s.length<40})()}catch(e){r.err=e.message}h.className=was;o.polish=r};

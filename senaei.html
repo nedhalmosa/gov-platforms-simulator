@@ -4,6 +4,23 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>محاكاة صناعي (بيئة تدريب)</title>
+<meta name="description" content="تدرّب على معاملات قوى ومقيم والتأمينات ومُدد والغرفة وبلدي على منشأة وهمية، خطوة بخطوة. بيئة تدريب ببيانات وهمية، وغير تابعة لأي جهة حكومية.">
+<meta name="theme-color" content="#1b2456">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2215%22%20fill%3D%22%234f7d2f%22%2F%3E%3Ctext%20x%3D%2232%22%20y%3D%2243%22%20font-size%3D%2234%22%20font-weight%3D%22700%22%20font-family%3D%22Segoe%20UI%2CTahoma%2Csans-serif%22%20text-anchor%3D%22middle%22%20fill%3D%22%23fff%22%3E%D8%B5%3C%2Ftext%3E%3C%2Fsvg%3E">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="manifest" href="manifest.json">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ar_SA">
+<meta property="og:site_name" content="محاكي المنصات الحكومية (بيئة تدريب)">
+<meta property="og:title" content="محاكاة صناعي (بيئة تدريب)">
+<meta property="og:description" content="تدرّب على معاملات قوى ومقيم والتأمينات ومُدد والغرفة وبلدي على منشأة وهمية، خطوة بخطوة. بيئة تدريب ببيانات وهمية، وغير تابعة لأي جهة حكومية.">
+<meta property="og:url" content="https://nedhalmosa.github.io/gov-platforms-simulator/senaei.html">
+<meta property="og:image" content="https://nedhalmosa.github.io/gov-platforms-simulator/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<script>window.LN_EN0=(function(){var en=false;try{var l=localStorage.getItem('ln-lang'),o=['qiwa-portal-v1','qiwa-portal-arkavi-v1','ln-tour','ln-account'].some(function(k){return localStorage.getItem(k)!=null});en=l==='en'||(l!=='ar'&&!o)}catch(e){}if(en&&location.hash!=='#selftest'){var k=document.createElement('link');k.rel='preload';k.as='script';k.href='endata.js';document.head.appendChild(k)}return en})()</script>
+<style>#lnLoad{position:fixed;inset:0;z-index:9500;display:grid;place-items:center;background:#f3f4fb;visibility:visible}#lnLoad>div{display:grid;justify-items:center;gap:14px;text-align:center;color:#5f5b70;font:600 15px/1.7 "IBM Plex Sans Arabic","Segoe UI",Tahoma,system-ui,sans-serif;opacity:0;animation:lnld .3s .35s forwards}#lnLoad i{width:44px;height:44px;border-radius:50%;border:4px solid #d9dcf2;border-top-color:#4338ca;animation:lnls .9s linear infinite}#lnLoad.bad i{display:none}#lnLoad button{font:inherit;color:#fff;background:#4338ca;border:0;border-radius:10px;padding:9px 20px;cursor:pointer}@keyframes lnld{to{opacity:1}}@keyframes lnls{to{transform:rotate(1turn)}}@media(prefers-reduced-motion:reduce){#lnLoad i{animation-duration:3s}}</style>
 <style>
 :root{--ink:#1e1b2e;--mut:#676379;--line:#e3e0ec;--bg:#f3f2f7;--plum:#2c2045;--plum2:#3d2d61;--pri:#6b3fb6;--prid:#56309a;--tint:#f0eafa;--ok:#2d7a55;--okb:#e7f3ec;--warn:#9a5d08;--warnb:#fdf2df;--bad:#b0261d;--badb:#fbe8e6;--tape:#f0b43c;--r:10px}
 *{box-sizing:border-box}
@@ -302,11 +319,13 @@ details.more>summary{color:var(--pri);cursor:pointer}
 </style>
 </head>
 <body>
+<div id="lnLoad" role="status" data-ln-keep><div><i></i><span></span></div></div><noscript data-ln-keep><p style="position:relative;z-index:9600;padding:24px;text-align:center">المحاكي يحتاج تفعيل JavaScript في المتصفح.<br>This simulator needs JavaScript.</p></noscript>
+<script>(function(){var b=document.getElementById('lnLoad'),s=b.querySelector('span'),en=window.LN_EN0;s.textContent=en?'Loading…':'جاري التحميل…';window.lnLoadBad=function(){var x=document.getElementById('lnLoad');if(!x||document.querySelector('#app').children.length){if(x)x.remove();return}x.className='bad';s.textContent=en?'The page did not load. Check your connection.':'ما انفتحت الصفحة. تأكد من الاتصال.';var r=document.createElement('button');r.type='button';r.textContent=en?'Try again':'حاول مرة ثانية';r.onclick=function(){location.reload()};s.parentNode.appendChild(r)};setTimeout(window.lnLoadBad,30000)})()</script>
 <div id="app"></div>
 <div id="ov" hidden></div>
 <div id="toast" class="toast" hidden role="status" aria-live="polite"></div>
 <script>window.LN_PL='sn';window.LN_TAPE='بيئة تدريب ببيانات وهمية. غير تابعة لوزارة الصناعة والثروة المعدنية ولا لأي جهة حكومية، ولا تدخل فيها أي بيانات حقيقية.';</script>
-<script src="core.js"></script>
+<script src="core.js" onerror="lnLoadBad()"></script>
 <script>
 // صناعي page in the linked system (founding account only).
 document.title='محاكاة صناعي (بيئة تدريب)';
