@@ -313,13 +313,11 @@ document.title='المنشأة: محاكاة المنصات الحكومية (ب
 document.head.insertAdjacentHTML('beforeend','<style>:root{--plum:#172036;--plum2:#26314f;--pri:#4338ca;--prid:#3730a3;--tint:#eef0ff}</style>');
 window.HR_ALLT=TASKS.slice();
 for(let i=TASKS.length-1;i>=0;i--)if(!TASKS[i].go.startsWith('#h/'))TASKS.splice(i,1);
-vLogin=function(){hrEnsure();return `<div class="gate hrg"><div class="gcard"><span class="logo big">${ic('users')}</span><h1>الموارد البشرية</h1><p class="sub">نظام المنشأة الداخلي (محاكاة): ملفات الموظفين، والهيكل التنظيمي، والتنبيهات، وكل إجراء مربوط بالمنصة اللي ينسوّى فيها.</p><span class="hxac">${esc(S.est.name)}</span>
- <div class="hxu">${hrUsers().map(u=>`<button data-a="hrIn" data-x="${u.id}">${hrAvN(u.name,HR_TONES[0])}<span><b>${esc(u.name)}</b><small>${esc(u.role)}</small></span></button>`).join('')}</div>
- <p class="note">الدخول تجريبي: تختار مستخدم وهمي، وما فيه كلمة مرور ولا بيانات حقيقية. تبي المنشأة الثانية؟ بدّل الحساب من <a href="index.html">صفحة المنصات</a>.</p></div></div>`};
+// الدخول تلقائي من 2026-12-24 (ما فيه شاشة دخول)، فانشالت بوابة الدخول القديمة.
 const _rHR=render;render=function(){if(!S.auth||S.auth.acct!=='hr')S.auth={acct:'hr',uid:'u-hr1'};return _rHR()};
 switchList=()=>'';
 const _vtHR=vTrain;vTrain=function(){return _vtHR().replace(/<p class="sub">قدّم الوقت[^<]*<\/p>/,'<p class="sub">قدّم الوقت عشان تشوف التنبيهات تتغير: نهاية فترة التجربة، وانتهاء الإقامات ورخص العمل.</p>').replace('<section><h4>تبديل سريع للحساب</h4></section>','')};
-const _stHR=selftest2;selftest2=function(o,T){_stHR(o,T);T('solo.login',vLogin);o.soloTasks=TASKS.length};
+const _stHR=selftest2;selftest2=function(o,T){_stHR(o,T);o.soloTasks=TASKS.length};
 
 if(location.hash==='#selftest'){try{selftest()}catch(e){document.body.innerHTML='<pre id="st">ERR '+e.message+' | '+(e.stack||'').split('\n').slice(0,3).join(' / ')+'</pre>'}}else{mig(S);if(S.auth)track();render()}
 </script>

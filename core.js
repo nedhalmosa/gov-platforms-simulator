@@ -2288,7 +2288,7 @@ const HR_DEPS={'1000000201':[['منى عبدالله القحطاني','زوجة
 const HR_LV={a:'عاجل',b:'قريب',c:'للمتابعة'},HR_CAT={doc:'الإقامات والجوازات',wp:'رخص العمل',con:'العقود والخدمات في قوى',gs:'التأمينات والأجور',md:'الرواتب وحماية الأجور',hc:'الشهادات الصحية',prob:'فترة التجربة',est:'المنشأة'};
 const HR_PLN={qiwa:'قوى',mq:'مقيم',gs:'التأمينات',md:'مُدد',cc:'الغرفة التجارية',bl:'بلدي',bz:'منصة الأعمال',sn:'صناعي'};
 const HR_PLC={qiwa:['#6b3fb6','ق','Q'],mq:['#9a4f14','م','M'],gs:['#1f5fbf','ت','G'],md:['#0f7b6c','د','D'],bl:['#2f6f8f','ب','B']};
-const HRF={n:'',s:''};let HRT='ov',HRT_ID=null,HR_TO=null,HRV={lv:'',pl:'',who:'',m:0,all:0};const HR_OPEN=new Set();
+const HRF={n:'',s:''};let HRT='ov',HRT_ID=null,HRV={lv:'',pl:'',who:'',m:0,all:0};const HR_OPEN=new Set();
 
 // البيانات
 const hrNm=n=>(typeof EN_NM!=='undefined'&&EN_NM[n])||'';
@@ -2352,7 +2352,7 @@ const hrY=n=>n===1?'سنة واحدة':n===2?'سنتين':n<=10?n+' سنوات':
 const hrTen=d=>{if(d<0)return '<span>ما باشر للحين</span>';if(d<30)return '<span>أقل من شهر</span>';const y=Math.floor(d/365),m=Math.floor(d%365/30);return [y?`<span>${hrY(y)}</span>`:'',m?`<span>${hrMo(m)}</span>`:''].filter(Boolean).join('، ')};
 const hrAge=dob=>{if(!dob)return null;const t=dd(S.day),b=new Date(dob+'T12:00:00');let a=t.getFullYear()-b.getFullYear();if(t.getMonth()<b.getMonth()||t.getMonth()===b.getMonth()&&t.getDate()<b.getDate())a--;return a};
 const hrKV=L=>`<dl class="hxkv">${L.filter(Boolean).map(([k,v])=>`<div><dt>${k}</dt><dd>${v==null||v===''?'<span class="hxmut">ما فيه</span>':v}</dd></div>`).join('')}</dl>`;
-const hrPct=(x,y)=>y?Math.round(x*100/y):100;
+
 const hrOpt=(L,v)=>L.map(([k,l])=>`<option value="${esc(k)}"${k===v?' selected':''}>${esc(l)}</option>`).join('');
 
 // الغلاف
@@ -2463,7 +2463,6 @@ HV.org=()=>{const H=S.hr,A=hrAct(),gm=S.acc!=='b'&&(S.users||[]).find(u=>u.role=
  <div class="hxc hxorg"><div class="hxroot"><span class="hxri">${ic('building')}</span><span class="bd"><b>${esc(S.est.name)}</b><small>${gm?'المدير العام: '+esc(gm.name):'الإدارة العليا'}</small></span><span class="hxs">${A.length} موظف</span></div>
  <ul class="hxtree">${kids(null).map(node).join('')}</ul>${orphan.length?`<p class="note">بدون قسم: ${orphan.map(e=>`<a href="#h/emp/${e.id}">${esc(e.name)}</a>`).join('، ')}</p>`:''}</div>`};
 // الإجراءات
-A.hrIn=uid=>{if(!hrUsers().some(u=>u.id===uid))return;const to=HR_TO||(/^#h\/[a-z]/.test(location.hash)?location.hash:'#h/home');HR_TO=null;S.auth={acct:'hr',uid};NF=null;save();if(location.hash===to)render();else location.hash=to};
 A.hrTab=x=>{HRT=x||'ov'};A.hrKF=x=>{HRV={lv:'',pl:'',who:'',m:0,all:0};if(x==='nit')HRV.pl='qiwa';else if(x==='wps')HRV.pl='md';else if(x==='gs')HRV.pl='gs';else if(x==='money')HRV.m=1};A.hrLv=x=>{HRV.lv=x||'';HRV.m=0};A.hrAll=()=>{HRV.all=HRV.all?0:1};
 A.hrAcc=x=>{if(x!=='a'&&x!=='b')return;try{localStorage.setItem('ln-account',x)}catch(e){}if(x===(S.acc==='b'?'b':'a'))return;location.hash='#h/home';location.reload()};A.hrNav=()=>{if(innerWidth>900){try{localStorage.setItem('hr-rail',hrRail()?'0':'1')}catch(e){}NAVOPEN=false}else NAVOPEN=!NAVOPEN};A.hrProb=()=>{HRF.s='prob';HRF.n='';location.hash='#h/emps'};
 A.hrJob=id=>{const e=E(id),p=hrP(id);if(!e||!p)return;const M=[['','الإدارة العليا (بدون مدير)']].concat(hrAct().filter(x=>x.id!==id).map(x=>[x.id,x.name+' · '+hrTitle(x)]));
@@ -2521,7 +2520,7 @@ if(HR_PG)TASKS.push(
 if(HR_PG)document.head.insertAdjacentHTML('beforeend',`<style id="q42css">
 body:has(#app.hrx){background:#f5f6fb}
 #app.hrx .top{box-shadow:0 1px 0 #e9ebf5}
-#app.hrx .brand .logo,.hrg .logo.big{background:linear-gradient(135deg,#4338ca,#6d5ce8);color:#fff}
+#app.hrx .brand .logo{background:linear-gradient(135deg,#4338ca,#6d5ce8);color:#fff}
 #app.hrx .brand .logo svg.i{width:20px;height:20px}
 #app.hrx .side{background:linear-gradient(180deg,#172036,#1e2846);padding:16px 12px}
 #app.hrx .side a{color:#d3d8ec}
@@ -2556,14 +2555,12 @@ body:has(#app.hrx){background:#f5f6fb}
 #app.hrx .hxal .tx b{display:block;font-size:14px;font-weight:600;line-height:1.5}
 #app.hrx .hxal .tx small{color:var(--mut);font-size:12.5px}
 #app.hrx .hxal .go{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
-#app.hrx .hxal .go .b,#app.hrx .hxpl .b,#app.hrx .hxplm .b{padding:5px 12px;font-size:13px;border-radius:9px}
-#app.hrx .hxplm,#app.hrx .hxpl{list-style:none;margin:0;padding:0;display:grid;gap:8px}
-#app.hrx .hxplm li,#app.hrx .hxpl li{display:grid;grid-template-columns:38px minmax(0,1fr) auto auto;gap:12px;align-items:center;border:1px solid #e9ebf4;border-radius:12px;padding:10px 12px}
+#app.hrx .hxal .go .b,#app.hrx .hxpl .b{padding:5px 12px;font-size:13px;border-radius:9px}
+#app.hrx .hxpl{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+#app.hrx .hxpl li{display:grid;grid-template-columns:38px minmax(0,1fr) auto auto;gap:12px;align-items:center;border:1px solid #e9ebf4;border-radius:12px;padding:10px 12px}
 #app.hrx .pi{width:38px;height:38px;border-radius:11px;display:grid;place-items:center;font-weight:700;color:#fff;background:var(--c);font-size:15px}
-#app.hrx .hxplm .bd b,#app.hrx .hxpl .bd b{display:block;font-size:14px}
-#app.hrx .hxplm .bd small,#app.hrx .hxpl .bd small{display:block;color:var(--mut);font-size:12.5px;margin-bottom:4px}
-#app.hrx .hxpc{font-weight:700;font-variant-numeric:tabular-nums;font-size:14px}
-#app.hrx .hxpc.ok{color:#17603a}#app.hrx .hxpc.mid{color:#7a4300}#app.hrx .hxpc.low{color:#9b1c13}
+#app.hrx .hxpl .bd b{display:block;font-size:14px}
+#app.hrx .hxpl .bd small{display:block;color:var(--mut);font-size:12.5px;margin-bottom:4px}
 #app.hrx .hxbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:14px}
 #app.hrx .hxbar .srch{flex:1 1 260px;max-width:none;border-radius:12px}
 #app.hrx .hxbar select{width:auto;min-width:150px;border-radius:12px}
@@ -2692,24 +2689,15 @@ body:has(#app.hrx) #lnk{display:none!important}
 #app.hrx .hxmore{display:block;margin:12px auto 0}
 @media(max-width:1100px){#app.hrx .hxkpi{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:760px){#app.hrx .hxkpi{grid-template-columns:repeat(2,minmax(0,1fr))}#app.hrx .hxkpi button:last-child{grid-column:1/-1}#app.hrx .hxtop{padding:16px}#app.hrx .hxlh select{flex:1 1 140px}}
-#app.hrx .rvfile{font-size:12.5px;margin-inline-start:8px;color:var(--pri)}
 #app.hrx main.rvm .dbw[style*="2e9e5b"]{color:#17603a!important}#app.hrx main.rvm .dbw[style*="e8952a"]{color:#8a4b00!important}#app.hrx main.rvm .dbw[style*="d64545"]{color:#b42318!important}
 #app.hrx main.rvm summary small{color:#5f5a6e}
 #ov .hxf{display:grid;gap:12px;margin:12px 0 4px}
 #ov .hxf label{display:grid;gap:4px;font-size:13.5px;font-weight:600}
 #ov .hxf input,#ov .hxf select{width:100%;font:inherit;font-size:15px;font-weight:400;padding:9px 12px;border:1px solid #cfcadc;border-radius:8px;background:#fff;color:var(--ink)}
 #ov .hxerr{color:#9b1c13;font-size:13.5px;margin:0;min-height:1em}
-.gate.hrg{background:radial-gradient(60% 50% at 85% 10%,rgba(99,102,241,.16),transparent 70%),radial-gradient(50% 45% at 10% 90%,rgba(20,184,166,.12),transparent 70%),#f3f4fb}
-.hrg .gcard{max-width:520px;border-radius:22px;padding:28px;box-shadow:0 30px 60px -32px rgba(23,32,54,.45);border-color:#e3e6f2}
-.hrg .logo.big svg.i{width:28px;height:28px}
-.hrg .hxac{display:inline-block;margin:12px 0 0;font-size:13px;background:#eef0ff;color:#3730a3;border-radius:999px;padding:2px 12px}
-.hrg .hxu{display:grid;gap:10px;margin:16px 0}
-.hrg .hxu button{display:flex;align-items:center;gap:12px;text-align:start;width:100%;padding:12px 14px;border-radius:14px;border:1px solid #e1e4f1;background:#fff}
-.hrg .hxu button:hover{border-color:#a5acf5;background:#f7f7ff}
-.hrg .hxu b{display:block;font-size:15px}.hrg .hxu small{display:block;color:var(--mut);font-size:12.5px}
 @media(max-width:1000px){#app.hrx .hxgrid{grid-template-columns:1fr}#app.hrx .hxgrid>div>.hxc:last-child{margin-bottom:14px}}
 @media(max-width:760px){#app.hrx .hxst{grid-template-columns:repeat(2,minmax(0,1fr))}
- #app.hrx .hxplm li,#app.hrx .hxpl li{grid-template-columns:38px minmax(0,1fr) auto}#app.hrx .hxplm li .b,#app.hrx .hxpl li .b{grid-column:2/-1;justify-self:start}
+ #app.hrx .hxpl li{grid-template-columns:38px minmax(0,1fr) auto}#app.hrx .hxpl li .b{grid-column:2/-1;justify-self:start}
  #app.hrx .hxtree{margin-inline-start:8px}#app.hrx .hxtree ul{margin-inline-start:12px}#app.hrx .hxtree li{padding-inline-start:16px}#app.hrx .hxtree li::before{width:12px}
  #app.hrx .hxbar select{flex:1 1 140px}#app.hrx .hxroot .hxs{display:none}}
 </style>`);
