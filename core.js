@@ -5341,7 +5341,7 @@ Object.assign(IP,{hGlobe:'M12 3a9 9 0 1 0 0 18a9 9 0 1 0 0-18zM3 12h18M12 3c2.5 
 document.head.insertAdjacentHTML('beforeend',`<style id="q46css">.ln-top{display:inline-flex;align-items:center;gap:6px;height:34px;padding:0 12px;border:1px solid var(--line,#e3e0ea);border-radius:999px;background:#fff;color:#222;font-weight:700;font-size:13.5px;line-height:1;cursor:pointer;flex:none;white-space:nowrap}
 .ln-top:hover{background:var(--tint,#f3eefb)}.ln-top:focus-visible{outline:3px solid #ffbf47;outline-offset:2px}.ln-top svg.i{width:18px;height:18px;color:var(--pri,#6b3fb6)}
 .ln-top.ln-fx{position:fixed;top:10px;left:12px;z-index:70;box-shadow:0 2px 8px rgba(0,0,0,.14)}
-.gate{position:relative}.gate>.ln-top.ln-gate{position:absolute;top:12px;left:14px;z-index:5;box-shadow:0 2px 8px rgba(0,0,0,.1)}
+.gate{position:relative}.gate>.ln-gbar{position:absolute;top:12px;left:14px;z-index:5;display:flex;align-items:center;gap:8px}.ln-gbar>.ln-top{box-shadow:0 2px 8px rgba(0,0,0,.1)}
 @media print{.ln-top{display:none!important}}</style>`);
 let LN_LB=null;
 function lnTopMake(b){if(!b){b=document.createElement('button');b.type='button';b.id='lnLang';b.setAttribute('data-a','lnLang');b.setAttribute('data-ln-keep','1')}
@@ -5351,14 +5351,14 @@ function lnTopMake(b){if(!b){b=document.createElement('button');b.type='button';
 function lnTopPlace(b,root){const R=root||document,h=R.querySelector(root?'header.top':'#app header.top'),slot=h&&(h.querySelector('.tr')||h),g=!slot&&R.querySelector(root?'.gate':'#app .gate');
  b.classList.toggle('ln-fx',!slot&&!g);b.classList.toggle('ln-gate',!slot&&!!g);
  if(slot){if(slot.firstElementChild!==b)slot.insertBefore(b,slot.firstElementChild)}
- else if(g){if(g.firstElementChild!==b)g.insertBefore(b,g.firstElementChild)}
+ else if(g){let bar=g.querySelector(':scope>.ln-gbar');if(!bar){bar=document.createElement('div');bar.className='ln-gbar';g.insertBefore(bar,g.firstElementChild)}if(bar.firstElementChild!==b)bar.insertBefore(b,bar.firstElementChild)}
  else if(b.parentElement!==document.body)document.body.appendChild(b)}
 lnBtn=function(){if(location.hash==='#selftest')return;LN_LB=lnTopMake(document.getElementById('lnLang')||LN_LB);lnTopPlace(LN_LB)};
 const _st46=selftest2;selftest2=function(o,T){_st46(o,T);const r={};try{
  const d=document.createElement('div');d.innerHTML='<header class="top"><a class="brand">x</a><div class="tr"><span class="who">u</span></div></header>';
  const b=lnTopMake(null);r.look=!!b.querySelector('svg.i')&&b.textContent===(EN_FULL?'عربي':'EN')&&b.getAttribute('aria-label')===(EN_FULL?'العربية':'English')&&b.getAttribute('data-a')==='lnLang'&&b.hasAttribute('data-ln-keep')&&!b.classList.contains('en-fab');
  lnTopPlace(b,d);const tr=d.querySelector('.tr');r.top=b.parentElement===tr&&tr.firstElementChild===b&&tr.children.length===2&&!b.classList.contains('ln-fx');
- const b3=lnTopMake(null),d3=document.createElement('div');d3.innerHTML='<div class="gate"><div class="gc">x</div></div>';lnTopPlace(b3,d3);r.gate=b3.parentElement===d3.querySelector('.gate')&&b3.classList.contains('ln-gate')&&!b3.classList.contains('ln-fx');
+ const b3=lnTopMake(null),d3=document.createElement('div');d3.innerHTML='<div class="gate"><div class="gc">x</div></div>';lnTopPlace(b3,d3);r.gate=b3.parentElement===d3.querySelector('.gate>.ln-gbar')&&b3.classList.contains('ln-gate')&&!b3.classList.contains('ln-fx');
  const b2=lnTopMake(null);b2.id='lnLangT';lnTopPlace(b2,document.createElement('div'));r.fixed=b2.parentElement===document.body&&b2.classList.contains('ln-fx');b2.remove();
  r.fab=!document.querySelector('#lnLang.en-fab')}catch(e){r.err=e.message}o.lang=r};
 
@@ -5483,7 +5483,7 @@ function lnTLay(){if(!LNT.on||!LNT.box)return;const st=LNT.steps[LNT.i],f=lnTEl(
  const w=Math.min(360,innerWidth-16);c.style.width=w+'px';const ps=lnTPos(r,w,c.offsetHeight,innerWidth,innerHeight);c.style.left=ps.left+'px';c.style.top=ps.top+'px';c.dataset.side=ps.side}
 A.tourGo=()=>{setTimeout(lnTStart,0)};
 // زر «الجولة» في الشريط اللي فوق بصفحة «المنشأة»، بعد زر اللغة؛ ينبني من جديد مع كل عرض لأن الشريط ينرسم من جديد.
-function lnTBtn(){if(!HR_PG)return;const tr=document.querySelector('#app header.top .tr');if(!tr||tr.querySelector('#lnTourB'))return;const b=document.createElement('button');b.type='button';b.id='lnTourB';b.className='ln-top ln-tq';b.setAttribute('data-a','tourGo');b.setAttribute('data-ln-keep','');
+function lnTBtn(){if(!HR_PG||!document.querySelector('#app .lay>nav.side'))return; /* بس في شاشات «المنشأة» (فيها القائمة الجانبية) */const tr=document.querySelector('#app header.top .tr');if(!tr||tr.querySelector('#lnTourB'))return;const b=document.createElement('button');b.type='button';b.id='lnTourB';b.className='ln-top ln-tq';b.setAttribute('data-a','tourGo');b.setAttribute('data-ln-keep','');
  const L=lnTL();b.innerHTML=ic('hHelp')+'<span>'+(L?'Tour':'الجولة')+'</span>';b.title=L?'Replay the intro tour':'إعادة الجولة التعريفية';b.setAttribute('aria-label',b.title);const lb=tr.querySelector('#lnLang');if(lb)lb.after(b);else tr.insertBefore(b,tr.firstElementChild)}
 const _r48=render;render=function(){const r=_r48.apply(this,arguments);try{lnTBtn();if(LNT.on)requestAnimationFrame(lnTLay)}catch(e){}return r};
 // تنتظر لين يرد الحفظ في الحساب (q47) أو تنقفل أي نافذة مفتوحة، عشان ما تطلع فوق سؤال «وين تكمل؟».
@@ -5597,3 +5597,33 @@ const _st49=selftest2;selftest2=function(o,T){_st49(o,T);const r={};try{
  const sv=LBV;LBV='vals';const h=vLib2();LBV=sv;const t=vLib2();
  r.view=!h.includes('data-x="ask"')&&h.includes('class="lnvw"')&&(h.match(/class="card lnvg"/g)||[]).length===LNV.groups.length&&(h.match(/<li><span class="lnvt/g)||[]).length===LNV.v.length&&h.includes('data-x="vals" class="on"');
  r.tab=t.includes('data-x="vals"')&&!t.includes('class="lnvw"');r.foot=lnVFoot().includes('#lib/vals')&&lnVFoot().includes(EN_FULL?LNV.atEn:LNV.atAr)}catch(e){r.err=e.message}o.vals=r};
+
+// q50.js (2026-12-24): زر «الرئيسية» (أيقونة بيت) فوق جنب زر اللغة، بدل زر «المنصات» العائم (طلب نضال).
+// زر «المنصات» العائم (#lnk من link.js) صار مخفي في كل الصفحات؛ كوده (link.js وq38 وq43) باقي وينشال في تنظيف جاي.
+// الزر يطلع في رأس كل صفحة منصة، وفي زاوية شاشات الدخول (.ln-gbar من q46)، وفي المساعد والمراجع، ويفتح «المنشأة»
+// (index.html، أو #h/home داخل نفس الصفحة). ما يطلع في شاشات «المنشأة» نفسها لأن القائمة الجانبية فيها.
+// عليه رقم أحمر بعدد البنود العاجلة (من S.rvSum.a مثل شارة q38). النصوص عربي وإنجليزي هنا (data-ln-keep).
+Object.assign(IP,{hHome:'M3 11.5L12 4l9 7.5M5.5 10v10h4.5v-6h4v6h4.5V10'});
+document.head.insertAdjacentHTML('beforeend',`<style id="q50css">#lnk{display:none!important}
+.ln-home{position:relative;padding:0 10px;text-decoration:none}.ln-home .lnhb{position:absolute;top:-7px;inset-inline-end:-7px;min-width:18px;height:18px;padding:0 5px;border-radius:999px;background:#c62828;color:#fff;font-size:11px;font-weight:700;line-height:18px;text-align:center;box-shadow:0 0 0 2px #fff}
+@media print{.ln-home{display:none!important}}
+@media(max-width:480px){#app header.top .tr{gap:6px}#app header.top .brand{gap:8px}#app header.top #lnLang{padding:0 9px}#app header.top #lnLang svg{display:none}#app header.top .ln-home{padding:0 8px}}
+@media(max-width:380px){#app header.top .tr{gap:4px}#app header.top .brand{gap:6px}#app header.top .brand b{font-size:13px}}</style>`);
+function lnHomeN(){let n=0;try{n=S.rvSum&&typeof S.rvSum.a==='number'?S.rvSum.a:rvItems().filter(x=>x.lv==='a').length}catch(e){}return n}
+function lnHomeMake(n,href){const a=document.createElement('a'),L=EN_FULL?1:0;a.id='lnHome';a.className='ln-top ln-home';a.href=href;a.setAttribute('data-ln-keep','');
+ a.innerHTML=ic('hHome')+(n?`<span class="lnhb" aria-hidden="true">${n>99?'99+':n}</span>`:'');
+ a.title=n?(L?`Home: ${n} urgent items`:`الرئيسية: ${n} بند عاجل`):(L?'Home':'الرئيسية');a.setAttribute('aria-label',a.title);return a}
+function lnHomeSet(){const app=document.getElementById('app'),old=document.getElementById('lnHome');
+ // شاشات «المنشأة» تُعرف بقائمتها الجانبية، لأن كلاس hrx يبقى على #app حتى في المساعد والمراجع داخل نفس الصفحة.
+ if(!app||(HR_PG&&app.querySelector('.lay>nav.side'))){if(old)old.remove();return}
+ const lang=document.getElementById('lnLang'),slot=lang&&(lang.closest('#app header.top .tr')||lang.closest('.ln-gbar'));
+ if(!slot){if(old)old.remove();return}
+ const n=lnHomeN(),href=HR_PG?'#h/home':'index.html';
+ if(old&&old.parentElement===slot&&old.dataset.k===n+'|'+href+'|'+EN_FULL){if(old.previousElementSibling!==lang)lang.after(old);return}
+ if(old)old.remove();const a=lnHomeMake(n,href);a.dataset.k=n+'|'+href+'|'+EN_FULL;lang.after(a)}
+const _r50=render;render=function(){const r=_r50.apply(this,arguments);try{lnHomeSet()}catch(e){}return r};
+const _st50=selftest2;selftest2=function(o,T){_st50(o,T);const r={};try{
+ const a=lnHomeMake(7,'index.html'),b=lnHomeMake(0,'#h/home'),L=EN_FULL;
+ r.make=a.getAttribute('href')==='index.html'&&!!a.querySelector('svg.i')&&a.querySelector('.lnhb').textContent==='7'&&a.getAttribute('aria-label')===(L?'Home: 7 urgent items':'الرئيسية: 7 بند عاجل')&&!b.querySelector('.lnhb')&&b.title===(L?'Home':'الرئيسية')&&a.hasAttribute('data-ln-keep');
+ r.big=lnHomeMake(150,'x').querySelector('.lnhb').textContent==='99+';r.n=typeof lnHomeN()==='number';
+ r.pill=[...document.styleSheets].some(s=>{try{return [...s.cssRules].some(c=>c.selectorText==='#lnk'&&/none/.test(c.style.display))}catch(e){return false}})||!!document.getElementById('q50css')}catch(e){r.err=e.message}o.home=r};
